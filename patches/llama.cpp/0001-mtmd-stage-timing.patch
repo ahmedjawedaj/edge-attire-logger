@@ -1,0 +1,142 @@
+diff --git a/tools/server/server-common.cpp b/tools/server/server-common.cpp
+index c32c0d1a5..4b1168d63 100644
+--- a/tools/server/server-common.cpp
++++ b/tools/server/server-common.cpp
+@@ -101,6 +101,13 @@ json server_slot_stats::to_json() const {
+         base["draft_n_accepted"] = n_draft_accepted;
+     }
+ 
++    // A2 patch 0001-mtmd-stage-timing
++    if (n_img_tokens > 0) {
++        base["n_img_tokens"]    = n_img_tokens;
++        base["t_img_encode_ms"] = t_img_encode_us / 1000.0;
++        base["t_img_decode_ms"] = t_img_decode_us / 1000.0;
++    }
++
+     return base;
+ }
+ 
+diff --git a/tools/server/server-common.h b/tools/server/server-common.h
+index 5bd2ed57a..8ffb16926 100644
+--- a/tools/server/server-common.h
++++ b/tools/server/server-common.h
+@@ -403,6 +403,12 @@ struct server_slot_stats {
+     uint64_t n_draft_accepted    = 0;
+     uint64_t n_draft_verif_steps = 0;
+ 
++    // A2 patch 0001-mtmd-stage-timing: wall time of media encoding (vision encoder + projector) and of
++    // decoding the media tokens into the LLM (image-token prefill); both are already inside t_prompt_ms
++    uint64_t n_img_tokens    = 0;
++    int64_t  t_img_encode_us = 0;
++    int64_t  t_img_decode_us = 0;
++
+     // these are absolute timestamps (in us)
+     // note: must be signed - they are subtracted before the later ones are set
+     int64_t t_start       = 0;
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index a18b7542c..44e1de48c 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -791,7 +791,7 @@ struct server_slot {
+ 
+ // encode the mtmd chunk at idx, batched with as many of the next chunks as possible
+ // returns 0 on success
+-static int encode_mtmd_chunk(const server_slot & slot, mtmd::batch_ptr & mbatch, size_t idx) {
++static int encode_mtmd_chunk(const server_slot & slot, mtmd::batch_ptr & mbatch, size_t idx, int64_t * t_encode_us = nullptr) {
+     const auto & mctx = slot.mctx;
+     const auto & input_tokens = slot.task->tokens;
+     const auto & chunk = input_tokens.find_chunk(idx);
+@@ -818,7 +818,11 @@ static int encode_mtmd_chunk(const server_slot & slot, mtmd::batch_ptr & mbatch,
+     // TODO @ngxson : move this log line to debug when it become more stable
+     SLT_TRC(slot, "encoding mtmd batch from idx = %zu, n_chunks = %d\n", idx, n_added);
+ 
++    const int64_t t_encode_start = ggml_time_us(); // A2 patch 0001-mtmd-stage-timing
+     res = mtmd_batch_encode(mbatch.get());
++    if (t_encode_us) {
++        *t_encode_us += ggml_time_us() - t_encode_start;
++    }
+     if (res != 0) {
+         SLT_ERR(slot, "failed to encode mtmd batch for chunk idx = %zu, res = %d\n", idx, res);
+         return -1;
+@@ -832,7 +836,8 @@ static int encode_mtmd_chunk(const server_slot & slot, mtmd::batch_ptr & mbatch,
+ // note: this is not a member of server_slot because we want to run it inside yield_to_queue
+ //       slot is passed as const to avoid accidental modification of the slot state
+ //       some pointers are allowed to be used, they are not used by to_json()
+-static int process_mtmd_chunk(const server_slot & slot, mtmd::batch_ptr & mbatch, size_t idx, size_t & n_tokens_out) {
++static int process_mtmd_chunk(const server_slot & slot, mtmd::batch_ptr & mbatch, size_t idx, size_t & n_tokens_out,
++                              int64_t & t_encode_us, int64_t & t_decode_us) {
+     GGML_ASSERT(slot.mctx);
+     const auto & mctx = slot.mctx;
+     const auto & input_tokens = slot.task->tokens;
+@@ -864,6 +869,7 @@ static int process_mtmd_chunk(const server_slot & slot, mtmd::batch_ptr & mbatch
+                 };
+ 
+                 llama_pos new_n_past; // unused for now
++                const int64_t t_decode_start = ggml_time_us(); // A2 patch 0001-mtmd-stage-timing
+                 res = mtmd_helper_decode_image_chunk(
+                     mctx,
+                     slot.ctx_tgt,
+@@ -876,6 +882,7 @@ static int process_mtmd_chunk(const server_slot & slot, mtmd::batch_ptr & mbatch
+                     cb,
+                     &cb_data
+                 );
++                t_decode_us += ggml_time_us() - t_decode_start;
+                 if (res != 0) {
+                     SLT_ERR(slot, "failed to decode mtmd chunk, idx = %zu, res = %d\n", idx, res);
+                     return -1;
+@@ -899,7 +906,7 @@ static int process_mtmd_chunk(const server_slot & slot, mtmd::batch_ptr & mbatch
+ 
+     // otherwise, the batch is either uninitialized or is used up
+     // we need to create & encode a new batch
+-    if (encode_mtmd_chunk(slot, mbatch, idx) != 0) {
++    if (encode_mtmd_chunk(slot, mbatch, idx, &t_encode_us) != 0) {
+         return -1;
+     }
+ 
+@@ -4022,8 +4029,10 @@ private:
+                         // encode on the worker thread, so we can still handle metrics tasks
+                         size_t n_tokens_out = 0;
+                         int32_t res = 0;
++                        int64_t t_encode_us = 0; // A2 patch 0001-mtmd-stage-timing
++                        int64_t t_decode_us = 0;
+                         queue_tasks.yield_to_queue([&]() {
+-                            res = process_mtmd_chunk(slot, slot.mbatch, cur_token_idx, n_tokens_out);
++                            res = process_mtmd_chunk(slot, slot.mbatch, cur_token_idx, n_tokens_out, t_encode_us, t_decode_us);
+                         });
+ 
+                         if (res != 0) {
+@@ -4037,6 +4046,13 @@ private:
+                         slot.stats.n_prompt_processed += n_tokens_out;
+                         slot.stats.update_prompt_last();
+ 
++                        // A2 patch 0001-mtmd-stage-timing
++                        slot.stats.n_img_tokens    += n_tokens_out;
++                        slot.stats.t_img_encode_us += t_encode_us;
++                        slot.stats.t_img_decode_us += t_decode_us;
++                        SLT_INF(slot, "A2 timing: media chunk n_tokens = %zu, encode = %.1f ms, decode = %.1f ms\n",
++                                n_tokens_out, t_encode_us / 1000.0, t_decode_us / 1000.0);
++
+                         // add the mtmd chunk to cache
+                         {
+                             const auto & chunk = input_tokens.find_chunk(cur_token_idx);
+@@ -4224,9 +4240,11 @@ private:
+             if (!embd) {
+                 // encode on the worker thread, so we can still handle metrics tasks
+                 int32_t res = 0;
++                int64_t t_encode_us = 0; // A2 patch 0001-mtmd-stage-timing (mixed path: media decode is not separable)
+                 queue_tasks.yield_to_queue([&]() {
+-                    res = encode_mtmd_chunk(slot, slot.mbatch, cur_token_idx);
++                    res = encode_mtmd_chunk(slot, slot.mbatch, cur_token_idx, &t_encode_us);
+                 });
++                slot.stats.t_img_encode_us += t_encode_us;
+                 embd = res == 0 ? mtmd_batch_get_output_embd(slot.mbatch.get(), chunk.get()) : nullptr;
+             }
+ 
+@@ -4239,6 +4257,7 @@ private:
+                 return false;
+             }
+ 
++            slot.stats.n_img_tokens += mtmd_input_chunk_get_n_tokens(chunk.get()); // A2 patch 0001-mtmd-stage-timing
+             slot.prompt.tokens.push_back_placeholder(chunk.get());
+         }
+ 

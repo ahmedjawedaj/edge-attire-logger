@@ -1,0 +1,30 @@
+digraph G {
+
+graph [bgcolor="#ffffff", pad="0.3", nodesep="0.3", ranksep="0.6", fontname="Arial", fontsize=18];
+node [shape=box, style="rounded,filled", fillcolor="#eef5ff", color="#7a9ac2", fontname="Arial", fontsize=16, margin="0.18,0.12"];
+edge [color="#52667e", arrowsize=0.8, penwidth=1.5, fontname="Arial", fontsize=12];
+
+rankdir=TB;
+replay [label="Replay frames\n+ frozen manifest"];
+camera [label="One fixed\nUSB camera"];
+source [label="Wall-clock\nframe source"];
+tick [label="Full frame\nevery 30 seconds"];
+queue [label="Unbounded FIFO\n(one worker)"];
+vlm [label="Qwen3.5-2B\nBF16 + F16 vision"];
+parser [label="Parse + flag\nno repair"];
+sink [label="Append all returned\nperson records"];
+evidence [label="Run evidence\n+ full metrics", fillcolor="#eaf7ef"];
+telemetry [label="Pi telemetry\n+ queue traces", fillcolor="#fff4df"];
+{rank=same; replay; camera}
+{rank=same; source; tick; queue; vlm}
+{rank=same; evidence; sink; parser}
+replay -> source [label="preflight files / hashes"];
+camera -> source;
+source -> tick -> queue -> vlm;
+vlm -> parser;
+evidence -> sink -> parser [style=invis];
+parser -> sink -> evidence [constraint=false];
+telemetry -> evidence [style=dashed];
+source -> evidence [style=invis];
+
+}

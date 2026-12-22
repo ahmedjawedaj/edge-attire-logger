@@ -1,0 +1,16 @@
+decision_id,topic,question,options_or_default,maintainer_choice,notes,decided_at
+OPEN-1,scoring,Unlabelled second person on a frame — how score?,unscored_ambiguous_multi_person + over-report only if count exact (EVAL-01 default),ACCEPT_EVAL01_DEFAULT,P2 FROZEN owner confirm,2026-12-03
+OPEN-2,scoring,Crowded stress metric?,separate count-based diagnostic; no clothing accuracy on multi-person (default),ACCEPT_EVAL01_DEFAULT,P2 FROZEN owner confirm,2026-12-03
+OPEN-3,scoring,Include sampling misses in headline entry recall?,yes + report sampled recall beside it (default),ACCEPT_EVAL01_DEFAULT,P2 FROZEN owner confirm,2026-12-03
+OPEN-4,scoring,Drain-window posts count against footage hour?,yes — attribute to capture frame (default),ACCEPT_EVAL01_DEFAULT,P2 FROZEN owner confirm,2026-12-03
+OPEN-5,scoring,Excluded/ineligible passage records?,unscored_ineligible; never hit/false (default),ACCEPT_EVAL01_DEFAULT,P2 FROZEN owner confirm,2026-12-03
+OPEN-6,scoring,Headline entry recall column?,novelty-target for entry_recall; also report passage recall (default),ACCEPT_EVAL01_DEFAULT,P2 FROZEN owner confirm,2026-12-03
+OPEN-7,scoring,Short-footage error rates?,counts + hours + poisson95 descriptive; no certification claim (default),ACCEPT_EVAL01_DEFAULT,P2 FROZEN owner confirm,2026-12-03
+P1,scoring,A→B→A when B missed — second A is?,A=duplicate vs last logged (current code) | B=hit for third target,A,P2 FROZEN; EVAL-01 + current scorer,2026-12-03
+GUIDE,data02,Freeze annotation guide version?,v1.2-candidate (v1.1+rules 6-8) | edit then freeze | reject,v1.2-candidate,P2 FROZEN with EVAL-01 defaults,2026-12-03
+PILOT,data02,Accept this 12-passage pilot as development evidence?,accept after reconciliation | redo | reject,accept,P2 FROZEN development evidence only,2026-12-03
+HOST,eval01,May host/laptop accuracy stand in for Pi quality claims?,no (project rule) | yes with label,no,P2 FROZEN project rule,2026-12-03
+STREAM,eval01,Exact vs partial stream evidence for official score?,exact frozen hashes only | allow partial with flag,exact frozen hashes only,see p2_freeze_hashes_v1.json,2026-12-03
+DENOM,eval01,Any change to score denominators after pilot?,none | list changes in notes,none,P2 FROZEN,2026-12-03
+PASSAGE_EX,data04,4 passage conflicts (second_person / 12-frame bounds)?,adjudicate | accept as exceptions,accept as exceptions,P2 DONE; see P2_EXCEPTION_ACCEPTANCE.md,2026-12-03
+CLOTHING_EX,data07,3 clothing dual-draft exceptions?,adjudicate | accept excluded exceptions,accept excluded exceptions,P2 DONE; remain out of agreed-41 denominator,2026-12-03

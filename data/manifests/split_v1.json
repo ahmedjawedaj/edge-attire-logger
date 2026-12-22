@@ -1,0 +1,46 @@
+{
+  "split_id": "split_v1",
+  "method": "subject-disjoint, stratified by portal coverage",
+  "seed": 20261020,
+  "test_fraction": 0.4,
+  "input": "..\\data\\manifests\\passages_candidates_v1.csv",
+  "input_sha256": "dfe1de118fe9f50f100d2f8b57f601453121fb2afbd8285b7e2517d587a77cc5",
+  "strata_sizes": {
+    "P1+P2": 25,
+    "P2": 4
+  },
+  "dev_subjects": [
+    "0001",
+    "0002",
+    "0003",
+    "0004",
+    "0005",
+    "0006",
+    "0007",
+    "0009",
+    "0011",
+    "0013",
+    "0017",
+    "0018",
+    "0021",
+    "0022",
+    "0023",
+    "0027",
+    "0030"
+  ],
+  "test_subjects": [
+    "0010",
+    "0012",
+    "0014",
+    "0015",
+    "0016",
+    "0019",
+    "0020",
+    "0024",
+    "0025",
+    "0026",
+    "0028",
+    "0029"
+  ],
+  "rules": "dev: tuning, detector INT8 calibration, fine-tuning. test: held out (B0 + all comparisons); no test subject or test annotation may be used for training/calibration/tuning."
+}

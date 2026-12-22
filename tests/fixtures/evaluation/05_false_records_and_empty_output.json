@@ -1,0 +1,317 @@
+{
+  "scenario": "false_records_and_empty_output",
+  "worked_example": "docs/SCORING_POLICY.md : Example 5 (empty gaps, hard negatives, empty answers)",
+  "description": "A record on an empty gap frame and a record on a synthetic hard negative are false. The only annotated subject is sampled but answered with an empty people array, so recall is 0 with an opportunity present, not perfect. A record whose job line is missing stays an orphan: no timestamp is guessed.",
+  "stream": {
+    "stream_id": "fx_false_empty",
+    "purpose": "synthetic scoring fixture",
+    "stream_class": "ordinary",
+    "labels_version": "fixture-events-v1",
+    "fps": 30,
+    "duration_s": 240.0,
+    "portal_direction": "P1E",
+    "camera": "C1",
+    "events": [
+      {
+        "event_id": "e000",
+        "subject_id": "0015",
+        "recording_day": "2026-10-16",
+        "entry_t": 30.0,
+        "exit_t": 40.0,
+        "pattern": "single",
+        "window_source": "inspected"
+      }
+    ],
+    "segments": [
+      {
+        "kind": "gap_background",
+        "t_start": 0.0,
+        "t_end": 30.0
+      },
+      {
+        "kind": "passage",
+        "t_start": 30.0,
+        "t_end": 40.0
+      },
+      {
+        "kind": "gap_background",
+        "t_start": 40.0,
+        "t_end": 60.0
+      },
+      {
+        "kind": "hard_negative_synthetic",
+        "t_start": 60.0,
+        "t_end": 65.0,
+        "type": "moving_shadow"
+      },
+      {
+        "kind": "gap_background",
+        "t_start": 65.0,
+        "t_end": 240.0
+      }
+    ]
+  },
+  "labels": {
+    "labels_version": "fixture-attributes-v1",
+    "guide_version": "annotation_guidance_v1",
+    "schema_version": "description_schema_2026-10-20",
+    "status": "synthetic_fixture_not_official",
+    "key_fields": [
+      "subject_id",
+      "view",
+      "recording_day"
+    ],
+    "keys": [
+      {
+        "subject_id": "0015",
+        "view": "P1E_C1",
+        "recording_day": "2026-10-16",
+        "attributes": {
+          "upper_colour": "black",
+          "lower_colour": "blue",
+          "outerwear": "none",
+          "bag": "absent",
+          "glasses": "absent"
+        }
+      }
+    ]
+  },
+  "run": {
+    "manifest": {
+      "run_id": "fx_false_empty_run",
+      "config_id": "B0_teacher",
+      "evidence_scope": "synthetic_fixture_not_pi_evidence",
+      "platform": "fixture",
+      "stream_id": "fx_false_empty",
+      "replay_speed": 1.0,
+      "replay_speed_label": "1x",
+      "description_interval_seconds": 30,
+      "observation_window_seconds": 240.0,
+      "run_completion_status": "completed",
+      "termination_reason": null,
+      "stream_end_reason": "stream_end",
+      "drain_end_reason": "queue_empty",
+      "accounting_ok": true,
+      "job_frame_accounting": {
+        "frames_seen": 7200,
+        "sampling_skip": 7196,
+        "offered": 4,
+        "accepted": 4,
+        "dropped_jobs": 0,
+        "processed": 4,
+        "failed": 0,
+        "pending": 0
+      },
+      "windows_mono": {
+        "t_run0_mono": 1000.0,
+        "t_stream_end_mono": 1240.0,
+        "t_end_mono": 1241.0
+      }
+    },
+    "jobs": [
+      {
+        "job_id": "j00000",
+        "source_id": "fx_false_empty",
+        "source_ts": 5.0,
+        "capture_mono": 1005.0,
+        "enqueue_mono": 1005.01,
+        "start_mono": 1005.02,
+        "queue_wait_s": 0.01,
+        "end_mono": 1008.02,
+        "post_mono": 1008.03,
+        "parse_status": "ok",
+        "schema_violations": [],
+        "n_people": 1,
+        "n_records_posted": 1
+      },
+      {
+        "job_id": "j00001",
+        "source_id": "fx_false_empty",
+        "source_ts": 35.0,
+        "capture_mono": 1035.0,
+        "enqueue_mono": 1035.01,
+        "start_mono": 1035.02,
+        "queue_wait_s": 0.01,
+        "end_mono": 1038.02,
+        "post_mono": 1038.03,
+        "parse_status": "ok",
+        "schema_violations": [],
+        "n_people": 0,
+        "n_records_posted": 0
+      },
+      {
+        "job_id": "j00002",
+        "source_id": "fx_false_empty",
+        "source_ts": 62.0,
+        "capture_mono": 1062.0,
+        "enqueue_mono": 1062.01,
+        "start_mono": 1062.02,
+        "queue_wait_s": 0.01,
+        "end_mono": 1065.02,
+        "post_mono": 1065.03,
+        "parse_status": "ok",
+        "schema_violations": [],
+        "n_people": 1,
+        "n_records_posted": 1
+      },
+      {
+        "job_id": "j00003",
+        "source_id": "fx_false_empty",
+        "source_ts": 215.0,
+        "capture_mono": 1215.0,
+        "enqueue_mono": 1215.01,
+        "start_mono": 1215.02,
+        "queue_wait_s": 0.01,
+        "end_mono": 1218.02,
+        "post_mono": 1218.03,
+        "parse_status": "ok",
+        "schema_violations": [],
+        "n_people": 0,
+        "n_records_posted": 0
+      }
+    ],
+    "records": [
+      {
+        "record_id": "fx_false_empty_run/j00000/0",
+        "run_id": "fx_false_empty_run",
+        "job_id": "j00000",
+        "source_id": "fx_false_empty",
+        "source_ts": 5.0,
+        "parse_status": "ok",
+        "schema_valid": true,
+        "person_index": 0,
+        "attributes": {
+          "upper_colour": "grey",
+          "lower_colour": "grey",
+          "outerwear": "none",
+          "bag": "absent",
+          "glasses": "absent"
+        }
+      },
+      {
+        "record_id": "fx_false_empty_run/j00002/0",
+        "run_id": "fx_false_empty_run",
+        "job_id": "j00002",
+        "source_id": "fx_false_empty",
+        "source_ts": 62.0,
+        "parse_status": "ok",
+        "schema_valid": true,
+        "person_index": 0,
+        "attributes": {
+          "upper_colour": "black",
+          "lower_colour": "black",
+          "outerwear": "none",
+          "bag": "absent",
+          "glasses": "unknown"
+        }
+      },
+      {
+        "record_id": "fx_false_empty_run/j09999/0",
+        "run_id": "fx_false_empty_run",
+        "job_id": "j09999",
+        "source_id": "fx_false_empty",
+        "source_ts": 150.0,
+        "parse_status": "ok",
+        "schema_valid": true,
+        "person_index": 0,
+        "attributes": {
+          "upper_colour": "white",
+          "lower_colour": "black",
+          "outerwear": "none",
+          "bag": "absent",
+          "glasses": "absent"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "stream_class": "ordinary",
+    "targets": {
+      "targets_total": 1,
+      "targets_eligible": 1
+    },
+    "recall": {
+      "all": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1
+      },
+      "sampled": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1
+      },
+      "miss_reasons": {
+        "empty_output_on_person_frame": 1
+      },
+      "passage": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1
+      }
+    },
+    "records": {
+      "records_total": 3,
+      "hits": 0,
+      "duplicates": 0,
+      "false_records": 2,
+      "unscored_unidentified_person": 0,
+      "unscored_ineligible_target": 0,
+      "orphan": 1
+    },
+    "record_classes": {
+      "fx_false_empty_run/j00000/0": "false",
+      "fx_false_empty_run/j00002/0": "false"
+    },
+    "record_reasons": {
+      "fx_false_empty_run/j00000/0": "no_annotated_person_in_captured_frame",
+      "fx_false_empty_run/j00002/0": "hard_negative_segment"
+    },
+    "error_rates": {
+      "footage_seconds_observed": 240.0,
+      "duplicate_per_hour": 0.0,
+      "false_per_hour": 30.0,
+      "low_duration": true
+    },
+    "delay": {
+      "n": 0,
+      "p50": null,
+      "censored": 1,
+      "reportable_at_1x": true
+    },
+    "attributes": {
+      "accuracy_strict": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "hallucination": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    },
+    "outputs": {
+      "empty_answer_on_person_frame": 1,
+      "empty_answer_on_empty_frame": 1
+    },
+    "summary_fields": {
+      "entry_recall": 0.0,
+      "entry_hits": 0,
+      "entry_targets": 1,
+      "false_records": 2,
+      "false_records_per_hour": 30.0,
+      "duplicate_records": 0,
+      "attribute_accuracy": null,
+      "hallucination_rate": null,
+      "time_to_post_p50_ms": null
+    },
+    "run_completeness": {
+      "report_completeness": "complete",
+      "drain_complete": true
+    },
+    "thresholds": {
+      "certified": false
+    }
+  }
+}

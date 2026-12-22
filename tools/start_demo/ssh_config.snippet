@@ -1,0 +1,23 @@
+# Append to ~/.ssh/config (you and anyone sharing the Pi).
+
+# Same Wi‑Fi as the Pi — keep this for daily local use
+Host pi5
+    HostName pi5.local
+    User pi
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 30
+    StrictHostKeyChecking accept-new
+
+# Different network / internet — Tailscale MagicDNS (or 100.x IP)
+# After: sudo tailscale up  on Pi, and the second machine joins the same tailnet
+Host pi5-remote
+    HostName pi5-remote
+    User pi
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 30
+    StrictHostKeyChecking accept-new
+
+# Usage:
+#   ssh pi5            # same network
+#   ssh pi5-remote     # from another network
+#   ssh -L 8090:127.0.0.1:8090 pi5-remote   # dashboard tunnel

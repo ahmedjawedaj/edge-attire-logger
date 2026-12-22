@@ -1,0 +1,24 @@
+digraph G {
+
+graph [bgcolor="#ffffff", pad="0.3", nodesep="0.3", ranksep="0.6", fontname="Arial", fontsize=18];
+node [shape=box, style="rounded,filled", fillcolor="#eef5ff", color="#7a9ac2", fontname="Arial", fontsize=16, margin="0.18,0.12"];
+edge [color="#52667e", arrowsize=0.8, penwidth=1.5, fontname="Arial", fontsize=12];
+
+rankdir=TB;
+source [label="Same camera /\npaced replay"];
+gate [label="Change gate +\nperson detector"];
+track [label="Tracker + novelty\nA-A / A-B-A policy"];
+crop [label="Person crop +\nselected resolution"];
+queue [label="Bounded queue\n+ explicit drop policy"];
+vlm [label="Persistent compressed\nVLM + prompt cache"];
+parse [label="Structured output\n+ validation"];
+sink [label="Visible log\n+ full evaluation", fillcolor="#eaf7ef"];
+addon [label="Optional crossings /\nvisits / dashboard", fillcolor="#fff4df"];
+{rank=same; source; gate; track; crop}
+{rank=same; sink; parse; vlm; queue}
+source -> gate -> track -> crop -> queue;
+sink -> parse -> vlm -> queue [style=invis];
+queue -> vlm -> parse -> sink [constraint=false];
+track -> addon [style=dashed];
+
+}

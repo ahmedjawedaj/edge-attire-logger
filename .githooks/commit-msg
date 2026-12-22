@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+# edgelog-attribution-guard v1 - managed by tools/install_git_hooks.py, do not hand-edit.
+"""Refuse a commit that credits Claude/Anthropic as its author.
+
+Standard library only, so it runs on a plain Python 3 with no virtualenv.
+
+The rule itself is `attribution_policy.py`. This wrapper only finds that module
+and hands over the draft message, so the hook, the installer and CI all judge a
+commit with the same code:
+
+1. `edgelog_attribution_policy.py` **next to this hook**. The installer copies
+   the policy into the hooks directory, so an installed hook keeps working in a
+   clone or on a branch that does not contain `tools/attribution_policy.py` -
+   installing the guard in an older project checkout must not break ordinary
+   commits there.
+2. Otherwise `tools/attribution_policy.py` in the working tree, which is how
+   this file behaves when run from `.githooks/` in place.
+
+Installed with `python tools/install_git_hooks.py`. Do not bypass it with
+`--no-verify`: a commit that needs an exception needs a conversation, not a flag.
+"""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ADJACENT = 'edgelog_attribution_policy.py'
+
+
+def repo_root():
+    """The working tree we are committing in - correct inside a linked worktree."""
+    done = subprocess.run(['git', 'rev-parse', '--show-toplevel'],
+                          capture_output=True, text=True)
+    if done.returncode == 0 and done.stdout.strip():
+        return Path(done.stdout.strip())
+    return None
+
+
+def find_policy(root):
+    """The installed copy first, then the in-tree source. None if neither exists."""
+    here = Path(__file__).resolve().parent
+    candidates = [here / ADJACENT]
+    if root is not None:
+        candidates.append(root / 'tools' / 'attribution_policy.py')
+    return next((path for path in candidates if path.is_file()), None)
+
+
+def main(argv):
+    if len(argv) < 2:
+        print('commit-msg hook: no message file was passed.', file=sys.stderr)
+        return 1
+    root = repo_root()
+    policy = find_policy(root)
+    if policy is None:
+        # Fail closed: a missing policy file must not silently turn the guard off.
+        print(f'commit-msg hook: no attribution policy found (looked for {ADJACENT} '
+              'beside this hook and tools/attribution_policy.py in the working tree), '
+              'so the commit-attribution policy cannot be checked.\n'
+              'Re-run `python tools/install_git_hooks.py` from the EdgeLog checkout, '
+              'or remove this hook deliberately with the reason recorded.', file=sys.stderr)
+        return 1
+    sys.path.insert(0, str(policy.parent))
+    policy_module = __import__(policy.stem)
+
+    name, email = policy_module._author_from_git(str(root) if root else None)
+    message = Path(argv[1]).read_text(encoding='utf-8', errors='replace')
+    problems = policy_module.check(name, email, message)
+    if problems:
+        policy_module.report(problems, subject=f'{name} <{email}>:')
+        print('Nothing was committed. Fix the message or the identity and commit again.',
+              file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    os.environ.setdefault('PYTHONDONTWRITEBYTECODE', '1')
+    sys.exit(main(sys.argv))

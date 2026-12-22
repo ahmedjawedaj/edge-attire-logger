@@ -1,0 +1,109 @@
+{
+  "scenario": "aa_consecutive_duplicate",
+  "worked_example": "docs/SCORING_POLICY.md : Example 1 (A-A)",
+  "description": "Subject 0015 passes twice in a row. One novelty target, so the second posted record is a consecutive duplicate. A later empty answer on an empty gap frame is a correct abstention, not a miss.",
+  "stream": {
+    "stream_id": "fx_aa",
+    "purpose": "synthetic scoring fixture",
+    "stream_class": "ordinary",
+    "labels_version": "fixture-events-v1",
+    "fps": 30,
+    "width": 800,
+    "height": 600,
+    "duration_s": 240.0,
+    "portal_direction": "P1E",
+    "camera": "C1",
+    "events": [
+      {"event_id": "e000", "subject_id": "0015", "passage_id": "P1E_S1_C1#001", "recording_day": "2026-10-16",
+       "entry_t": 30.0, "exit_t": 40.0, "pattern": "single", "window_source": "inspected"},
+      {"event_id": "e001", "subject_id": "0015", "passage_id": "P1E_S1_C1#002", "recording_day": "2026-10-16",
+       "entry_t": 100.0, "exit_t": 110.0, "pattern": "A->A", "window_source": "inspected"}
+    ],
+    "segments": [
+      {"kind": "gap_background", "t_start": 0.0, "t_end": 30.0},
+      {"kind": "passage", "t_start": 30.0, "t_end": 40.0, "passage_id": "P1E_S1_C1#001"},
+      {"kind": "gap_background", "t_start": 40.0, "t_end": 100.0},
+      {"kind": "passage", "t_start": 100.0, "t_end": 110.0, "passage_id": "P1E_S1_C1#002"},
+      {"kind": "gap_background", "t_start": 110.0, "t_end": 240.0}
+    ]
+  },
+  "labels": {
+    "labels_version": "fixture-attributes-v1",
+    "guide_version": "annotation_guidance_v1",
+    "schema_version": "description_schema_2026-10-20",
+    "status": "synthetic_fixture_not_official",
+    "key_fields": ["subject_id", "view", "recording_day"],
+    "keys": [
+      {"subject_id": "0015", "view": "P1E_C1", "recording_day": "2026-10-16",
+       "attributes": {"upper_colour": "black", "lower_colour": "blue", "outerwear": "none",
+                      "bag": "absent", "glasses": "absent"},
+       "visibility_evidence": {"frames": "33-39", "note": "synthetic"}}
+    ]
+  },
+  "run": {
+    "manifest": {
+      "run_id": "fx_aa_run", "config_id": "B0_teacher", "evidence_scope": "synthetic_fixture_not_pi_evidence",
+      "platform": "fixture", "stream_id": "fx_aa", "replay_speed": 1.0, "replay_speed_label": "1x",
+      "description_interval_seconds": 30, "observation_window_seconds": 240.0,
+      "run_completion_status": "completed", "termination_reason": null,
+      "stream_end_reason": "stream_end", "drain_end_reason": "queue_empty", "accounting_ok": true,
+      "job_frame_accounting": {"frames_seen": 7200, "sampling_skip": 7197, "offered": 3, "accepted": 3,
+                               "dropped_jobs": 0, "processed": 3, "failed": 0, "pending": 0},
+      "windows_mono": {"t_run0_mono": 1000.0, "t_stream_end_mono": 1240.0, "t_end_mono": 1241.0}
+    },
+    "jobs": [
+      {"job_id": "j00000", "frame_id": "fx_aa:001050", "source_id": "fx_aa", "source_ts": 35.0,
+       "capture_mono": 1035.0, "enqueue_mono": 1035.01, "start_mono": 1035.02, "queue_wait_s": 0.01,
+       "end_mono": 1040.02, "post_mono": 1040.03, "parse_status": "ok", "schema_violations": [],
+       "n_people": 1, "n_records_posted": 1},
+      {"job_id": "j00001", "frame_id": "fx_aa:003150", "source_id": "fx_aa", "source_ts": 105.0,
+       "capture_mono": 1105.0, "enqueue_mono": 1105.01, "start_mono": 1105.02, "queue_wait_s": 0.01,
+       "end_mono": 1110.02, "post_mono": 1110.03, "parse_status": "ok", "schema_violations": [],
+       "n_people": 1, "n_records_posted": 1},
+      {"job_id": "j00002", "frame_id": "fx_aa:006450", "source_id": "fx_aa", "source_ts": 215.0,
+       "capture_mono": 1215.0, "enqueue_mono": 1215.01, "start_mono": 1215.02, "queue_wait_s": 0.01,
+       "end_mono": 1220.02, "post_mono": 1220.03, "parse_status": "ok", "schema_violations": [],
+       "n_people": 0, "n_records_posted": 0}
+    ],
+    "records": [
+      {"record_id": "fx_aa_run/j00000/0", "run_id": "fx_aa_run", "job_id": "j00000", "source_id": "fx_aa",
+       "frame_id": "fx_aa:001050", "source_ts": 35.0, "parse_status": "ok", "schema_valid": true,
+       "person_index": 0,
+       "attributes": {"upper_colour": "black", "lower_colour": "blue", "outerwear": "none",
+                      "bag": "absent", "glasses": "absent"}},
+      {"record_id": "fx_aa_run/j00001/0", "run_id": "fx_aa_run", "job_id": "j00001", "source_id": "fx_aa",
+       "frame_id": "fx_aa:003150", "source_ts": 105.0, "parse_status": "ok", "schema_valid": true,
+       "person_index": 0,
+       "attributes": {"upper_colour": "black", "lower_colour": "blue", "outerwear": "none",
+                      "bag": "absent", "glasses": "absent"}}
+    ]
+  },
+  "expected": {
+    "stream_class": "ordinary",
+    "targets": {"targets_total": 1, "targets_eligible": 1, "targets_ineligible": 0,
+                "consecutive_repeat_targets": 1, "single_event_targets": 0},
+    "recall": {"all": {"value": 1.0, "numerator": 1, "denominator": 1},
+               "sampled": {"value": 1.0, "numerator": 1, "denominator": 1},
+               "passage": {"value": 1.0, "numerator": 2, "denominator": 2},
+               "miss_reasons": {}},
+    "thresholds": {"certified": false},
+    "records": {"records_total": 2, "hits": 1, "duplicates": 1, "false_records": 0,
+                "unscored_unidentified_person": 0, "unscored_ineligible_target": 0, "orphan": 0},
+    "record_classes": {"fx_aa_run/j00000/0": "hit", "fx_aa_run/j00001/0": "duplicate"},
+    "record_reasons": {"fx_aa_run/j00001/0": "target_already_logged"},
+    "record_subjects": {"fx_aa_run/j00000/0": "0015", "fx_aa_run/j00001/0": "0015"},
+    "error_rates": {"footage_seconds_observed": 240.0, "footage_partial": false,
+                    "duplicate_per_hour": 15.0, "false_per_hour": 0.0, "low_duration": true},
+    "delay": {"n": 1, "p50": 10.03, "queue_wait_p50": 0.01, "censored": 0, "reportable_at_1x": true},
+    "attributes": {"accuracy_strict": {"value": 1.0, "numerator": 5, "denominator": 5},
+                   "hallucination": {"value": 0.0, "numerator": 0, "denominator": 3},
+                   "coverage": {"value": 1.0, "numerator": 5, "denominator": 5}},
+    "outputs": {"empty_answer_on_person_frame": 0, "empty_answer_on_empty_frame": 1,
+                "jobs_malformed_or_truncated": 0, "jobs_request_failed": 0, "jobs_censored_in_flight": 0,
+                "records_with_schema_violations": 0},
+    "summary_fields": {"entry_recall": 1.0, "entry_hits": 1, "entry_targets": 1, "duplicate_records": 1,
+                       "duplicate_records_per_hour": 15.0, "false_records": 0, "false_records_per_hour": 0.0,
+                       "time_to_post_p50_ms": 10030.0, "attribute_accuracy": 1.0, "hallucination_rate": 0.0},
+    "run_completeness": {"report_completeness": "complete", "drain_complete": true}
+  }
+}

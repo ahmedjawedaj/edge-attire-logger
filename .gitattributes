@@ -1,0 +1,13 @@
+# Store and check out text with LF so scripts run unchanged on the Pi.
+* text=auto eol=lf
+
+# Windows-only script keeps CRLF.
+*.ps1 text eol=crlf
+
+# Never touch these bytes (teacher PDFs must stay byte-identical; spec section 1).
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gguf binary
+*.mkv binary

@@ -1,0 +1,58 @@
+# Reproducing the models
+
+Weights are not stored in this repository. This page lists the steps that produced the shipped VLM path.
+Hashes of the prepared artifacts are pinned in `manifests/`.
+
+## 1. Runtime
+
+```bash
+python scripts/build_llama.py --backend cpu --targets llama-server --jobs 4
+```
+
+This builds llama.cpp at the pinned commit with the small timing patch from `patches/llama.cpp`.
+The identity check is part of CI (`runtime-build.yml`).
+
+## 2. Base models
+
+```bash
+bash scripts/prepare_models.sh --dry-run     # shows the plan
+bash scripts/prepare_models.sh               # downloads, converts and verifies
+```
+
+The base is Qwen3.5 (0.8B for the fast VLM path, 2B for the baseline). The decoder is quantised to Q4_K_M and
+the vision projector to Q8_0.
+
+## 3. LoRA fine-tune of the 0.8B model
+
+Training needs a GPU, a Kaggle T4 pair was used (about 55 minutes).
+
+```bash
+python training/build_vlm_labels_v2.py        # builds the short-answer label set from the datasets in DATASETS.md
+python training/build_vlm_script.py           # writes the Kaggle training script
+```
+
+Settings: rank 16, alpha 32, language layers only, six single-word outputs, per-field loss masking, strong
+crop augmentation, foveated 96x256 input. The notebooks in `notebooks/` convert the adapter and merge it into
+a GGUF.
+
+## 4. Serving
+
+```bash
+llama-server -m edgelog-vlm.gguf --mmproj mmproj-q8_0.gguf -t 4 -c 4096 -np 1 \
+  -cram 256 -ctxcp 4 --jinja --chat-template-file training/v3.jinja \
+  --n-gpu-layers 0 --no-mmproj-offload --reasoning-format none --temp 0.0 --port 8082
+```
+
+## 5. Fast path (optional)
+
+```bash
+python training/train_attrs2.py && python training/eval_student.py
+```
+
+Distils a ResNet-50 teacher into MobileNetV3-small. See [FAST_PATH.md](FAST_PATH.md).
+
+## Known issues
+
+Native Linux conversion of the pinned 2B source does not reproduce the frozen decoder hash exactly. The
+difference was traced on macOS to 32 float values in 16 of 18 `ssm_a` tensors. A mismatch stays a failed
+check and the manifest must not be edited to accept it.

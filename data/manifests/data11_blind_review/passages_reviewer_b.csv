@@ -1,0 +1,36 @@
+passage_id,usable,second_person,first_visible_frame,last_visible_frame,note,inspector,inspected_at
+P1E_S1_C1#003,yes,no,789,867,,reviewer_b,2026-11-04T17:21:07
+P1E_S1_C1#004,yes,no,965,1013,,reviewer_b,2026-11-04T17:21:47
+P1E_S1_C1#006,yes,no,1279,1345,,reviewer_b,2026-11-04T17:21:59
+P1E_S1_C1#009,yes,no,1744,1828,,reviewer_b,2026-11-04T17:22:14
+P1E_S1_C1#015,yes,no,2808,2880,,reviewer_b,2026-11-04T17:22:22
+P1E_S1_C1#018,yes,no,3383,3431,,reviewer_b,2026-11-04T17:46:24
+P1E_S1_C1#023,yes,no,4205,4271,,reviewer_b,2026-11-04T17:46:41
+P1E_S2_C1#004,yes,no,960,1026,,reviewer_b,2026-11-04T17:46:42
+P1E_S2_C1#007,yes,no,1478,1538,,reviewer_b,2026-11-04T17:46:42
+P1E_S2_C1#009,yes,no,1800,1874,,reviewer_b,2026-11-04T17:46:42
+P1E_S2_C1#011,yes,no,2114,2174,,reviewer_b,2026-11-04T17:46:43
+P1E_S2_C1#013,yes,yes,2462,2510,"2nd person 2450-2516, before+during",reviewer_b,2026-11-04T17:46:56
+P1E_S2_C1#015,yes,no,2872,2944,,reviewer_b,2026-11-04T17:46:14
+P1E_S2_C1#024,yes,no,4304,4382,,reviewer_b,2026-11-04T17:46:12
+P1E_S3_C1#000,yes,no,179,247,,reviewer_b,2026-11-04T17:46:12
+P1E_S3_C1#006,yes,no,1100,1154,,reviewer_b,2026-11-04T17:46:12
+P1E_S3_C1#014,yes,no,2524,2590,,reviewer_b,2026-11-04T17:46:12
+P1E_S3_C1#015,yes,no,2850,2898,,reviewer_b,2026-11-04T17:46:11
+P1E_S3_C1#016,yes,no,3033,3123,,reviewer_b,2026-11-04T17:46:11
+P1E_S3_C1#017,yes,no,3223,3319,,reviewer_b,2026-11-04T17:46:11
+P1E_S3_C1#020,yes,no,3821,3899,,reviewer_b,2026-11-04T17:46:10
+P1E_S4_C1#001,yes,no,329,401,,reviewer_b,2026-11-04T17:46:10
+P1E_S4_C1#003,yes,no,622,706,,reviewer_b,2026-11-04T17:46:10
+P1E_S4_C1#004,yes,yes,823,925,"2nd Person Frames 959 to 971, after",reviewer_b,2026-11-04T17:46:10
+P1E_S4_C1#009,yes,no,1648,1744,,reviewer_b,2026-11-04T17:46:10
+P1E_S4_C1#010,yes,no,1907,1961,,reviewer_b,2026-11-04T17:46:09
+P1E_S4_C1#012,yes,no,2276,2354,,reviewer_b,2026-11-04T17:46:09
+P1E_S4_C1#015,yes,no,2923,2989,,reviewer_b,2026-11-04T17:46:08
+P1L_S1_C1#000,yes,no,87,213,,reviewer_b,2026-11-04T17:46:08
+P1L_S1_C1#001,yes,no,254,386,,reviewer_b,2026-11-04T17:46:08
+P1L_S1_C1#010,yes,no,1965,2085,,reviewer_b,2026-11-04T17:46:08
+P1L_S1_C1#012,yes,no,2442,2556,,reviewer_b,2026-11-04T17:46:07
+P1L_S1_C1#021,yes,no,4970,5084,,reviewer_b,2026-11-04T17:46:06
+P1L_S1_C1#022,yes,no,5164,5308,,reviewer_b,2026-11-04T17:46:05
+P1L_S2_C1#000,yes,yes,74,206,"2nd Person Frames 218 to 254, after",reviewer_b,2026-11-04T17:46:05

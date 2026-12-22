@@ -1,0 +1,281 @@
+{
+  "scenario": "delayed_posting",
+  "worked_example": "docs/SCORING_POLICY.md : Example 4 (delayed posting)",
+  "description": "Subject 0015's description waits ~120 s in the queue and posts exactly while subject 0021 is walking through. The record belongs to the captured frame (0015), never to whoever is in view at post time; the entry-to-post delay keeps the queue wait.",
+  "stream": {
+    "stream_id": "fx_delayed",
+    "purpose": "synthetic scoring fixture",
+    "stream_class": "ordinary",
+    "labels_version": "fixture-events-v1",
+    "fps": 30,
+    "duration_s": 300.0,
+    "portal_direction": "P1E",
+    "camera": "C1",
+    "events": [
+      {
+        "event_id": "e000",
+        "subject_id": "0015",
+        "recording_day": "2026-10-16",
+        "entry_t": 30.0,
+        "exit_t": 40.0,
+        "pattern": "single",
+        "window_source": "inspected"
+      },
+      {
+        "event_id": "e001",
+        "subject_id": "0021",
+        "recording_day": "2026-10-16",
+        "entry_t": 150.0,
+        "exit_t": 160.0,
+        "pattern": "single",
+        "window_source": "inspected"
+      }
+    ],
+    "segments": [
+      {
+        "kind": "gap_background",
+        "t_start": 0.0,
+        "t_end": 30.0
+      },
+      {
+        "kind": "passage",
+        "t_start": 30.0,
+        "t_end": 40.0
+      },
+      {
+        "kind": "gap_background",
+        "t_start": 40.0,
+        "t_end": 150.0
+      },
+      {
+        "kind": "passage",
+        "t_start": 150.0,
+        "t_end": 160.0
+      },
+      {
+        "kind": "gap_background",
+        "t_start": 160.0,
+        "t_end": 300.0
+      }
+    ]
+  },
+  "labels": {
+    "labels_version": "fixture-attributes-v1",
+    "guide_version": "annotation_guidance_v1",
+    "schema_version": "description_schema_2026-10-20",
+    "status": "synthetic_fixture_not_official",
+    "key_fields": [
+      "subject_id",
+      "view",
+      "recording_day"
+    ],
+    "keys": [
+      {
+        "subject_id": "0015",
+        "view": "P1E_C1",
+        "recording_day": "2026-10-16",
+        "attributes": {
+          "upper_colour": "black",
+          "lower_colour": "blue",
+          "outerwear": "none",
+          "bag": "absent",
+          "glasses": "absent"
+        }
+      },
+      {
+        "subject_id": "0021",
+        "view": "P1E_C1",
+        "recording_day": "2026-10-16",
+        "attributes": {
+          "upper_colour": "red",
+          "lower_colour": "grey",
+          "outerwear": "jacket",
+          "bag": "present",
+          "glasses": "absent"
+        }
+      }
+    ]
+  },
+  "run": {
+    "manifest": {
+      "run_id": "fx_delayed_run",
+      "config_id": "B0_teacher",
+      "evidence_scope": "synthetic_fixture_not_pi_evidence",
+      "platform": "fixture",
+      "stream_id": "fx_delayed",
+      "replay_speed": 1.0,
+      "replay_speed_label": "1x",
+      "description_interval_seconds": 30,
+      "observation_window_seconds": 300.0,
+      "run_completion_status": "completed",
+      "termination_reason": null,
+      "stream_end_reason": "stream_end",
+      "drain_end_reason": "queue_empty",
+      "accounting_ok": true,
+      "job_frame_accounting": {
+        "frames_seen": 9000,
+        "sampling_skip": 8998,
+        "offered": 2,
+        "accepted": 2,
+        "dropped_jobs": 0,
+        "processed": 2,
+        "failed": 0,
+        "pending": 0
+      },
+      "windows_mono": {
+        "t_run0_mono": 1000.0,
+        "t_stream_end_mono": 1300.0,
+        "t_end_mono": 1301.0
+      }
+    },
+    "jobs": [
+      {
+        "job_id": "j00000",
+        "source_id": "fx_delayed",
+        "source_ts": 35.0,
+        "capture_mono": 1035.0,
+        "enqueue_mono": 1035.01,
+        "start_mono": 1035.02,
+        "queue_wait_s": 0.01,
+        "end_mono": 1154.99,
+        "post_mono": 1155.0,
+        "parse_status": "ok",
+        "schema_violations": [],
+        "n_people": 1,
+        "n_records_posted": 1
+      },
+      {
+        "job_id": "j00001",
+        "source_id": "fx_delayed",
+        "source_ts": 155.0,
+        "capture_mono": 1155.0,
+        "enqueue_mono": 1155.01,
+        "start_mono": 1155.02,
+        "queue_wait_s": 0.01,
+        "end_mono": 1160.02,
+        "post_mono": 1160.03,
+        "parse_status": "ok",
+        "schema_violations": [],
+        "n_people": 1,
+        "n_records_posted": 1
+      }
+    ],
+    "records": [
+      {
+        "record_id": "fx_delayed_run/j00000/0",
+        "run_id": "fx_delayed_run",
+        "job_id": "j00000",
+        "source_id": "fx_delayed",
+        "source_ts": 35.0,
+        "parse_status": "ok",
+        "schema_valid": true,
+        "person_index": 0,
+        "attributes": {
+          "upper_colour": "black",
+          "lower_colour": "blue",
+          "outerwear": "none",
+          "bag": "absent",
+          "glasses": "absent"
+        }
+      },
+      {
+        "record_id": "fx_delayed_run/j00001/0",
+        "run_id": "fx_delayed_run",
+        "job_id": "j00001",
+        "source_id": "fx_delayed",
+        "source_ts": 155.0,
+        "parse_status": "ok",
+        "schema_valid": true,
+        "person_index": 0,
+        "attributes": {
+          "upper_colour": "red",
+          "lower_colour": "grey",
+          "outerwear": "jacket",
+          "bag": "present",
+          "glasses": "absent"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "stream_class": "ordinary",
+    "targets": {
+      "targets_total": 2,
+      "targets_eligible": 2
+    },
+    "recall": {
+      "all": {
+        "value": 1.0,
+        "numerator": 2,
+        "denominator": 2
+      },
+      "miss_reasons": {},
+      "passage": {
+        "value": 1.0,
+        "numerator": 2,
+        "denominator": 2
+      }
+    },
+    "records": {
+      "records_total": 2,
+      "hits": 2,
+      "duplicates": 0,
+      "false_records": 0,
+      "orphan": 0
+    },
+    "record_classes": {
+      "fx_delayed_run/j00000/0": "hit",
+      "fx_delayed_run/j00001/0": "hit"
+    },
+    "record_subjects": {
+      "fx_delayed_run/j00000/0": "0015",
+      "fx_delayed_run/j00001/0": "0021"
+    },
+    "record_people_present": {
+      "fx_delayed_run/j00000/0": 1,
+      "fx_delayed_run/j00001/0": 1
+    },
+    "error_rates": {
+      "footage_seconds_observed": 300.0,
+      "duplicate_per_hour": 0.0,
+      "false_per_hour": 0.0
+    },
+    "delay": {
+      "n": 2,
+      "p50": 10.03,
+      "min": 10.03,
+      "max": 125.0,
+      "censored": 0,
+      "reportable_at_1x": true
+    },
+    "delay_components": {
+      "queue_wait_s_p50": 0.01,
+      "service_s_max": 119.97,
+      "entry_to_capture_s_p50": 5.0
+    },
+    "attributes": {
+      "accuracy_strict": {
+        "value": 1.0,
+        "numerator": 10,
+        "denominator": 10
+      },
+      "hallucination": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 4
+      }
+    },
+    "summary_fields": {
+      "entry_recall": 1.0,
+      "time_to_post_p50_ms": 10030.0,
+      "attribute_accuracy": 1.0
+    },
+    "run_completeness": {
+      "report_completeness": "complete",
+      "drain_complete": true
+    },
+    "thresholds": {
+      "certified": false
+    }
+  }
+}

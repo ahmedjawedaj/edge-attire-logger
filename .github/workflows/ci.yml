@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install ruff
+        run: python -m pip install "ruff==0.9.10"
+      - name: Check for syntax errors, undefined names and redefinitions
+        run: ruff check .
+
+  tests:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install host dependencies
+        run: python -m pip install -r requirements-host.txt
+      - name: Unit and integration tests (no weights, no camera, no Pi)
+        run: python -m unittest discover -s tests
+      - name: Validate configs
+        run: |
+          python run.py validate-config configs/b0_teacher.yaml
+          python run.py validate-config --expect-invalid configs/invalid/*.yaml
+          python run.py validate-ledger
+          PYTHONPATH=src python -m data.compose --audit
+      - name: Shell scripts and plans
+        run: |
+          bash -n scripts/prepare_models.sh
+          bash -n scripts/setup_pi.sh
+          bash scripts/prepare_models.sh --dry-run
+          python scripts/build_llama.py --dry-run
+          python scripts/import_models.py --help > /dev/null
+          python scripts/compare_gguf.py --help > /dev/null
+      - name: Mock gate smoke test
+        run: PYTHONPATH=src python scripts/live_gate_monitor.py --mock --duration 6
+
+  windows:
+    name: Windows portable checks
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install host dependencies and run the portable suites
+        shell: pwsh
+        run: |
+          python -m pip install -r requirements-host.txt
+          python -m unittest tests.test_model_guard tests.test_data_integrity_fixes tests.test_platform_runtime tests.test_run_guards -v
+          python run.py validate-config configs/b0_teacher.yaml
+          $invalid = @(Get-ChildItem configs/invalid/*.yaml | ForEach-Object FullName)
+          python run.py validate-config --expect-invalid $invalid

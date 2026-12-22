@@ -1,0 +1,34 @@
+passage_id,usable,second_person,first_visible_frame,last_visible_frame,note,inspector,inspected_at
+P2E_S5_C1.1#000,no,no,0,96,,data09_s5,2026-11-12T19:46:25
+P2E_S5_C1.1#001,yes,no,144,156,,data09_s5,2026-11-12T19:46:26
+P2E_S5_C1.1#002,yes,yes,142,244,"crowd multi-person 142-244, during; no clear primary",data09_s5,2026-11-12T19:46:26
+P2E_S5_C1.1#003,yes,yes,142,292,"crowd multi-person 142-292, during; no clear primary",data09_s5,2026-11-12T19:46:26
+P2E_S5_C1.1#004,yes,yes,176,344,"crowd multi-person 176-344, during; no clear primary",data09_s5,2026-11-12T19:46:27
+P2E_S5_C1.1#005,yes,yes,226,394,"crowd multi-person 226-394, during; no clear primary",data09_s5,2026-11-12T19:46:27
+P2E_S5_C1.1#006,yes,yes,276,444,"crowd multi-person 276-444, during; no clear primary",data09_s5,2026-11-12T19:46:27
+P2E_S5_C1.1#007,yes,yes,326,494,"crowd multi-person 326-494, during; no clear primary",data09_s5,2026-11-12T19:46:27
+P2E_S5_C1.1#008,yes,yes,376,544,"crowd multi-person 376-544, during; no clear primary",data09_s5,2026-11-12T19:46:28
+P2E_S5_C1.1#009,yes,yes,426,594,"crowd multi-person 426-594, during; no clear primary",data09_s5,2026-11-12T19:46:28
+P2E_S5_C1.1#010,yes,yes,476,644,"crowd multi-person 476-644, during; no clear primary",data09_s5,2026-11-12T19:46:28
+P2E_S5_C1.1#011,yes,yes,526,694,"crowd multi-person 526-694, during; no clear primary",data09_s5,2026-11-12T19:46:29
+P2E_S5_C1.1#012,yes,yes,576,744,"crowd multi-person 576-744, during; no clear primary",data09_s5,2026-11-12T19:46:29
+P2E_S5_C1.1#013,yes,yes,626,794,"crowd multi-person 626-794, during; no clear primary",data09_s5,2026-11-12T19:46:29
+P2E_S5_C1.1#014,yes,yes,676,820,"crowd multi-person 676-820, during; no clear primary",data09_s5,2026-11-12T19:46:30
+P2E_S5_C1.1#015,yes,yes,726,816,"crowd multi-person 726-816, during; no clear primary",data09_s5,2026-11-12T19:46:30
+P2E_S5_C1.1#016,yes,yes,776,818,"crowd multi-person 776-818, during; no clear primary",data09_s5,2026-11-12T19:46:31
+P2L_S5_C1.1#000,no,no,0,96,,data09_s5,2026-11-12T19:46:32
+P2L_S5_C1.1#001,no,no,,,,data09_s5,2026-11-12T19:46:35
+P2L_S5_C1.1#002,yes,yes,876,966,"crowd multi-person 876-966, during; no clear primary",data09_s5,2026-11-12T19:47:13
+P2L_S5_C1.1#003,yes,yes,876,1014,"crowd multi-person 876-1014, during; no clear primary",data09_s5,2026-11-12T19:47:44
+P2L_S5_C1.1#004,yes,yes,898,1066,"crowd multi-person 898-1066, during; no clear primary",data09_s5,2026-11-12T19:48:40
+P2L_S5_C1.1#005,yes,yes,948,1116,"crowd multi-person 948-1116, during; no clear primary",data09_s5,2026-11-12T19:48:41
+P2L_S5_C1.1#006,yes,yes,998,1166,"crowd multi-person 998-1166, during; no clear primary",data09_s5,2026-11-12T19:49:04
+P2L_S5_C1.1#007,yes,yes,1048,1216,"crowd multi-person 1048-1216, during; no clear primary",data09_s5,2026-11-12T19:49:32
+P2L_S5_C1.1#008,yes,yes,1098,1266,"crowd multi-person 1098-1266, during; no clear primary",data09_s5,2026-11-12T19:49:57
+P2L_S5_C1.1#009,yes,yes,1148,1316,"crowd multi-person 1148-1316, during; no clear primary",data09_s5,2026-11-12T19:50:21
+P2L_S5_C1.1#010,yes,yes,1198,1366,"crowd multi-person 1198-1366, during; no clear primary",data09_s5,2026-11-12T19:50:47
+P2L_S5_C1.1#011,yes,yes,1248,1416,"crowd multi-person 1248-1416, during; no clear primary",data09_s5,2026-11-12T19:51:12
+P2L_S5_C1.1#012,yes,yes,1298,1466,"crowd multi-person 1298-1466, during; no clear primary",data09_s5,2026-11-12T19:51:42
+P2L_S5_C1.1#013,yes,yes,1348,1492,"crowd multi-person 1348-1492, during; no clear primary",data09_s5,2026-11-12T19:52:06
+P2L_S5_C1.1#014,yes,yes,1398,1488,"crowd multi-person 1398-1488, during; no clear primary",data09_s5,2026-11-12T19:52:29
+P2L_S5_C1.1#015,yes,yes,1448,1490,"crowd multi-person 1448-1490, during; no clear primary",data09_s5,2026-11-12T19:52:55

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Start EdgeLog Demo
+GenericName=Start Demo
+Comment=Start VLM + dashboard + Pi camera demo
+Exec=/path/to/edgelog/tools/start_demo/start_demo.sh
+Path=/path/to/edgelog/tools/start_demo
+Icon=/path/to/edgelog/tools/start_demo/icons/start-demo.png
+Terminal=true
+StartupNotify=true
+Categories=Utility;Development;

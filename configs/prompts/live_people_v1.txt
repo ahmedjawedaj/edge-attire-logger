@@ -1,0 +1,8 @@
+List every visible person in this image. Reply with JSON only, in the form {"people": [{"upper_colour": "...", "lower_colour": "...", "outerwear": "...", "bag": "...", "glasses": "..."}]}.
+Allowed values:
+- upper_colour, lower_colour: black, white, grey, brown, red, orange, yellow, green, blue, purple, pink, multicolour, other, unknown, not_visible
+- outerwear: none, jacket, coat, hoodie, other, unknown, not_visible
+- bag, glasses: present, absent, unknown, not_visible
+Use exactly one allowed token per field (no phrases like "dark trousers" or "yes").
+Striped, plaid, checkered, or multi-pattern tops → multicolour. bag/glasses: never use none/yes — use absent/present.
+Use unknown or not_visible instead of guessing. If nobody is visible, reply {"people": []}.

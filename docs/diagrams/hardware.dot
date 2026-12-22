@@ -1,0 +1,21 @@
+digraph G {
+
+graph [bgcolor="#ffffff", pad="0.3", nodesep="0.3", ranksep="0.6", fontname="Arial", fontsize=18];
+node [shape=box, style="rounded,filled", fillcolor="#eef5ff", color="#7a9ac2", fontname="Arial", fontsize=16, margin="0.18,0.12"];
+edge [color="#52667e", arrowsize=0.8, penwidth=1.5, fontname="Arial", fontsize=12];
+
+rankdir=TB;
+power [label="Official 27 W\nUSB-C supply"];
+camera [label="One fixed webcam\nLogitech C930e / USB"];
+pi [label="Raspberry Pi 5 — 8 GB\n64 GB microSD / 64-bit OS", fillcolor="#eaf7ef"];
+cooler [label="Active Cooler\nflat pads / recorded case setup"];
+pc [label="Developer PC\nSSH, conversion, annotation"];
+output [label="Local records + metrics\noptional dashboard"];
+{rank=same; power; camera; cooler}
+power -> pi [label="power"];
+camera -> pi [label="MJPEG"];
+cooler -> pi [dir=none, style=dashed];
+pi -> pc [label="network / SSH", dir=both];
+pi -> output;
+
+}

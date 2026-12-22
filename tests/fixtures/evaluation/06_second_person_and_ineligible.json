@@ -1,0 +1,117 @@
+{
+  "scenario": "second_person_and_ineligible",
+  "worked_example": "docs/SCORING_POLICY.md : Example 6 (second visible person, extra record, excluded passage)",
+  "description": "A passage with a declared unlabelled second person: records carry no identity, so the two records that fit the two people in that frame are unscored as ambiguous (policy D19) and the target leaves the definite recall denominator. The third record is still a definite false record, because it exceeds the people present. A record on an excluded passage is unscored, never a hit and never a false record (OPEN-5). Passage recall still shows that something was logged while the subject walked through.",
+  "stream": {
+    "stream_id": "fx_second_person",
+    "purpose": "synthetic scoring fixture",
+    "stream_class": "ordinary",
+    "labels_version": "fixture-events-v1",
+    "fps": 30,
+    "duration_s": 300.0,
+    "people_count_exact": true,
+    "portal_direction": "P1E",
+    "camera": "C1",
+    "events": [
+      {"event_id": "e000", "subject_id": "0015", "recording_day": "2026-10-16", "entry_t": 30.0,
+       "exit_t": 40.0, "pattern": "single", "window_source": "inspected",
+       "second_person_intervals": [[33.0, 38.0]]},
+      {"event_id": "e001", "subject_id": "0027", "recording_day": "2026-10-16", "entry_t": 100.0,
+       "exit_t": 110.0, "pattern": "single", "window_source": "inspected", "eligible": false,
+       "ineligible_reason": "passage marked unusable by the human passage check"}
+    ],
+    "segments": [
+      {"kind": "gap_background", "t_start": 0.0, "t_end": 30.0},
+      {"kind": "passage", "t_start": 30.0, "t_end": 40.0},
+      {"kind": "gap_background", "t_start": 40.0, "t_end": 100.0},
+      {"kind": "passage", "t_start": 100.0, "t_end": 110.0},
+      {"kind": "gap_background", "t_start": 110.0, "t_end": 300.0}
+    ]
+  },
+  "labels": {
+    "labels_version": "fixture-attributes-v1",
+    "guide_version": "annotation_guidance_v1",
+    "schema_version": "description_schema_2026-10-20",
+    "status": "synthetic_fixture_not_official",
+    "key_fields": ["subject_id", "view", "recording_day"],
+    "keys": [
+      {"subject_id": "0015", "view": "P1E_C1", "recording_day": "2026-10-16",
+       "attributes": {"upper_colour": "black", "lower_colour": "blue", "outerwear": "none",
+                      "bag": "absent", "glasses": "absent"}}
+    ]
+  },
+  "run": {
+    "manifest": {
+      "run_id": "fx_second_person_run", "config_id": "B0_teacher",
+      "evidence_scope": "synthetic_fixture_not_pi_evidence", "platform": "fixture",
+      "stream_id": "fx_second_person", "replay_speed": 1.0, "replay_speed_label": "1x",
+      "description_interval_seconds": 30, "observation_window_seconds": 300.0,
+      "run_completion_status": "completed", "termination_reason": null,
+      "stream_end_reason": "stream_end", "drain_end_reason": "queue_empty", "accounting_ok": true,
+      "job_frame_accounting": {"frames_seen": 9000, "sampling_skip": 8998, "offered": 2, "accepted": 2,
+                               "dropped_jobs": 0, "processed": 2, "failed": 0, "pending": 0},
+      "windows_mono": {"t_run0_mono": 1000.0, "t_stream_end_mono": 1300.0, "t_end_mono": 1301.0}
+    },
+    "jobs": [
+      {"job_id": "j00000", "source_id": "fx_second_person", "source_ts": 35.0,
+       "capture_mono": 1035.0, "enqueue_mono": 1035.01, "start_mono": 1035.02, "queue_wait_s": 0.01,
+       "end_mono": 1040.02, "post_mono": 1040.03, "parse_status": "ok", "schema_violations": [],
+       "n_people": 3, "n_records_posted": 3},
+      {"job_id": "j00001", "source_id": "fx_second_person", "source_ts": 105.0,
+       "capture_mono": 1105.0, "enqueue_mono": 1105.01, "start_mono": 1105.02, "queue_wait_s": 0.01,
+       "end_mono": 1110.02, "post_mono": 1110.03, "parse_status": "ok", "schema_violations": [],
+       "n_people": 1, "n_records_posted": 1}
+    ],
+    "records": [
+      {"record_id": "fx_second_person_run/j00000/0", "run_id": "fx_second_person_run", "job_id": "j00000",
+       "source_id": "fx_second_person", "source_ts": 35.0, "parse_status": "ok", "schema_valid": true,
+       "person_index": 0,
+       "attributes": {"upper_colour": "black", "lower_colour": "blue", "outerwear": "none",
+                      "bag": "absent", "glasses": "absent"}},
+      {"record_id": "fx_second_person_run/j00000/1", "run_id": "fx_second_person_run", "job_id": "j00000",
+       "source_id": "fx_second_person", "source_ts": 35.0, "parse_status": "ok", "schema_valid": true,
+       "person_index": 1,
+       "attributes": {"upper_colour": "white", "lower_colour": "black", "outerwear": "none",
+                      "bag": "present", "glasses": "unknown"}},
+      {"record_id": "fx_second_person_run/j00000/2", "run_id": "fx_second_person_run", "job_id": "j00000",
+       "source_id": "fx_second_person", "source_ts": 35.0, "parse_status": "ok", "schema_valid": true,
+       "person_index": 2,
+       "attributes": {"upper_colour": "grey", "lower_colour": "grey", "outerwear": "none",
+                      "bag": "absent", "glasses": "absent"}},
+      {"record_id": "fx_second_person_run/j00001/0", "run_id": "fx_second_person_run", "job_id": "j00001",
+       "source_id": "fx_second_person", "source_ts": 105.0, "parse_status": "ok", "schema_valid": true,
+       "person_index": 0,
+       "attributes": {"upper_colour": "red", "lower_colour": "black", "outerwear": "jacket",
+                      "bag": "absent", "glasses": "absent"}}
+    ]
+  },
+  "expected": {
+    "stream_class": "ordinary",
+    "targets": {"targets_total": 2, "targets_eligible": 1, "targets_ineligible": 1,
+                "targets_definitely_scorable": 0, "targets_ambiguous_excluded": 1,
+                "eligible_passages": 1},
+    "recall": {"all": {"value": null, "numerator": 0, "denominator": 0},
+               "sampled": {"value": null, "numerator": 0, "denominator": 0},
+               "passage": {"value": 1.0, "numerator": 1, "denominator": 1},
+               "ambiguous_targets": 1, "ambiguous_records": 2, "miss_reasons": {}},
+    "records": {"records_total": 4, "hits": 0, "duplicates": 0, "false_records": 1,
+                "unscored_unidentified_person": 0, "unscored_ambiguous_multi_person": 2,
+                "unscored_ineligible_target": 1, "orphan": 0},
+    "record_classes": {"fx_second_person_run/j00000/0": "unscored_ambiguous_multi_person",
+                       "fx_second_person_run/j00000/1": "unscored_ambiguous_multi_person",
+                       "fx_second_person_run/j00000/2": "false",
+                       "fx_second_person_run/j00001/0": "unscored_ineligible_target"},
+    "record_reasons": {"fx_second_person_run/j00000/2":
+                       "extra_record_beyond_people_present_in_captured_frame"},
+    "record_people_present": {"fx_second_person_run/j00000/0": 2},
+    "error_rates": {"footage_seconds_observed": 300.0, "duplicate_per_hour": 0.0, "false_per_hour": 12.0},
+    "delay": {"n": 0, "p50": null, "censored": 1},
+    "attributes": {"accuracy_strict": {"value": null, "numerator": 0, "denominator": 0}},
+    "crowded_diagnostic": {"multi_person_frames": 1, "frames_with_more_records_than_people": 1,
+                           "frames_with_fewer_records_than_people": 0, "frames_with_matching_count": 0},
+    "summary_fields": {"entry_recall": null, "false_records": 1, "false_records_per_hour": 12.0,
+                       "attribute_accuracy": null},
+    "run_completeness": {"report_completeness": "complete", "drain_complete": true},
+    "thresholds": {"certified": false}
+  }
+}

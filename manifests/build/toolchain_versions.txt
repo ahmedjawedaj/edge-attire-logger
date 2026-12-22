@@ -1,0 +1,5 @@
+gcc (Debian 14.2.0-19) 14.2.0
+cmake version 3.31.6
+Python 3.13.5
+version: 0.7.0-dev (build 11669, commit 620d2225c)
+built with GNU 14.2.0 for Linux aarch64

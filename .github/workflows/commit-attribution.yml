@@ -1,0 +1,56 @@
+name: Commit attribution
+
+# Every commit a pull request *adds* must not be authored by, or credit,
+# Claude/Anthropic. Humans and ordinary automation such as dependabot[bot] are
+# valid authors here - this is not a general bot ban. The rule is
+# tools/attribution_policy.py - the same module the local commit-msg hook runs,
+# so this job cannot disagree with what a teammate saw before pushing.
+#
+# Only the range base..head is checked. Pre-existing history on the base branch
+# is outside the range, so the legacy Claude co-author trailers already in
+# `main` are not re-reported on every unrelated pull request; cleaning those up
+# is a separate, deliberate history decision.
+#
+# No path filter: attribution applies to all commits, not to a subset of files.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  new-commits:
+    name: New commits carry no Claude attribution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Full history: rev-list needs both endpoints of the range.
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Check the commits this pull request adds
+        # The two SHAs are passed as environment variables, never interpolated
+        # into the shell: ${{ }} expansion of attacker-controlled pull request
+        # text would be a script-injection hole. Both values are commit SHAs
+        # supplied by GitHub, and the Python reads them from the environment.
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, 'tools')
+          import attribution_policy
+          base, head = os.environ['BASE_SHA'], os.environ['HEAD_SHA']
+          sys.exit(attribution_policy.main(['--range', f'{base}..{head}']))
+          PY
+      - name: Test the policy itself
+        run: python -m unittest tests.test_commit_attribution -v

@@ -1,0 +1,25 @@
+digraph G {
+
+graph [bgcolor="#ffffff", pad="0.3", nodesep="0.3", ranksep="0.6", fontname="Arial", fontsize=18];
+node [shape=box, style="rounded,filled", fillcolor="#eef5ff", color="#7a9ac2", fontname="Arial", fontsize=16, margin="0.18,0.12"];
+edge [color="#52667e", arrowsize=0.8, penwidth=1.5, fontname="Arial", fontsize=12];
+
+rankdir=TB;
+start [label="Repo + reliability fixes\n+ development annotation pilot"];
+passage [label="Passage checks +\nindependent QA"];
+streams [label="Frozen ordinary\n+ crowded stress streams"];
+inference [label="Official Pi B0\nat 1x"];
+clothes [label="Blind clothing labels\n+ independent QA"];
+eval [label="Evaluator + Pi\ncharacterization"];
+freeze [label="Score + freeze B0", fillcolor="#eaf7ef"];
+opt [label="Scheduling, cache, affinity\ngating curve + crop Pareto"];
+compress [label="Decoder / vision / detector quantization\n+ one further compression method"];
+deliver [label="Integrated Pi demo\nreport + reproducible release", fillcolor="#eaf7ef"];
+addon [label="Optional visit analytics\ndashboard + research", fillcolor="#fff4df"];
+start -> passage -> streams -> inference -> freeze;
+passage -> clothes -> freeze;
+start -> eval -> freeze;
+freeze -> opt -> compress -> deliver;
+deliver -> addon [style=dashed, label="if budget permits"];
+
+}

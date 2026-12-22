@@ -1,0 +1,98 @@
+name: Runtime build
+
+# Builds the pinned llama.cpp CPU runtime natively and checks the identity of the binary it produced.
+# No model weights, no download, no inference. The pinned commit and the timing patch are listed in
+# manifests/models.json and patches/llama.cpp.
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/runtime-build.yml
+      - scripts/build_llama.py
+      - src/runtime_identity.py
+      - patches/**
+      - manifests/models.json
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/runtime-build.yml
+      - scripts/build_llama.py
+      - src/runtime_identity.py
+      - patches/**
+      - manifests/models.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-cpu-runtime:
+    name: Linux CPU runtime build and identity (no weights)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential libssl-dev ccache
+      - name: Record the pins this build must match
+        id: pins
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import hashlib, json, pathlib
+          spec = json.loads(pathlib.Path('manifests/models.json').read_text())
+          digest = hashlib.sha256()
+          for patch in sorted(pathlib.Path('patches/llama.cpp').glob('*.patch')):
+              digest.update(patch.read_bytes())
+          print(f"commit={spec['llama_cpp_commit']}")
+          print(f"patches={digest.hexdigest()}")
+          PY
+      # The commit is pinned, so a warm compiler cache turns this job into a short rebuild.
+      - name: Cache the compiler cache for this commit and patch set
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-linux-cpu-${{ steps.pins.outputs.commit }}-${{ steps.pins.outputs.patches }}-${{ github.run_id }}
+          restore-keys: |
+            ccache-linux-cpu-${{ steps.pins.outputs.commit }}-${{ steps.pins.outputs.patches }}-
+            ccache-linux-cpu-${{ steps.pins.outputs.commit }}-
+      - name: Build the pinned CPU runtime (llama-server only)
+        run: python scripts/build_llama.py --backend cpu --targets llama-server --jobs 4
+      - name: Check the built runtime's identity, backend and devices
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, 'src')
+          import runtime_identity as ri
+          binary = pathlib.Path('third_party/llama.cpp-linux-cpu/build/bin/llama-server')
+          record = ri.describe_runtime('.', binary, backend='cpu')
+          print(json.dumps({key: record[key] for key in
+                            ('commit', 'source', 'provenance_strength', 'verified', 'reasons',
+                             'devices', 'backend_available')}, indent=2))
+          print('version:', record['binary']['version'])
+          assert record['verified'], record['reasons']
+          assert record['commit'] == record['pinned_commit']
+          assert record['backend_available'] is True
+          accelerators = [d for d in record['devices'] if d.upper().startswith(('MTL', 'CUDA', 'GPU'))]
+          assert not accelerators, f'a CPU build must not advertise {accelerators}'
+          print('PASS: native Linux CPU runtime matches the pinned commit and the approved timing patch')
+          PY
+      - name: Show the recorded build evidence (text only)
+        if: always()
+        run: |
+          evidence=third_party/build_evidence/linux-cpu
+          for file in llama_cpp_commit.txt llama_cpp_patches_sha256.txt toolchain_versions.txt build.json; do
+            if test -f "$evidence/$file"; then
+              echo "===== $file"
+              cat "$evidence/$file"
+            fi
+          done

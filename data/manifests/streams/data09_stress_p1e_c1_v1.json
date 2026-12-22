@@ -1,0 +1,785 @@
+{
+ "stream_id": "data09_stress_p1e_c1_v1",
+ "purpose": "crowded stress evaluation stream (DATA-09; keep scores separate from ordinary)",
+ "stream_class": "crowded_stress",
+ "people_count_exact": false,
+ "dataset": "ChokePoint (CC BY-NC 4.0, cite Wong et al. CVPRW 2011)",
+ "portal_direction": "P1E",
+ "camera": "C1",
+ "fps": 30,
+ "width": 800,
+ "height": 600,
+ "duration_s": 3.467,
+ "n_events": 1,
+ "composition": {
+  "seed": 20261105,
+  "split": "split_v1",
+  "split_sha256": "8fa9e8dcc2a2a1cea56e6f1f8261e24a98525c3f23b04105fdbda4e6a548b448",
+  "gap_s": [
+   1.0,
+   2.0
+  ],
+  "repeat_aa": 0.2,
+  "repeat_aba": 0.1,
+  "hard_negatives": false,
+  "stress": true,
+  "inspection_file_sha256": "1d9a2e98af1c03716dd9be0a4df9bd710597e0cfafaf3123e43c85f2a5dd668f",
+  "passages_file_sha256": "e5b65a67276a619ea5555310b13094637be34cf23922cf62f4d07d61ab2a1fc9",
+  "n_passages_used": 1,
+  "excluded_counts": {
+   "not_stress_crowded": 39
+  },
+  "excluded_passages": [
+   {
+    "passage_id": "P1E_S1_C1#003",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S1_C1#004",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S1_C1#006",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S1_C1#008",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S1_C1#009",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S1_C1#014",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S1_C1#015",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S1_C1#018",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S1_C1#021",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S1_C1#023",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S2_C1#004",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S2_C1#005",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S2_C1#007",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S2_C1#009",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S2_C1#011",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S2_C1#015",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S2_C1#017",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S2_C1#023",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S2_C1#024",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S3_C1#000",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S3_C1#003",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S3_C1#006",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S3_C1#009",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S3_C1#011",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S3_C1#014",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S3_C1#015",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S3_C1#016",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S3_C1#017",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S3_C1#020",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S4_C1#001",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S4_C1#003",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S4_C1#004",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S4_C1#009",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S4_C1#010",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S4_C1#012",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S4_C1#015",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S4_C1#019",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S4_C1#021",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   },
+   {
+    "passage_id": "P1E_S4_C1#023",
+    "reason": "not_stress_crowded",
+    "detail": "single-person passage left out of the crowded stress stream"
+   }
+  ]
+ },
+ "events": [
+  {
+   "event_id": "e000",
+   "subject_id": "0016",
+   "passage_id": "P1E_S2_C1#013",
+   "recording_day": "2010-04-16",
+   "entry_t": 1.1,
+   "exit_t": 2.333,
+   "pattern": "crowded",
+   "window_source": "inspected"
+  }
+ ],
+ "segments": [
+  {
+   "kind": "gap_background",
+   "t_start": 0.0,
+   "t_end": 1.1,
+   "recording": "P1E_S2_C1"
+  },
+  {
+   "kind": "passage",
+   "t_start": 1.1,
+   "t_end": 2.333,
+   "passage_id": "P1E_S2_C1#013",
+   "subject_id": "0016"
+  },
+  {
+   "kind": "gap_background",
+   "t_start": 2.333,
+   "t_end": 3.467,
+   "recording": "P1E_S2_C1"
+  }
+ ],
+ "frames": [
+  {
+   "t": 0.0,
+   "path": "chokepoint/frames/P1E_S2_C1/00000000.jpg",
+   "sha256": "e0e26e4e4ef28042fd7cf136ab20ee92380854157b5228492b4bf7885ddc7fa7"
+  },
+  {
+   "t": 0.0333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000001.jpg",
+   "sha256": "33ec388bb1ef038fdf872d5cce7746674483de32992dfcfe13895778ec1cc135"
+  },
+  {
+   "t": 0.0667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000002.jpg",
+   "sha256": "944bde7b050aac6f3272714fb972a0ced9ad4dd078048d081edd620856158e14"
+  },
+  {
+   "t": 0.1,
+   "path": "chokepoint/frames/P1E_S2_C1/00000003.jpg",
+   "sha256": "652fd3cb0c40b2af8841841e10d9fdd078dd2103a30a977a321c2e8a45ffa17d"
+  },
+  {
+   "t": 0.1333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000004.jpg",
+   "sha256": "2beb7efeb9cb72dd272398f254d7948d44c7e40bb8663c7e814d83a3d025b216"
+  },
+  {
+   "t": 0.1667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000005.jpg",
+   "sha256": "e33636f4a604752a04df1e62837b001de1f16609f98615aa0878407ce105a9f0"
+  },
+  {
+   "t": 0.2,
+   "path": "chokepoint/frames/P1E_S2_C1/00000006.jpg",
+   "sha256": "218876e45346efb5200ffa73f6774c83715f63226063c5730e7be6345e58b04f"
+  },
+  {
+   "t": 0.2333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000007.jpg",
+   "sha256": "c6ef49e3336b2800321aa83f10d90416d3f8b3d20fe70fd122ab5df17618bcd6"
+  },
+  {
+   "t": 0.2667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000008.jpg",
+   "sha256": "b0119b034eaf0c069e94d3400a90650fbd28ebc39062645ef86889b28207c0ae"
+  },
+  {
+   "t": 0.3,
+   "path": "chokepoint/frames/P1E_S2_C1/00000009.jpg",
+   "sha256": "95eb060a00921589cb9179b6b216db4ee6b8871aed7c6c238cae90baeff1357b"
+  },
+  {
+   "t": 0.3333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000010.jpg",
+   "sha256": "2a8cd83b8e645851ba6752da21fea27e33a465166a8b5638f8bb9f8df1f57913"
+  },
+  {
+   "t": 0.3667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000011.jpg",
+   "sha256": "a42bc19ce416d5d6da0f76d7eb69c981a69a9b71b24bf91db816dab3d0e9b07b"
+  },
+  {
+   "t": 0.4,
+   "path": "chokepoint/frames/P1E_S2_C1/00000012.jpg",
+   "sha256": "68a9633dae7da4bce44cfca46e37006ff6aa03611a5e636317f4a68c10aff588"
+  },
+  {
+   "t": 0.4333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000013.jpg",
+   "sha256": "25cc7f97ad481bbbf782366aa0e65d3da36b58d5f2bed4a326dbca1869d5d159"
+  },
+  {
+   "t": 0.4667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000014.jpg",
+   "sha256": "19f4b115b905482134b3f78768fbca8a644292986a061892ee791b6eb7cb08fd"
+  },
+  {
+   "t": 0.5,
+   "path": "chokepoint/frames/P1E_S2_C1/00000015.jpg",
+   "sha256": "73b701bd0f69c9b8a86a8f9174cc8149fb9048b38646bc1ad811f49dfdd94c8e"
+  },
+  {
+   "t": 0.5333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000016.jpg",
+   "sha256": "31002b17cb780ceafc71076eb850b92a43f11925366b54e42e91398869cc3798"
+  },
+  {
+   "t": 0.5667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000017.jpg",
+   "sha256": "26e2cbf03f224745e848920daf02054f7f2436a37695163e0bb262bb9bd93f67"
+  },
+  {
+   "t": 0.6,
+   "path": "chokepoint/frames/P1E_S2_C1/00000018.jpg",
+   "sha256": "17a0c05deeda842fffff479c11ece02598fab9950f37ff2c01f7ebfe6b7455e6"
+  },
+  {
+   "t": 0.6333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000019.jpg",
+   "sha256": "1848741902252d81812e6d303e28d4e4037a8503edbdbeb470b57fe54a35510c"
+  },
+  {
+   "t": 0.6667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000020.jpg",
+   "sha256": "ceb1ef97d68533e8614a88bc0c107f1176ad4b486928635be62591a8889790de"
+  },
+  {
+   "t": 0.7,
+   "path": "chokepoint/frames/P1E_S2_C1/00000021.jpg",
+   "sha256": "663d0ad1402ea1ddafc5b069d169e77a57f110a2e02ea8322837204e970ad938"
+  },
+  {
+   "t": 0.7333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000022.jpg",
+   "sha256": "4167a831f7f62fc22d14e05943beefc38f620c12f5a8c6ed806ae0466219f218"
+  },
+  {
+   "t": 0.7667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000023.jpg",
+   "sha256": "cbd470747c8815705770edd803af19767338c5975a9b6569cab919f9b75ea093"
+  },
+  {
+   "t": 0.8,
+   "path": "chokepoint/frames/P1E_S2_C1/00000024.jpg",
+   "sha256": "2d07b634d5a4a275da4e9d256e9a581691c5f7fe8ed67d16dcc4559b9cea8ef8"
+  },
+  {
+   "t": 0.8333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000025.jpg",
+   "sha256": "25fdcfa5aa307852d97bd5a2c2f9c4b69457cdd66ef8d303c076331e6d02545a"
+  },
+  {
+   "t": 0.8667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000026.jpg",
+   "sha256": "2265b7e8dfe8561de033642ec6f815cae479332e317365be2078f0950e544839"
+  },
+  {
+   "t": 0.9,
+   "path": "chokepoint/frames/P1E_S2_C1/00000027.jpg",
+   "sha256": "f89a4e31b28d313d74ba9100f4bf48187000f3ec28e69bb098c17bd68a941fec"
+  },
+  {
+   "t": 0.9333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000028.jpg",
+   "sha256": "ce3e26c8e28259246a739b209669b270bfdd14e6bfb6b024061d21f027912f4a"
+  },
+  {
+   "t": 0.9667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000029.jpg",
+   "sha256": "cdd56130d420c5b274edc420981f62ccd08ced838bf2d4e460e5da2878c5bc1f"
+  },
+  {
+   "t": 1.0,
+   "path": "chokepoint/frames/P1E_S2_C1/00000030.jpg",
+   "sha256": "2e9a015343f9fb20b40492a616f7177d0c80694b704247bdfbe8639fa91444c5"
+  },
+  {
+   "t": 1.0333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000031.jpg",
+   "sha256": "2e9a015343f9fb20b40492a616f7177d0c80694b704247bdfbe8639fa91444c5"
+  },
+  {
+   "t": 1.0667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000032.jpg",
+   "sha256": "ef5e7ea08e9708f216117a5a4c2e3fa4f5d97d3abe4560e983c88c1b13b17add"
+  },
+  {
+   "t": 1.1,
+   "path": "chokepoint/frames/P1E_S2_C1/00002462.jpg",
+   "sha256": "83a690d13cc2fc5d927bcc56ebcd54e1bc5d66844245c91d74f9dfc474a5a862"
+  },
+  {
+   "t": 1.1333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002463.jpg",
+   "sha256": "de04c8f85376e67af09266fa08663322a09ab918f9933114dfbc440bfe49c897"
+  },
+  {
+   "t": 1.1667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002464.jpg",
+   "sha256": "de04c8f85376e67af09266fa08663322a09ab918f9933114dfbc440bfe49c897"
+  },
+  {
+   "t": 1.2,
+   "path": "chokepoint/frames/P1E_S2_C1/00002465.jpg",
+   "sha256": "08187ef1a3a5b3245f90d62347c92d0ff3492a097402b86687b947c0777b85d2"
+  },
+  {
+   "t": 1.2333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002466.jpg",
+   "sha256": "08187ef1a3a5b3245f90d62347c92d0ff3492a097402b86687b947c0777b85d2"
+  },
+  {
+   "t": 1.2667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002467.jpg",
+   "sha256": "83ead7cece9bdf7c1e0894f809faed79cd6f305a670c3c8b7c44a31fe8657e61"
+  },
+  {
+   "t": 1.3,
+   "path": "chokepoint/frames/P1E_S2_C1/00002468.jpg",
+   "sha256": "c3273b109fd6d02c6ede0004fa5172009f4dcffc90cf12605d1bea2d0ac6696e"
+  },
+  {
+   "t": 1.3333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002469.jpg",
+   "sha256": "c3273b109fd6d02c6ede0004fa5172009f4dcffc90cf12605d1bea2d0ac6696e"
+  },
+  {
+   "t": 1.3667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002470.jpg",
+   "sha256": "33bcf098fd124a7b906746ec731f923ddbd7117b76a9a5c6686afd1a8e89885d"
+  },
+  {
+   "t": 1.4,
+   "path": "chokepoint/frames/P1E_S2_C1/00002471.jpg",
+   "sha256": "33bcf098fd124a7b906746ec731f923ddbd7117b76a9a5c6686afd1a8e89885d"
+  },
+  {
+   "t": 1.4333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002472.jpg",
+   "sha256": "5e65e5650cd28f66c346c334579db9f7b31e305815547e61504dc8c11ff989ac"
+  },
+  {
+   "t": 1.4667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002473.jpg",
+   "sha256": "d450544f00c36e23eaff9d3c8c5074e26f09de0eeec939d7c4d0e1f686ed0107"
+  },
+  {
+   "t": 1.5,
+   "path": "chokepoint/frames/P1E_S2_C1/00002474.jpg",
+   "sha256": "20f105f0258bfb15f0f51b386247452b1e9584c1fc04cb213be56ea996bfe48b"
+  },
+  {
+   "t": 1.5333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002475.jpg",
+   "sha256": "1bc35f392a5f5075e8a976f1b1b71c4ce847d72618a548680b485f49a11b86e0"
+  },
+  {
+   "t": 1.5667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002476.jpg",
+   "sha256": "06a1a4c91df8e125db008125d48e53bb3da636f27b69092450ac49570ba71d88"
+  },
+  {
+   "t": 1.6,
+   "path": "chokepoint/frames/P1E_S2_C1/00002477.jpg",
+   "sha256": "5048c26353c54b5034d4be2bc4757b77870d75c3aaecfba94a56c5db32f8bc45"
+  },
+  {
+   "t": 1.6333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002478.jpg",
+   "sha256": "95e5527c4fcb4cdf492d994411f0f592c3a1cc37f6dc88e8f2ffdd7ce7418256"
+  },
+  {
+   "t": 1.6667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002479.jpg",
+   "sha256": "2401cc1de9e69efa6b57c383b3fdc2c88fde48f2d647c86940a344ca0fff50eb"
+  },
+  {
+   "t": 1.7,
+   "path": "chokepoint/frames/P1E_S2_C1/00002480.jpg",
+   "sha256": "a8d9125edad4da2ae02ee7862034b4e9a911aaf4a5fc91abeb6a551eb912fc76"
+  },
+  {
+   "t": 1.7333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002481.jpg",
+   "sha256": "4d171610107dc5e8c10f8def729971e1f05ca9adb622cd2a744c67b44b6f0553"
+  },
+  {
+   "t": 1.7667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002482.jpg",
+   "sha256": "405d59c2efa10c4474cf03769657111673cbb549b2ef74a0788ac5a6526134bc"
+  },
+  {
+   "t": 1.8,
+   "path": "chokepoint/frames/P1E_S2_C1/00002483.jpg",
+   "sha256": "c01eee290100b3c0540b93aefd7483b4d964d849288b629aa685ed3d67167830"
+  },
+  {
+   "t": 1.8333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002484.jpg",
+   "sha256": "d4487ec2d3d090bbe7e1d104ccde8cf0caf70e59bf8748a62b0e2b77b645b703"
+  },
+  {
+   "t": 1.8667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002485.jpg",
+   "sha256": "7a698f76236868ef38d1928a93324fb7e20675e5aea89e96a8e760196aa0c024"
+  },
+  {
+   "t": 1.9,
+   "path": "chokepoint/frames/P1E_S2_C1/00002486.jpg",
+   "sha256": "3dd9e4db2c99a0290247b416f892401eef8ed0cc292b323a620b64411d3af483"
+  },
+  {
+   "t": 1.9333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002487.jpg",
+   "sha256": "0c3285eca791c72c966578231f857141970220b591daaa2898b68ce5b8d094df"
+  },
+  {
+   "t": 1.9667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002488.jpg",
+   "sha256": "5ea8ea11dedd69cbd7c75a23fdb26e93f6b85c6f7b7883607c46e4a0c6bb871b"
+  },
+  {
+   "t": 2.0,
+   "path": "chokepoint/frames/P1E_S2_C1/00002489.jpg",
+   "sha256": "d9a064df748c07deaa86f1fa4eb7dd10f67f75c982ab91b9023546cf06e2492b"
+  },
+  {
+   "t": 2.0333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002490.jpg",
+   "sha256": "68f4693e6188acdc37fbfa9bc23a6b460fafeea8f92f9a3eab40c270e464cf42"
+  },
+  {
+   "t": 2.0667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002491.jpg",
+   "sha256": "27795bd4c53b814d7a9cd2708408211f10705a58a49b73d9db2d0831a5b9cb3f"
+  },
+  {
+   "t": 2.1,
+   "path": "chokepoint/frames/P1E_S2_C1/00002492.jpg",
+   "sha256": "cbbdb81cb46ace18f7d94b90dc542ee977a503e959d77520a09167eb6c5c030a"
+  },
+  {
+   "t": 2.1333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002493.jpg",
+   "sha256": "368cba81eb51b6f53c7b5da23f90189bf64b7607f38a7f2b08b907dfe196679c"
+  },
+  {
+   "t": 2.1667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002494.jpg",
+   "sha256": "a8db28aeb833036f59608548f50677d06ae998736a08868d3a78a7bb63d5dc7a"
+  },
+  {
+   "t": 2.2,
+   "path": "chokepoint/frames/P1E_S2_C1/00002495.jpg",
+   "sha256": "60ab24a3c7ecdcdbadaee7ca86e5d7b1146a04351366205dd0e2817ebe2569e9"
+  },
+  {
+   "t": 2.2333,
+   "path": "chokepoint/frames/P1E_S2_C1/00002496.jpg",
+   "sha256": "226e4b3183b71a0ac1002e9e05f2d2a352132195f41e14352f82b6b170856b23"
+  },
+  {
+   "t": 2.2667,
+   "path": "chokepoint/frames/P1E_S2_C1/00002497.jpg",
+   "sha256": "23374bf6b349c8ca95ea3f21c73eeb5bad936b9d8b8853a13c0ae99a2a8c96de"
+  },
+  {
+   "t": 2.3,
+   "path": "chokepoint/frames/P1E_S2_C1/00002498.jpg",
+   "sha256": "c16c0549b7c4738f310d0f211e2725a17cdab1b2af929de55938417de8b2ae74"
+  },
+  {
+   "t": 2.3333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000000.jpg",
+   "sha256": "e0e26e4e4ef28042fd7cf136ab20ee92380854157b5228492b4bf7885ddc7fa7"
+  },
+  {
+   "t": 2.3667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000001.jpg",
+   "sha256": "33ec388bb1ef038fdf872d5cce7746674483de32992dfcfe13895778ec1cc135"
+  },
+  {
+   "t": 2.4,
+   "path": "chokepoint/frames/P1E_S2_C1/00000002.jpg",
+   "sha256": "944bde7b050aac6f3272714fb972a0ced9ad4dd078048d081edd620856158e14"
+  },
+  {
+   "t": 2.4333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000003.jpg",
+   "sha256": "652fd3cb0c40b2af8841841e10d9fdd078dd2103a30a977a321c2e8a45ffa17d"
+  },
+  {
+   "t": 2.4667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000004.jpg",
+   "sha256": "2beb7efeb9cb72dd272398f254d7948d44c7e40bb8663c7e814d83a3d025b216"
+  },
+  {
+   "t": 2.5,
+   "path": "chokepoint/frames/P1E_S2_C1/00000005.jpg",
+   "sha256": "e33636f4a604752a04df1e62837b001de1f16609f98615aa0878407ce105a9f0"
+  },
+  {
+   "t": 2.5333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000006.jpg",
+   "sha256": "218876e45346efb5200ffa73f6774c83715f63226063c5730e7be6345e58b04f"
+  },
+  {
+   "t": 2.5667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000007.jpg",
+   "sha256": "c6ef49e3336b2800321aa83f10d90416d3f8b3d20fe70fd122ab5df17618bcd6"
+  },
+  {
+   "t": 2.6,
+   "path": "chokepoint/frames/P1E_S2_C1/00000008.jpg",
+   "sha256": "b0119b034eaf0c069e94d3400a90650fbd28ebc39062645ef86889b28207c0ae"
+  },
+  {
+   "t": 2.6333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000009.jpg",
+   "sha256": "95eb060a00921589cb9179b6b216db4ee6b8871aed7c6c238cae90baeff1357b"
+  },
+  {
+   "t": 2.6667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000010.jpg",
+   "sha256": "2a8cd83b8e645851ba6752da21fea27e33a465166a8b5638f8bb9f8df1f57913"
+  },
+  {
+   "t": 2.7,
+   "path": "chokepoint/frames/P1E_S2_C1/00000011.jpg",
+   "sha256": "a42bc19ce416d5d6da0f76d7eb69c981a69a9b71b24bf91db816dab3d0e9b07b"
+  },
+  {
+   "t": 2.7333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000012.jpg",
+   "sha256": "68a9633dae7da4bce44cfca46e37006ff6aa03611a5e636317f4a68c10aff588"
+  },
+  {
+   "t": 2.7667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000013.jpg",
+   "sha256": "25cc7f97ad481bbbf782366aa0e65d3da36b58d5f2bed4a326dbca1869d5d159"
+  },
+  {
+   "t": 2.8,
+   "path": "chokepoint/frames/P1E_S2_C1/00000014.jpg",
+   "sha256": "19f4b115b905482134b3f78768fbca8a644292986a061892ee791b6eb7cb08fd"
+  },
+  {
+   "t": 2.8333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000015.jpg",
+   "sha256": "73b701bd0f69c9b8a86a8f9174cc8149fb9048b38646bc1ad811f49dfdd94c8e"
+  },
+  {
+   "t": 2.8667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000016.jpg",
+   "sha256": "31002b17cb780ceafc71076eb850b92a43f11925366b54e42e91398869cc3798"
+  },
+  {
+   "t": 2.9,
+   "path": "chokepoint/frames/P1E_S2_C1/00000017.jpg",
+   "sha256": "26e2cbf03f224745e848920daf02054f7f2436a37695163e0bb262bb9bd93f67"
+  },
+  {
+   "t": 2.9333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000018.jpg",
+   "sha256": "17a0c05deeda842fffff479c11ece02598fab9950f37ff2c01f7ebfe6b7455e6"
+  },
+  {
+   "t": 2.9667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000019.jpg",
+   "sha256": "1848741902252d81812e6d303e28d4e4037a8503edbdbeb470b57fe54a35510c"
+  },
+  {
+   "t": 3.0,
+   "path": "chokepoint/frames/P1E_S2_C1/00000020.jpg",
+   "sha256": "ceb1ef97d68533e8614a88bc0c107f1176ad4b486928635be62591a8889790de"
+  },
+  {
+   "t": 3.0333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000021.jpg",
+   "sha256": "663d0ad1402ea1ddafc5b069d169e77a57f110a2e02ea8322837204e970ad938"
+  },
+  {
+   "t": 3.0667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000022.jpg",
+   "sha256": "4167a831f7f62fc22d14e05943beefc38f620c12f5a8c6ed806ae0466219f218"
+  },
+  {
+   "t": 3.1,
+   "path": "chokepoint/frames/P1E_S2_C1/00000023.jpg",
+   "sha256": "cbd470747c8815705770edd803af19767338c5975a9b6569cab919f9b75ea093"
+  },
+  {
+   "t": 3.1333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000024.jpg",
+   "sha256": "2d07b634d5a4a275da4e9d256e9a581691c5f7fe8ed67d16dcc4559b9cea8ef8"
+  },
+  {
+   "t": 3.1667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000025.jpg",
+   "sha256": "25fdcfa5aa307852d97bd5a2c2f9c4b69457cdd66ef8d303c076331e6d02545a"
+  },
+  {
+   "t": 3.2,
+   "path": "chokepoint/frames/P1E_S2_C1/00000026.jpg",
+   "sha256": "2265b7e8dfe8561de033642ec6f815cae479332e317365be2078f0950e544839"
+  },
+  {
+   "t": 3.2333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000027.jpg",
+   "sha256": "f89a4e31b28d313d74ba9100f4bf48187000f3ec28e69bb098c17bd68a941fec"
+  },
+  {
+   "t": 3.2667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000028.jpg",
+   "sha256": "ce3e26c8e28259246a739b209669b270bfdd14e6bfb6b024061d21f027912f4a"
+  },
+  {
+   "t": 3.3,
+   "path": "chokepoint/frames/P1E_S2_C1/00000029.jpg",
+   "sha256": "cdd56130d420c5b274edc420981f62ccd08ced838bf2d4e460e5da2878c5bc1f"
+  },
+  {
+   "t": 3.3333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000030.jpg",
+   "sha256": "2e9a015343f9fb20b40492a616f7177d0c80694b704247bdfbe8639fa91444c5"
+  },
+  {
+   "t": 3.3667,
+   "path": "chokepoint/frames/P1E_S2_C1/00000031.jpg",
+   "sha256": "2e9a015343f9fb20b40492a616f7177d0c80694b704247bdfbe8639fa91444c5"
+  },
+  {
+   "t": 3.4,
+   "path": "chokepoint/frames/P1E_S2_C1/00000032.jpg",
+   "sha256": "ef5e7ea08e9708f216117a5a4c2e3fa4f5d97d3abe4560e983c88c1b13b17add"
+  },
+  {
+   "t": 3.4333,
+   "path": "chokepoint/frames/P1E_S2_C1/00000033.jpg",
+   "sha256": "eb5fad6da7aaf42719e490f9bbe27d7e9fb66b2e7ef061fa0d764f4ff032d384"
+  }
+ ]
+}

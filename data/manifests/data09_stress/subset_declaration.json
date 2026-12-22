@@ -1,0 +1,31 @@
+{
+  "task": "DATA-09",
+  "updated_utc": "2026-11-12T14:55:54Z",
+  "s5_target_subset": [
+    {
+      "sequence": "P2L_S5",
+      "recording": "P2L_S5_C1.1",
+      "status": "labeled_diagnostic",
+      "usable_windows": 14,
+      "unusable_windows": 2
+    },
+    {
+      "sequence": "P2E_S5",
+      "recording": "P2E_S5_C1.1",
+      "status": "labeled_diagnostic",
+      "usable_windows": 16,
+      "unusable_windows": 1
+    }
+  ],
+  "s5_inspection": "data/manifests/data09_stress/passages_inspection_s5_v1.csv",
+  "s5_manual_events": "data/manifests/data09_stress/manual_events_s5_v1.csv",
+  "s5_counts": {
+    "windows": 33,
+    "usable": 30,
+    "unusable_no_people": 3,
+    "second_person_yes": 29
+  },
+  "first_cut_stream_id": "data09_stress_p1e_c1_v1",
+  "scoring": "separate crowded_stress class; people_count_exact false; never pool with ordinary",
+  "ahmed_only": "accept official stress subset / S5 release"
+}

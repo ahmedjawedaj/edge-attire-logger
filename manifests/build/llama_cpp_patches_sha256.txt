@@ -1,0 +1,1 @@
+b9205fee511869a5a78cd674d48cf3cd430d000d6b520d89a5d130571d6a0807  patches/llama.cpp/0001-mtmd-stage-timing.patch

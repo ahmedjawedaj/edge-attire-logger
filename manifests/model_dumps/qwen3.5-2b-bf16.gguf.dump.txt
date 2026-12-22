@@ -1,0 +1,386 @@
+﻿* File is LITTLE endian, script is running on a LITTLE endian host.
+* Dumping 48 key/value pair(s)
+      1: UINT32     |        1 | GGUF.version = 3
+      2: UINT64     |        1 | GGUF.tensor_count = 335
+      3: UINT64     |        1 | GGUF.kv_count = 45
+      4: STRING     |        1 | general.architecture = 'qwen35'
+      5: STRING     |        1 | general.type = 'model'
+      6: STRING     |        1 | general.name = 'Qwen3.5 2B'
+      7: STRING     |        1 | general.basename = 'Qwen3.5'
+      8: STRING     |        1 | general.size_label = '2B'
+      9: STRING     |        1 | general.license = 'apache-2.0'
+     10: STRING     |        1 | general.license.link = 'https://huggingface.co/Qwen/Qwen3.5-2B/blob/main/LICENSE'
+     11: UINT32     |        1 | general.base_model.count = 1
+     12: STRING     |        1 | general.base_model.0.name = 'Qwen3.5 2B Base'
+     13: STRING     |        1 | general.base_model.0.organization = 'Qwen'
+     14: STRING     |        1 | general.base_model.0.repo_url = 'https://huggingface.co/Qwen/Qwen3.5-2B-Base'
+     15: [STRING]   |        1 | general.tags = ['image-text-to-text']
+     16: UINT32     |        1 | qwen35.block_count = 25
+     17: UINT32     |        1 | qwen35.context_length = 262144
+     18: UINT32     |        1 | qwen35.embedding_length = 2048
+     19: UINT32     |        1 | qwen35.feed_forward_length = 6144
+     20: UINT32     |        1 | qwen35.attention.head_count = 8
+     21: UINT32     |        1 | qwen35.attention.head_count_kv = 2
+     22: [INT32]    |        4 | qwen35.rope.dimension_sections = [11, 11, 10, 0]
+     23: FLOAT32    |        1 | qwen35.rope.freq_base = 10000000.0
+     24: FLOAT32    |        1 | qwen35.attention.layer_norm_rms_epsilon = 9.999999974752427e-07
+     25: UINT32     |        1 | qwen35.attention.key_length = 256
+     26: UINT32     |        1 | qwen35.attention.value_length = 256
+     27: UINT32     |        1 | general.file_type = 32
+     28: UINT32     |        1 | qwen35.nextn_predict_layers = 1
+     29: UINT32     |        1 | qwen35.ssm.conv_kernel = 4
+     30: UINT32     |        1 | qwen35.ssm.state_size = 128
+     31: UINT32     |        1 | qwen35.ssm.group_count = 16
+     32: UINT32     |        1 | qwen35.ssm.time_step_rank = 16
+     33: UINT32     |        1 | qwen35.ssm.inner_size = 2048
+     34: [BOOL]     |       25 | qwen35.attention.recurrent_layers = [True, True, True, False, True, True, ...]
+     35: UINT32     |        1 | qwen35.full_attention_interval = 4
+     36: UINT32     |        1 | qwen35.rope.dimension_count = 64
+     37: UINT32     |        1 | general.quantization_version = 2
+     38: STRING     |        1 | tokenizer.ggml.model = 'gpt2'
+     39: STRING     |        1 | tokenizer.ggml.pre = 'qwen35'
+     40: [STRING]   |   248320 | tokenizer.ggml.tokens = ['!', '"', '#', '$', '%', '&', ...]
+     41: [INT32]    |   248320 | tokenizer.ggml.token_type = [1, 1, 1, 1, 1, 1, ...]
+     42: [STRING]   |   247587 | tokenizer.ggml.merges = ['Ġ Ġ', 'ĠĠ ĠĠ', 'i n', 'Ġ t', 'ĠĠĠĠ ĠĠĠĠ', 'e r', ...]
+     43: UINT32     |        1 | tokenizer.ggml.eos_token_id = 248046
+     44: UINT32     |        1 | tokenizer.ggml.padding_token_id = 248044
+     45: BOOL       |        1 | tokenizer.ggml.add_bos_token = False
+     46: BOOL       |        1 | tokenizer.ggml.add_eos_token = False
+     47: STRING     |        1 | tokenizer.chat_template = '{%- set image_count = namespace(value=0) %}\n{%- set video...'
+     48: BOOL       |        1 | tokenizer.ggml.normalizer.nfc = True
+* Dumping 335 tensor(s)
+      1:  508559360 |  2048, 248320,     1,     1 | BF16    | token_embd.weight
+      2:       2048 |  2048,     1,     1,     1 | F32     | blk.0.attn_norm.weight
+      3:         16 |    16,     1,     1,     1 | F32     | blk.0.ssm_a
+      4:      24576 |     4,  6144,     1,     1 | F32     | blk.0.ssm_conv1d.weight
+      5:         16 |    16,     1,     1,     1 | F32     | blk.0.ssm_dt.bias
+      6:      32768 |  2048,    16,     1,     1 | BF16    | blk.0.ssm_alpha.weight
+      7:      32768 |  2048,    16,     1,     1 | BF16    | blk.0.ssm_beta.weight
+      8:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.0.attn_qkv.weight
+      9:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.0.attn_gate.weight
+     10:        128 |   128,     1,     1,     1 | F32     | blk.0.ssm_norm.weight
+     11:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.0.ssm_out.weight
+     12:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.0.ffn_down.weight
+     13:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.0.ffn_gate.weight
+     14:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.0.ffn_up.weight
+     15:       2048 |  2048,     1,     1,     1 | F32     | blk.0.post_attention_norm.weight
+     16:       2048 |  2048,     1,     1,     1 | F32     | blk.1.attn_norm.weight
+     17:         16 |    16,     1,     1,     1 | F32     | blk.1.ssm_a
+     18:      24576 |     4,  6144,     1,     1 | F32     | blk.1.ssm_conv1d.weight
+     19:         16 |    16,     1,     1,     1 | F32     | blk.1.ssm_dt.bias
+     20:      32768 |  2048,    16,     1,     1 | BF16    | blk.1.ssm_alpha.weight
+     21:      32768 |  2048,    16,     1,     1 | BF16    | blk.1.ssm_beta.weight
+     22:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.1.attn_qkv.weight
+     23:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.1.attn_gate.weight
+     24:        128 |   128,     1,     1,     1 | F32     | blk.1.ssm_norm.weight
+     25:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.1.ssm_out.weight
+     26:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.1.ffn_down.weight
+     27:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.1.ffn_gate.weight
+     28:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.1.ffn_up.weight
+     29:       2048 |  2048,     1,     1,     1 | F32     | blk.1.post_attention_norm.weight
+     30:       2048 |  2048,     1,     1,     1 | F32     | blk.10.attn_norm.weight
+     31:         16 |    16,     1,     1,     1 | F32     | blk.10.ssm_a
+     32:      24576 |     4,  6144,     1,     1 | F32     | blk.10.ssm_conv1d.weight
+     33:         16 |    16,     1,     1,     1 | F32     | blk.10.ssm_dt.bias
+     34:      32768 |  2048,    16,     1,     1 | BF16    | blk.10.ssm_alpha.weight
+     35:      32768 |  2048,    16,     1,     1 | BF16    | blk.10.ssm_beta.weight
+     36:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.10.attn_qkv.weight
+     37:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.10.attn_gate.weight
+     38:        128 |   128,     1,     1,     1 | F32     | blk.10.ssm_norm.weight
+     39:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.10.ssm_out.weight
+     40:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.10.ffn_down.weight
+     41:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.10.ffn_gate.weight
+     42:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.10.ffn_up.weight
+     43:       2048 |  2048,     1,     1,     1 | F32     | blk.10.post_attention_norm.weight
+     44:       2048 |  2048,     1,     1,     1 | F32     | blk.11.attn_norm.weight
+     45:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.11.ffn_down.weight
+     46:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.11.ffn_gate.weight
+     47:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.11.ffn_up.weight
+     48:       2048 |  2048,     1,     1,     1 | F32     | blk.11.post_attention_norm.weight
+     49:        256 |   256,     1,     1,     1 | F32     | blk.11.attn_k_norm.weight
+     50:    1048576 |  2048,   512,     1,     1 | BF16    | blk.11.attn_k.weight
+     51:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.11.attn_output.weight
+     52:        256 |   256,     1,     1,     1 | F32     | blk.11.attn_q_norm.weight
+     53:    8388608 |  2048,  4096,     1,     1 | BF16    | blk.11.attn_q.weight
+     54:    1048576 |  2048,   512,     1,     1 | BF16    | blk.11.attn_v.weight
+     55:       2048 |  2048,     1,     1,     1 | F32     | blk.12.attn_norm.weight
+     56:         16 |    16,     1,     1,     1 | F32     | blk.12.ssm_a
+     57:      24576 |     4,  6144,     1,     1 | F32     | blk.12.ssm_conv1d.weight
+     58:         16 |    16,     1,     1,     1 | F32     | blk.12.ssm_dt.bias
+     59:      32768 |  2048,    16,     1,     1 | BF16    | blk.12.ssm_alpha.weight
+     60:      32768 |  2048,    16,     1,     1 | BF16    | blk.12.ssm_beta.weight
+     61:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.12.attn_qkv.weight
+     62:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.12.attn_gate.weight
+     63:        128 |   128,     1,     1,     1 | F32     | blk.12.ssm_norm.weight
+     64:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.12.ssm_out.weight
+     65:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.12.ffn_down.weight
+     66:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.12.ffn_gate.weight
+     67:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.12.ffn_up.weight
+     68:       2048 |  2048,     1,     1,     1 | F32     | blk.12.post_attention_norm.weight
+     69:       2048 |  2048,     1,     1,     1 | F32     | blk.13.attn_norm.weight
+     70:         16 |    16,     1,     1,     1 | F32     | blk.13.ssm_a
+     71:      24576 |     4,  6144,     1,     1 | F32     | blk.13.ssm_conv1d.weight
+     72:         16 |    16,     1,     1,     1 | F32     | blk.13.ssm_dt.bias
+     73:      32768 |  2048,    16,     1,     1 | BF16    | blk.13.ssm_alpha.weight
+     74:      32768 |  2048,    16,     1,     1 | BF16    | blk.13.ssm_beta.weight
+     75:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.13.attn_qkv.weight
+     76:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.13.attn_gate.weight
+     77:        128 |   128,     1,     1,     1 | F32     | blk.13.ssm_norm.weight
+     78:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.13.ssm_out.weight
+     79:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.13.ffn_down.weight
+     80:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.13.ffn_gate.weight
+     81:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.13.ffn_up.weight
+     82:       2048 |  2048,     1,     1,     1 | F32     | blk.13.post_attention_norm.weight
+     83:       2048 |  2048,     1,     1,     1 | F32     | blk.14.attn_norm.weight
+     84:         16 |    16,     1,     1,     1 | F32     | blk.14.ssm_a
+     85:      24576 |     4,  6144,     1,     1 | F32     | blk.14.ssm_conv1d.weight
+     86:         16 |    16,     1,     1,     1 | F32     | blk.14.ssm_dt.bias
+     87:      32768 |  2048,    16,     1,     1 | BF16    | blk.14.ssm_alpha.weight
+     88:      32768 |  2048,    16,     1,     1 | BF16    | blk.14.ssm_beta.weight
+     89:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.14.attn_qkv.weight
+     90:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.14.attn_gate.weight
+     91:        128 |   128,     1,     1,     1 | F32     | blk.14.ssm_norm.weight
+     92:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.14.ssm_out.weight
+     93:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.14.ffn_down.weight
+     94:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.14.ffn_gate.weight
+     95:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.14.ffn_up.weight
+     96:       2048 |  2048,     1,     1,     1 | F32     | blk.14.post_attention_norm.weight
+     97:       2048 |  2048,     1,     1,     1 | F32     | blk.15.attn_norm.weight
+     98:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.15.ffn_down.weight
+     99:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.15.ffn_gate.weight
+    100:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.15.ffn_up.weight
+    101:       2048 |  2048,     1,     1,     1 | F32     | blk.15.post_attention_norm.weight
+    102:        256 |   256,     1,     1,     1 | F32     | blk.15.attn_k_norm.weight
+    103:    1048576 |  2048,   512,     1,     1 | BF16    | blk.15.attn_k.weight
+    104:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.15.attn_output.weight
+    105:        256 |   256,     1,     1,     1 | F32     | blk.15.attn_q_norm.weight
+    106:    8388608 |  2048,  4096,     1,     1 | BF16    | blk.15.attn_q.weight
+    107:    1048576 |  2048,   512,     1,     1 | BF16    | blk.15.attn_v.weight
+    108:       2048 |  2048,     1,     1,     1 | F32     | blk.16.attn_norm.weight
+    109:         16 |    16,     1,     1,     1 | F32     | blk.16.ssm_a
+    110:      24576 |     4,  6144,     1,     1 | F32     | blk.16.ssm_conv1d.weight
+    111:         16 |    16,     1,     1,     1 | F32     | blk.16.ssm_dt.bias
+    112:      32768 |  2048,    16,     1,     1 | BF16    | blk.16.ssm_alpha.weight
+    113:      32768 |  2048,    16,     1,     1 | BF16    | blk.16.ssm_beta.weight
+    114:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.16.attn_qkv.weight
+    115:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.16.attn_gate.weight
+    116:        128 |   128,     1,     1,     1 | F32     | blk.16.ssm_norm.weight
+    117:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.16.ssm_out.weight
+    118:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.16.ffn_down.weight
+    119:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.16.ffn_gate.weight
+    120:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.16.ffn_up.weight
+    121:       2048 |  2048,     1,     1,     1 | F32     | blk.16.post_attention_norm.weight
+    122:       2048 |  2048,     1,     1,     1 | F32     | blk.17.attn_norm.weight
+    123:         16 |    16,     1,     1,     1 | F32     | blk.17.ssm_a
+    124:      24576 |     4,  6144,     1,     1 | F32     | blk.17.ssm_conv1d.weight
+    125:         16 |    16,     1,     1,     1 | F32     | blk.17.ssm_dt.bias
+    126:      32768 |  2048,    16,     1,     1 | BF16    | blk.17.ssm_alpha.weight
+    127:      32768 |  2048,    16,     1,     1 | BF16    | blk.17.ssm_beta.weight
+    128:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.17.attn_qkv.weight
+    129:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.17.attn_gate.weight
+    130:        128 |   128,     1,     1,     1 | F32     | blk.17.ssm_norm.weight
+    131:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.17.ssm_out.weight
+    132:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.17.ffn_down.weight
+    133:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.17.ffn_gate.weight
+    134:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.17.ffn_up.weight
+    135:       2048 |  2048,     1,     1,     1 | F32     | blk.17.post_attention_norm.weight
+    136:       2048 |  2048,     1,     1,     1 | F32     | blk.18.attn_norm.weight
+    137:         16 |    16,     1,     1,     1 | F32     | blk.18.ssm_a
+    138:      24576 |     4,  6144,     1,     1 | F32     | blk.18.ssm_conv1d.weight
+    139:         16 |    16,     1,     1,     1 | F32     | blk.18.ssm_dt.bias
+    140:      32768 |  2048,    16,     1,     1 | BF16    | blk.18.ssm_alpha.weight
+    141:      32768 |  2048,    16,     1,     1 | BF16    | blk.18.ssm_beta.weight
+    142:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.18.attn_qkv.weight
+    143:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.18.attn_gate.weight
+    144:        128 |   128,     1,     1,     1 | F32     | blk.18.ssm_norm.weight
+    145:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.18.ssm_out.weight
+    146:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.18.ffn_down.weight
+    147:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.18.ffn_gate.weight
+    148:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.18.ffn_up.weight
+    149:       2048 |  2048,     1,     1,     1 | F32     | blk.18.post_attention_norm.weight
+    150:       2048 |  2048,     1,     1,     1 | F32     | blk.19.attn_norm.weight
+    151:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.19.ffn_down.weight
+    152:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.19.ffn_gate.weight
+    153:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.19.ffn_up.weight
+    154:       2048 |  2048,     1,     1,     1 | F32     | blk.19.post_attention_norm.weight
+    155:        256 |   256,     1,     1,     1 | F32     | blk.19.attn_k_norm.weight
+    156:    1048576 |  2048,   512,     1,     1 | BF16    | blk.19.attn_k.weight
+    157:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.19.attn_output.weight
+    158:        256 |   256,     1,     1,     1 | F32     | blk.19.attn_q_norm.weight
+    159:    8388608 |  2048,  4096,     1,     1 | BF16    | blk.19.attn_q.weight
+    160:    1048576 |  2048,   512,     1,     1 | BF16    | blk.19.attn_v.weight
+    161:       2048 |  2048,     1,     1,     1 | F32     | blk.2.attn_norm.weight
+    162:         16 |    16,     1,     1,     1 | F32     | blk.2.ssm_a
+    163:      24576 |     4,  6144,     1,     1 | F32     | blk.2.ssm_conv1d.weight
+    164:         16 |    16,     1,     1,     1 | F32     | blk.2.ssm_dt.bias
+    165:      32768 |  2048,    16,     1,     1 | BF16    | blk.2.ssm_alpha.weight
+    166:      32768 |  2048,    16,     1,     1 | BF16    | blk.2.ssm_beta.weight
+    167:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.2.attn_qkv.weight
+    168:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.2.attn_gate.weight
+    169:        128 |   128,     1,     1,     1 | F32     | blk.2.ssm_norm.weight
+    170:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.2.ssm_out.weight
+    171:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.2.ffn_down.weight
+    172:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.2.ffn_gate.weight
+    173:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.2.ffn_up.weight
+    174:       2048 |  2048,     1,     1,     1 | F32     | blk.2.post_attention_norm.weight
+    175:       2048 |  2048,     1,     1,     1 | F32     | blk.20.attn_norm.weight
+    176:         16 |    16,     1,     1,     1 | F32     | blk.20.ssm_a
+    177:      24576 |     4,  6144,     1,     1 | F32     | blk.20.ssm_conv1d.weight
+    178:         16 |    16,     1,     1,     1 | F32     | blk.20.ssm_dt.bias
+    179:      32768 |  2048,    16,     1,     1 | BF16    | blk.20.ssm_alpha.weight
+    180:      32768 |  2048,    16,     1,     1 | BF16    | blk.20.ssm_beta.weight
+    181:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.20.attn_qkv.weight
+    182:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.20.attn_gate.weight
+    183:        128 |   128,     1,     1,     1 | F32     | blk.20.ssm_norm.weight
+    184:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.20.ssm_out.weight
+    185:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.20.ffn_down.weight
+    186:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.20.ffn_gate.weight
+    187:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.20.ffn_up.weight
+    188:       2048 |  2048,     1,     1,     1 | F32     | blk.20.post_attention_norm.weight
+    189:       2048 |  2048,     1,     1,     1 | F32     | blk.21.attn_norm.weight
+    190:         16 |    16,     1,     1,     1 | F32     | blk.21.ssm_a
+    191:      24576 |     4,  6144,     1,     1 | F32     | blk.21.ssm_conv1d.weight
+    192:         16 |    16,     1,     1,     1 | F32     | blk.21.ssm_dt.bias
+    193:      32768 |  2048,    16,     1,     1 | BF16    | blk.21.ssm_alpha.weight
+    194:      32768 |  2048,    16,     1,     1 | BF16    | blk.21.ssm_beta.weight
+    195:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.21.attn_qkv.weight
+    196:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.21.attn_gate.weight
+    197:        128 |   128,     1,     1,     1 | F32     | blk.21.ssm_norm.weight
+    198:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.21.ssm_out.weight
+    199:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.21.ffn_down.weight
+    200:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.21.ffn_gate.weight
+    201:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.21.ffn_up.weight
+    202:       2048 |  2048,     1,     1,     1 | F32     | blk.21.post_attention_norm.weight
+    203:       2048 |  2048,     1,     1,     1 | F32     | blk.22.attn_norm.weight
+    204:         16 |    16,     1,     1,     1 | F32     | blk.22.ssm_a
+    205:      24576 |     4,  6144,     1,     1 | F32     | blk.22.ssm_conv1d.weight
+    206:         16 |    16,     1,     1,     1 | F32     | blk.22.ssm_dt.bias
+    207:      32768 |  2048,    16,     1,     1 | BF16    | blk.22.ssm_alpha.weight
+    208:      32768 |  2048,    16,     1,     1 | BF16    | blk.22.ssm_beta.weight
+    209:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.22.attn_qkv.weight
+    210:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.22.attn_gate.weight
+    211:        128 |   128,     1,     1,     1 | F32     | blk.22.ssm_norm.weight
+    212:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.22.ssm_out.weight
+    213:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.22.ffn_down.weight
+    214:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.22.ffn_gate.weight
+    215:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.22.ffn_up.weight
+    216:       2048 |  2048,     1,     1,     1 | F32     | blk.22.post_attention_norm.weight
+    217:       2048 |  2048,     1,     1,     1 | F32     | blk.23.attn_norm.weight
+    218:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.23.ffn_down.weight
+    219:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.23.ffn_gate.weight
+    220:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.23.ffn_up.weight
+    221:       2048 |  2048,     1,     1,     1 | F32     | blk.23.post_attention_norm.weight
+    222:        256 |   256,     1,     1,     1 | F32     | blk.23.attn_k_norm.weight
+    223:    1048576 |  2048,   512,     1,     1 | BF16    | blk.23.attn_k.weight
+    224:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.23.attn_output.weight
+    225:        256 |   256,     1,     1,     1 | F32     | blk.23.attn_q_norm.weight
+    226:    8388608 |  2048,  4096,     1,     1 | BF16    | blk.23.attn_q.weight
+    227:    1048576 |  2048,   512,     1,     1 | BF16    | blk.23.attn_v.weight
+    228:       2048 |  2048,     1,     1,     1 | F32     | blk.3.attn_norm.weight
+    229:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.3.ffn_down.weight
+    230:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.3.ffn_gate.weight
+    231:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.3.ffn_up.weight
+    232:       2048 |  2048,     1,     1,     1 | F32     | blk.3.post_attention_norm.weight
+    233:        256 |   256,     1,     1,     1 | F32     | blk.3.attn_k_norm.weight
+    234:    1048576 |  2048,   512,     1,     1 | BF16    | blk.3.attn_k.weight
+    235:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.3.attn_output.weight
+    236:        256 |   256,     1,     1,     1 | F32     | blk.3.attn_q_norm.weight
+    237:    8388608 |  2048,  4096,     1,     1 | BF16    | blk.3.attn_q.weight
+    238:    1048576 |  2048,   512,     1,     1 | BF16    | blk.3.attn_v.weight
+    239:       2048 |  2048,     1,     1,     1 | F32     | blk.4.attn_norm.weight
+    240:         16 |    16,     1,     1,     1 | F32     | blk.4.ssm_a
+    241:      24576 |     4,  6144,     1,     1 | F32     | blk.4.ssm_conv1d.weight
+    242:         16 |    16,     1,     1,     1 | F32     | blk.4.ssm_dt.bias
+    243:      32768 |  2048,    16,     1,     1 | BF16    | blk.4.ssm_alpha.weight
+    244:      32768 |  2048,    16,     1,     1 | BF16    | blk.4.ssm_beta.weight
+    245:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.4.attn_qkv.weight
+    246:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.4.attn_gate.weight
+    247:        128 |   128,     1,     1,     1 | F32     | blk.4.ssm_norm.weight
+    248:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.4.ssm_out.weight
+    249:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.4.ffn_down.weight
+    250:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.4.ffn_gate.weight
+    251:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.4.ffn_up.weight
+    252:       2048 |  2048,     1,     1,     1 | F32     | blk.4.post_attention_norm.weight
+    253:       2048 |  2048,     1,     1,     1 | F32     | blk.5.attn_norm.weight
+    254:         16 |    16,     1,     1,     1 | F32     | blk.5.ssm_a
+    255:      24576 |     4,  6144,     1,     1 | F32     | blk.5.ssm_conv1d.weight
+    256:         16 |    16,     1,     1,     1 | F32     | blk.5.ssm_dt.bias
+    257:      32768 |  2048,    16,     1,     1 | BF16    | blk.5.ssm_alpha.weight
+    258:      32768 |  2048,    16,     1,     1 | BF16    | blk.5.ssm_beta.weight
+    259:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.5.attn_qkv.weight
+    260:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.5.attn_gate.weight
+    261:        128 |   128,     1,     1,     1 | F32     | blk.5.ssm_norm.weight
+    262:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.5.ssm_out.weight
+    263:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.5.ffn_down.weight
+    264:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.5.ffn_gate.weight
+    265:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.5.ffn_up.weight
+    266:       2048 |  2048,     1,     1,     1 | F32     | blk.5.post_attention_norm.weight
+    267:       2048 |  2048,     1,     1,     1 | F32     | blk.6.attn_norm.weight
+    268:         16 |    16,     1,     1,     1 | F32     | blk.6.ssm_a
+    269:      24576 |     4,  6144,     1,     1 | F32     | blk.6.ssm_conv1d.weight
+    270:         16 |    16,     1,     1,     1 | F32     | blk.6.ssm_dt.bias
+    271:      32768 |  2048,    16,     1,     1 | BF16    | blk.6.ssm_alpha.weight
+    272:      32768 |  2048,    16,     1,     1 | BF16    | blk.6.ssm_beta.weight
+    273:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.6.attn_qkv.weight
+    274:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.6.attn_gate.weight
+    275:        128 |   128,     1,     1,     1 | F32     | blk.6.ssm_norm.weight
+    276:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.6.ssm_out.weight
+    277:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.6.ffn_down.weight
+    278:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.6.ffn_gate.weight
+    279:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.6.ffn_up.weight
+    280:       2048 |  2048,     1,     1,     1 | F32     | blk.6.post_attention_norm.weight
+    281:       2048 |  2048,     1,     1,     1 | F32     | blk.7.attn_norm.weight
+    282:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.7.ffn_down.weight
+    283:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.7.ffn_gate.weight
+    284:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.7.ffn_up.weight
+    285:       2048 |  2048,     1,     1,     1 | F32     | blk.7.post_attention_norm.weight
+    286:        256 |   256,     1,     1,     1 | F32     | blk.7.attn_k_norm.weight
+    287:    1048576 |  2048,   512,     1,     1 | BF16    | blk.7.attn_k.weight
+    288:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.7.attn_output.weight
+    289:        256 |   256,     1,     1,     1 | F32     | blk.7.attn_q_norm.weight
+    290:    8388608 |  2048,  4096,     1,     1 | BF16    | blk.7.attn_q.weight
+    291:    1048576 |  2048,   512,     1,     1 | BF16    | blk.7.attn_v.weight
+    292:       2048 |  2048,     1,     1,     1 | F32     | blk.8.attn_norm.weight
+    293:         16 |    16,     1,     1,     1 | F32     | blk.8.ssm_a
+    294:      24576 |     4,  6144,     1,     1 | F32     | blk.8.ssm_conv1d.weight
+    295:         16 |    16,     1,     1,     1 | F32     | blk.8.ssm_dt.bias
+    296:      32768 |  2048,    16,     1,     1 | BF16    | blk.8.ssm_alpha.weight
+    297:      32768 |  2048,    16,     1,     1 | BF16    | blk.8.ssm_beta.weight
+    298:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.8.attn_qkv.weight
+    299:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.8.attn_gate.weight
+    300:        128 |   128,     1,     1,     1 | F32     | blk.8.ssm_norm.weight
+    301:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.8.ssm_out.weight
+    302:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.8.ffn_down.weight
+    303:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.8.ffn_gate.weight
+    304:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.8.ffn_up.weight
+    305:       2048 |  2048,     1,     1,     1 | F32     | blk.8.post_attention_norm.weight
+    306:       2048 |  2048,     1,     1,     1 | F32     | blk.9.attn_norm.weight
+    307:         16 |    16,     1,     1,     1 | F32     | blk.9.ssm_a
+    308:      24576 |     4,  6144,     1,     1 | F32     | blk.9.ssm_conv1d.weight
+    309:         16 |    16,     1,     1,     1 | F32     | blk.9.ssm_dt.bias
+    310:      32768 |  2048,    16,     1,     1 | BF16    | blk.9.ssm_alpha.weight
+    311:      32768 |  2048,    16,     1,     1 | BF16    | blk.9.ssm_beta.weight
+    312:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.9.attn_qkv.weight
+    313:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.9.attn_gate.weight
+    314:        128 |   128,     1,     1,     1 | F32     | blk.9.ssm_norm.weight
+    315:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.9.ssm_out.weight
+    316:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.9.ffn_down.weight
+    317:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.9.ffn_gate.weight
+    318:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.9.ffn_up.weight
+    319:       2048 |  2048,     1,     1,     1 | F32     | blk.9.post_attention_norm.weight
+    320:       2048 |  2048,     1,     1,     1 | F32     | output_norm.weight
+    321:    8388608 |  4096,  2048,     1,     1 | BF16    | blk.24.nextn.eh_proj.weight
+    322:       2048 |  2048,     1,     1,     1 | F32     | blk.24.attn_norm.weight
+    323:   12582912 |  6144,  2048,     1,     1 | BF16    | blk.24.ffn_down.weight
+    324:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.24.ffn_gate.weight
+    325:   12582912 |  2048,  6144,     1,     1 | BF16    | blk.24.ffn_up.weight
+    326:       2048 |  2048,     1,     1,     1 | F32     | blk.24.post_attention_norm.weight
+    327:        256 |   256,     1,     1,     1 | F32     | blk.24.attn_k_norm.weight
+    328:    1048576 |  2048,   512,     1,     1 | BF16    | blk.24.attn_k.weight
+    329:    4194304 |  2048,  2048,     1,     1 | BF16    | blk.24.attn_output.weight
+    330:        256 |   256,     1,     1,     1 | F32     | blk.24.attn_q_norm.weight
+    331:    8388608 |  2048,  4096,     1,     1 | BF16    | blk.24.attn_q.weight
+    332:    1048576 |  2048,   512,     1,     1 | BF16    | blk.24.attn_v.weight
+    333:       2048 |  2048,     1,     1,     1 | F32     | blk.24.nextn.shared_head_norm.weight
+    334:       2048 |  2048,     1,     1,     1 | F32     | blk.24.nextn.enorm.weight
+    335:       2048 |  2048,     1,     1,     1 | F32     | blk.24.nextn.hnorm.weight

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Stop EdgeLog Demo
+GenericName=Stop Demo
+Comment=Stop VLM + dashboard + Pi camera demo
+Exec=/path/to/edgelog/tools/start_demo/stop_demo.sh
+Path=/path/to/edgelog/tools/start_demo
+Icon=/path/to/edgelog/tools/start_demo/icons/stop-demo.png
+Terminal=true
+StartupNotify=true
+Categories=Utility;Development;

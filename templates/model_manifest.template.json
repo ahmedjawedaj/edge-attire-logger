@@ -1,0 +1,43 @@
+{
+  "status": "template_not_measured",
+  "family_team_choice": "Qwen3.5",
+  "baseline_source_repository": "Qwen/Qwen3.5-2B",
+  "baseline_source_revision": null,
+  "source_licence_reference": null,
+  "llama_cpp_commit": null,
+  "converter_commit": null,
+  "tokenizer_processor_chat_template_revision": null,
+  "artifacts": [
+    {
+      "role": "baseline_language_decoder",
+      "required_precision": "BF16",
+      "path": null,
+      "bytes": null,
+      "sha256": null,
+      "source_url_or_repository": null,
+      "conversion_command": null,
+      "tensor_type_distribution": null,
+      "verified_architecture": null,
+      "verification_log": null
+    },
+    {
+      "role": "baseline_vision_encoder_projector",
+      "required_precision": "F16",
+      "path": null,
+      "bytes": null,
+      "sha256": null,
+      "source_url_or_repository": null,
+      "conversion_command": null,
+      "tensor_type_distribution": null,
+      "matching_source_revision": null,
+      "verification_log": null
+    }
+  ],
+  "future_artifacts_not_initial_baseline": [
+    "at_least_two_decoder_GGUF_formats",
+    "vision_encoder_below_F16",
+    "INT8_person_detector",
+    "one_further_permitted_VLM_technique"
+  ],
+  "optional_reid_artifact": null
+}

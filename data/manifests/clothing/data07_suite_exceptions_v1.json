@@ -1,0 +1,35 @@
+{
+  "status": "accepted_exceptions_p2_done",
+  "policy": "P2 DONE 2026-12-03: owner accepted these as multi-frame dual-draft exceptions; remain excluded from agreed-41 / official clothing denominator. Not open adjudication.",
+  "n_exceptions": 3,
+  "decided_at": "2026-12-03",
+  "exceptions": [
+    {
+      "subject_id": "0016",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "conflict_fields": ["outerwear"],
+      "suite_a": {"outerwear": "other"},
+      "suite_b": {"outerwear": "none"},
+      "treatment": "accepted_exception_excluded_from_denominator"
+    },
+    {
+      "subject_id": "0025",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "conflict_fields": ["glasses"],
+      "suite_a": {"glasses": "absent"},
+      "suite_b": {"glasses": "present"},
+      "treatment": "accepted_exception_excluded_from_denominator"
+    },
+    {
+      "subject_id": "0026",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "conflict_fields": ["outerwear"],
+      "suite_a": {"outerwear": "hoodie"},
+      "suite_b": {"outerwear": "none"},
+      "treatment": "accepted_exception_excluded_from_denominator"
+    }
+  ]
+}

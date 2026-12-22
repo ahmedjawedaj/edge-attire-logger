@@ -1,0 +1,2356 @@
+{
+  "labels_version": "attributes_suite_diagnostic_20261112",
+  "guide_version": "v1.2-candidate",
+  "schema_version": "description-schema-v1",
+  "status": "diagnostic-suite-pending-adjudication",
+  "key_fields": [
+    "subject_id",
+    "view",
+    "recording_day"
+  ],
+  "annotators": [
+    "suite_a",
+    "suite_b"
+  ],
+  "eligible_keys": 44,
+  "coverage_note": "Full 44-key dual drafts. 41 exact agree; 3 conflicts use suite_a provisionally for diagnostic re-score only. Not Lead-approved GT.",
+  "source_drafts": [
+    "data/manifests/clothing/attributes_suite_a.draft.json",
+    "data/manifests/clothing/attributes_suite_b.draft.json"
+  ],
+  "conflicts_pending_maintainer": [
+    {
+      "subject_id": "0016",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "fields": [
+        "outerwear"
+      ],
+      "suite_a": {
+        "outerwear": "other"
+      },
+      "suite_b": {
+        "outerwear": "none"
+      }
+    },
+    {
+      "subject_id": "0025",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "fields": [
+        "glasses"
+      ],
+      "suite_a": {
+        "glasses": "absent"
+      },
+      "suite_b": {
+        "glasses": "present"
+      }
+    },
+    {
+      "subject_id": "0026",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "fields": [
+        "outerwear"
+      ],
+      "suite_a": {
+        "outerwear": "hoodie"
+      },
+      "suite_b": {
+        "outerwear": "none"
+      }
+    }
+  ],
+  "released_at": "2026-11-12T13:31:40Z",
+  "keys": [
+    {
+      "subject_id": "0010",
+      "view": "P1E_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "black",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1E_S1_C1#015",
+            "recording": "P1E_S1_C1",
+            "frame": 2814
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1E_S1_C1#015",
+            "recording": "P1E_S1_C1",
+            "frame": 2816
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1E_S1_C1#015",
+            "recording": "P1E_S1_C1",
+            "frame": 2826
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1E_S1_C1#015",
+            "recording": "P1E_S1_C1",
+            "frame": 2829
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1E_S1_C1#015",
+            "recording": "P1E_S1_C1",
+            "frame": 2839
+          }
+        ]
+      },
+      "note": "Man in multicolor shirt and a black pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0010",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "black",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1L_S1_C1#021",
+            "recording": "P1L_S1_C1",
+            "frame": 4980
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1L_S1_C1#021",
+            "recording": "P1L_S1_C1",
+            "frame": 4990
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1L_S1_C1#021",
+            "recording": "P1L_S1_C1",
+            "frame": 5000
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1L_S1_C1#021",
+            "recording": "P1L_S1_C1",
+            "frame": 5010
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1L_S1_C1#021",
+            "recording": "P1L_S1_C1",
+            "frame": 5020
+          }
+        ]
+      },
+      "note": "Man in multicolor shirt and black pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0010",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "blue",
+        "lower_colour": "black",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#012",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2765
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#012",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2775
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#012",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2785
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#012",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2795
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#012",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2805
+          }
+        ]
+      },
+      "note": "Man in blue Tee and a black pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0010",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "blue",
+        "lower_colour": "black",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#009",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2294
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#009",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2304
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#009",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2314
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#009",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2324
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#009",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2384
+          }
+        ]
+      },
+      "note": "Man in blue Tee and a black pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0012",
+      "view": "P1E_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1E_S1_C1#014",
+            "recording": "P1E_S1_C1",
+            "frame": 2619
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1E_S1_C1#014",
+            "recording": "P1E_S1_C1",
+            "frame": 2622
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1E_S1_C1#014",
+            "recording": "P1E_S1_C1",
+            "frame": 2632
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1E_S1_C1#014",
+            "recording": "P1E_S1_C1",
+            "frame": 2642
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1E_S1_C1#014",
+            "recording": "P1E_S1_C1",
+            "frame": 2652
+          }
+        ]
+      },
+      "note": "Girl in a multicolored Tee and blue jeans with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0012",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1L_S1_C1#012",
+            "recording": "P1L_S1_C1",
+            "frame": 2452
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1L_S1_C1#012",
+            "recording": "P1L_S1_C1",
+            "frame": 2462
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1L_S1_C1#012",
+            "recording": "P1L_S1_C1",
+            "frame": 2472
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1L_S1_C1#012",
+            "recording": "P1L_S1_C1",
+            "frame": 2482
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1L_S1_C1#012",
+            "recording": "P1L_S1_C1",
+            "frame": 2492
+          }
+        ]
+      },
+      "note": "Girl in a multicolored Tee and blue jeans with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0012",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "unknown",
+        "lower_colour": "brown",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#022",
+            "recording": "P2E_S1_C2.1",
+            "frame": 4356
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#022",
+            "recording": "P2E_S1_C2.1",
+            "frame": 4358
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#022",
+            "recording": "P2E_S1_C2.1",
+            "frame": 4362
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#022",
+            "recording": "P2E_S1_C2.1",
+            "frame": 4372
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#022",
+            "recording": "P2E_S1_C2.1",
+            "frame": 4382
+          }
+        ]
+      },
+      "note": "Girl in unknown colored shirt and brown pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0012",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "unknown",
+        "lower_colour": "brown",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#017",
+            "recording": "P2L_S1_C1.1",
+            "frame": 3939
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#017",
+            "recording": "P2L_S1_C1.1",
+            "frame": 3969
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#017",
+            "recording": "P2L_S1_C1.1",
+            "frame": 3999
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#017",
+            "recording": "P2L_S1_C1.1",
+            "frame": 4029
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#017",
+            "recording": "P2L_S1_C1.1",
+            "frame": 4049
+          }
+        ]
+      },
+      "note": "Gilr in unknown colored shirt and brown pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0014",
+      "view": "P1E_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "white",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1E_S1_C1#023",
+            "recording": "P1E_S1_C1",
+            "frame": 4211
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1E_S1_C1#023",
+            "recording": "P1E_S1_C1",
+            "frame": 4221
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1E_S1_C1#023",
+            "recording": "P1E_S1_C1",
+            "frame": 4231
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1E_S1_C1#023",
+            "recording": "P1E_S1_C1",
+            "frame": 4241
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1E_S1_C1#023",
+            "recording": "P1E_S1_C1",
+            "frame": 4244
+          }
+        ]
+      },
+      "note": "Man in white shirt and grey pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0014",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "white",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1L_S1_C1#000",
+            "recording": "P1L_S1_C1",
+            "frame": 107
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1L_S1_C1#000",
+            "recording": "P1L_S1_C1",
+            "frame": 109
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1L_S1_C1#000",
+            "recording": "P1L_S1_C1",
+            "frame": 119
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1L_S1_C1#000",
+            "recording": "P1L_S1_C1",
+            "frame": 149
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1L_S1_C1#000",
+            "recording": "P1L_S1_C1",
+            "frame": 179
+          }
+        ]
+      },
+      "note": "Man in white shirt and grey pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0014",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "white",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#000",
+            "recording": "P2E_S1_C2.1",
+            "frame": 770
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#000",
+            "recording": "P2E_S1_C2.1",
+            "frame": 780
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#000",
+            "recording": "P2E_S1_C2.1",
+            "frame": 790
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#000",
+            "recording": "P2E_S1_C2.1",
+            "frame": 800
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#000",
+            "recording": "P2E_S1_C2.1",
+            "frame": 810
+          }
+        ]
+      },
+      "note": "Man in white shirt and grey pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0014",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "white",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#018",
+            "recording": "P2L_S1_C1.1",
+            "frame": 4140
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#018",
+            "recording": "P2L_S1_C1.1",
+            "frame": 4160
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#018",
+            "recording": "P2L_S1_C1.1",
+            "frame": 4180
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#018",
+            "recording": "P2L_S1_C1.1",
+            "frame": 4210
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#018",
+            "recording": "P2L_S1_C1.1",
+            "frame": 4230
+          }
+        ]
+      },
+      "note": "Man in white shirt and grey pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0015",
+      "view": "P1E_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "white",
+        "lower_colour": "brown",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1E_S1_C1#003",
+            "recording": "P1E_S1_C1",
+            "frame": 799
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1E_S1_C1#003",
+            "recording": "P1E_S1_C1",
+            "frame": 809
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1E_S1_C1#003",
+            "recording": "P1E_S1_C1",
+            "frame": 813
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1E_S1_C1#003",
+            "recording": "P1E_S1_C1",
+            "frame": 823
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1E_S1_C1#003",
+            "recording": "P1E_S1_C1",
+            "frame": 833
+          }
+        ]
+      },
+      "note": "Man in white shirt and brown shorts with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0015",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "white",
+        "lower_colour": "brown",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1L_S1_C1#013",
+            "recording": "P1L_S1_C1",
+            "frame": 2672
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1L_S1_C1#013",
+            "recording": "P1L_S1_C1",
+            "frame": 2682
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1L_S1_C1#013",
+            "recording": "P1L_S1_C1",
+            "frame": 2692
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1L_S1_C1#013",
+            "recording": "P1L_S1_C1",
+            "frame": 2702
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1L_S1_C1#013",
+            "recording": "P1L_S1_C1",
+            "frame": 2712
+          }
+        ]
+      },
+      "note": "Man in white shirt and brown shorts with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0015",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-31",
+      "attributes": {
+        "upper_colour": "black",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.2#000",
+            "recording": "P2E_S1_C2.2",
+            "frame": 153
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.2#000",
+            "recording": "P2E_S1_C2.2",
+            "frame": 163
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.2#000",
+            "recording": "P2E_S1_C2.2",
+            "frame": 173
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.2#000",
+            "recording": "P2E_S1_C2.2",
+            "frame": 193
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.2#000",
+            "recording": "P2E_S1_C2.2",
+            "frame": 223
+          }
+        ]
+      },
+      "note": "Man in black shirt and a blue pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0015",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-31",
+      "attributes": {
+        "upper_colour": "black",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.2#001",
+            "recording": "P2L_S1_C1.2",
+            "frame": 446
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.2#001",
+            "recording": "P2L_S1_C1.2",
+            "frame": 456
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.2#001",
+            "recording": "P2L_S1_C1.2",
+            "frame": 476
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.2#001",
+            "recording": "P2L_S1_C1.2",
+            "frame": 496
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.2#001",
+            "recording": "P2L_S1_C1.2",
+            "frame": 516
+          }
+        ]
+      },
+      "note": "Man in black shirt and a blue pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0016",
+      "view": "P1E_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1E_S1_C1#004",
+            "recording": "P1E_S1_C1",
+            "frame": 971
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1E_S1_C1#004",
+            "recording": "P1E_S1_C1",
+            "frame": 973
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1E_S1_C1#004",
+            "recording": "P1E_S1_C1",
+            "frame": 976
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1E_S1_C1#004",
+            "recording": "P1E_S1_C1",
+            "frame": 979
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1E_S1_C1#004",
+            "recording": "P1E_S1_C1",
+            "frame": 989
+          }
+        ]
+      },
+      "note": "Girl in multicolored Tee and blue pant is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0016",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1L_S1_C1#015",
+            "recording": "P1L_S1_C1",
+            "frame": 3113
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1L_S1_C1#015",
+            "recording": "P1L_S1_C1",
+            "frame": 3123
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1L_S1_C1#015",
+            "recording": "P1L_S1_C1",
+            "frame": 3143
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1L_S1_C1#015",
+            "recording": "P1L_S1_C1",
+            "frame": 3153
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1L_S1_C1#015",
+            "recording": "P1L_S1_C1",
+            "frame": 3163
+          }
+        ]
+      },
+      "note": "Girl in multicolored Tee and blue pant is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0016",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "brown",
+        "lower_colour": "blue",
+        "outerwear": "other",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#021",
+            "recording": "P2E_S1_C2.1",
+            "frame": 4223
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#021",
+            "recording": "P2E_S1_C2.1",
+            "frame": 4233
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#021",
+            "recording": "P2E_S1_C2.1",
+            "frame": 4235
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#021",
+            "recording": "P2E_S1_C2.1",
+            "frame": 4238
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#021",
+            "recording": "P2E_S1_C2.1",
+            "frame": 4240
+          }
+        ]
+      },
+      "note": "Girl in brown shirt and blue pant is walking.",
+      "settled_from": "suite_a_provisional",
+      "agreement": "conflict_pending_maintainer"
+    },
+    {
+      "subject_id": "0016",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "white",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#001",
+            "recording": "P2L_S1_C1.1",
+            "frame": 625
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#001",
+            "recording": "P2L_S1_C1.1",
+            "frame": 635
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#001",
+            "recording": "P2L_S1_C1.1",
+            "frame": 645
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#001",
+            "recording": "P2L_S1_C1.1",
+            "frame": 675
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#001",
+            "recording": "P2L_S1_C1.1",
+            "frame": 678
+          }
+        ]
+      },
+      "note": "Gilr in white tee and grey pant is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0019",
+      "view": "P1E_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1E_S1_C1#006",
+            "recording": "P1E_S1_C1",
+            "frame": 1285
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1E_S1_C1#006",
+            "recording": "P1E_S1_C1",
+            "frame": 1295
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1E_S1_C1#006",
+            "recording": "P1E_S1_C1",
+            "frame": 1297
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1E_S1_C1#006",
+            "recording": "P1E_S1_C1",
+            "frame": 1301
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1E_S1_C1#006",
+            "recording": "P1E_S1_C1",
+            "frame": 1321
+          }
+        ]
+      },
+      "note": "Man in multicolored formal shirt and grey pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0019",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1L_S1_C1#010",
+            "recording": "P1L_S1_C1",
+            "frame": 1975
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1L_S1_C1#010",
+            "recording": "P1L_S1_C1",
+            "frame": 1985
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1L_S1_C1#010",
+            "recording": "P1L_S1_C1",
+            "frame": 1995
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1L_S1_C1#010",
+            "recording": "P1L_S1_C1",
+            "frame": 2005
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1L_S1_C1#010",
+            "recording": "P1L_S1_C1",
+            "frame": 2015
+          }
+        ]
+      },
+      "note": "Man in multicolored formal shirt and grey pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0019",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "white",
+        "lower_colour": "black",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#013",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2930
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#013",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2940
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#013",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2950
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#013",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2960
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#013",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2970
+          }
+        ]
+      },
+      "note": "Man in white formal shirt and black pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0019",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "white",
+        "lower_colour": "black",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#004",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1306
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#004",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1316
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#004",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1326
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#004",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1336
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#004",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1346
+          }
+        ]
+      },
+      "note": "Man in white formal shirt and black pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0020",
+      "view": "P1E_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "grey",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1E_S1_C1#021",
+            "recording": "P1E_S1_C1",
+            "frame": 3914
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1E_S1_C1#021",
+            "recording": "P1E_S1_C1",
+            "frame": 3924
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1E_S1_C1#021",
+            "recording": "P1E_S1_C1",
+            "frame": 3934
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1E_S1_C1#021",
+            "recording": "P1E_S1_C1",
+            "frame": 3944
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1E_S1_C1#021",
+            "recording": "P1E_S1_C1",
+            "frame": 3946
+          }
+        ]
+      },
+      "note": "Man in grey shirt and pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0020",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "grey",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1L_S1_C1#001",
+            "recording": "P1L_S1_C1",
+            "frame": 266
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1L_S1_C1#001",
+            "recording": "P1L_S1_C1",
+            "frame": 276
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1L_S1_C1#001",
+            "recording": "P1L_S1_C1",
+            "frame": 286
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1L_S1_C1#001",
+            "recording": "P1L_S1_C1",
+            "frame": 296
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1L_S1_C1#001",
+            "recording": "P1L_S1_C1",
+            "frame": 306
+          }
+        ]
+      },
+      "note": "Man in grey shirt and pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0020",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "unknown",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#011",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2607
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#011",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2617
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#011",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2619
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#011",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2622
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#011",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2626
+          }
+        ]
+      },
+      "note": "Man in unknown colored shirt and a blue pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0020",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "unknown",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#015",
+            "recording": "P2L_S1_C1.1",
+            "frame": 3525
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#015",
+            "recording": "P2L_S1_C1.1",
+            "frame": 3535
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#015",
+            "recording": "P2L_S1_C1.1",
+            "frame": 3545
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#015",
+            "recording": "P2L_S1_C1.1",
+            "frame": 3555
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#015",
+            "recording": "P2L_S1_C1.1",
+            "frame": 3605
+          }
+        ]
+      },
+      "note": "Man in unknown colored shirt and a blue pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0024",
+      "view": "P1E_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "grey",
+        "lower_colour": "black",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1E_S1_C1#008",
+            "recording": "P1E_S1_C1",
+            "frame": 1595
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1E_S1_C1#008",
+            "recording": "P1E_S1_C1",
+            "frame": 1597
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1E_S1_C1#008",
+            "recording": "P1E_S1_C1",
+            "frame": 1607
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1E_S1_C1#008",
+            "recording": "P1E_S1_C1",
+            "frame": 1609
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1E_S1_C1#008",
+            "recording": "P1E_S1_C1",
+            "frame": 1619
+          }
+        ]
+      },
+      "note": "Man in grey Tee and black pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0024",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "grey",
+        "lower_colour": "black",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1L_S1_C1#022",
+            "recording": "P1L_S1_C1",
+            "frame": 5174
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1L_S1_C1#022",
+            "recording": "P1L_S1_C1",
+            "frame": 5184
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1L_S1_C1#022",
+            "recording": "P1L_S1_C1",
+            "frame": 5214
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1L_S1_C1#022",
+            "recording": "P1L_S1_C1",
+            "frame": 5204
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1L_S1_C1#022",
+            "recording": "P1L_S1_C1",
+            "frame": 5214
+          }
+        ]
+      },
+      "note": "Man in grey Tee and black pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0024",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "black",
+        "lower_colour": "blue",
+        "outerwear": "hoodie",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#008",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2109
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#008",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2119
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#008",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2122
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#008",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2125
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#008",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2129
+          }
+        ]
+      },
+      "note": "Man in black Hoodie and blue jeans with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0024",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "black",
+        "lower_colour": "blue",
+        "outerwear": "hoodie",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#003",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1070
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#003",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1080
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#003",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1090
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#003",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1100
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#003",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1110
+          }
+        ]
+      },
+      "note": "Man in black Hoodie and blue jeans with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0025",
+      "view": "P1E_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1E_S1_C1#009",
+            "recording": "P1E_S1_C1",
+            "frame": 1750
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1E_S1_C1#009",
+            "recording": "P1E_S1_C1",
+            "frame": 1760
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1E_S1_C1#009",
+            "recording": "P1E_S1_C1",
+            "frame": 1762
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1E_S1_C1#009",
+            "recording": "P1E_S1_C1",
+            "frame": 1765
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1E_S1_C1#009",
+            "recording": "P1E_S1_C1",
+            "frame": 1775
+          }
+        ]
+      },
+      "note": "Man in multicolored Tee and grey pant is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0025",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1L_S1_C1#023",
+            "recording": "P1L_S1_C1",
+            "frame": 5399
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1L_S1_C1#023",
+            "recording": "P1L_S1_C1",
+            "frame": 5409
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1L_S1_C1#023",
+            "recording": "P1L_S1_C1",
+            "frame": 5429
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1L_S1_C1#023",
+            "recording": "P1L_S1_C1",
+            "frame": 5459
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1L_S1_C1#023",
+            "recording": "P1L_S1_C1",
+            "frame": 5479
+          }
+        ]
+      },
+      "note": "Man in multicolored Tee and grey pant is walking.",
+      "settled_from": "suite_a_provisional",
+      "agreement": "conflict_pending_maintainer"
+    },
+    {
+      "subject_id": "0025",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#009",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2267
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#009",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2277
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#009",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2287
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#009",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2297
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#009",
+            "recording": "P2E_S1_C2.1",
+            "frame": 2300
+          }
+        ]
+      },
+      "note": "Man in multicolored Tee and blue pant is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0025",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#005",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1518
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#005",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1528
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#005",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1538
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#005",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1548
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#005",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1578
+          }
+        ]
+      },
+      "note": "Man in multicolored Tee and blue pant is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0026",
+      "view": "P1E_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "red",
+        "lower_colour": "blue",
+        "outerwear": "hoodie",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1E_S1_C1#018",
+            "recording": "P1E_S1_C1",
+            "frame": 3383
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1E_S1_C1#018",
+            "recording": "P1E_S1_C1",
+            "frame": 3393
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1E_S1_C1#018",
+            "recording": "P1E_S1_C1",
+            "frame": 3395
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1E_S1_C1#018",
+            "recording": "P1E_S1_C1",
+            "frame": 3398
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1E_S1_C1#018",
+            "recording": "P1E_S1_C1",
+            "frame": 3401
+          }
+        ]
+      },
+      "note": "Girl in a red hoodie and  blue skirt with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0026",
+      "view": "P1L_C1",
+      "recording_day": "2010-04-16",
+      "attributes": {
+        "upper_colour": "red",
+        "lower_colour": "blue",
+        "outerwear": "hoodie",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P1L_S1_C1#006",
+            "recording": "P1L_S1_C1",
+            "frame": 1132
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P1L_S1_C1#006",
+            "recording": "P1L_S1_C1",
+            "frame": 1142
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P1L_S1_C1#006",
+            "recording": "P1L_S1_C1",
+            "frame": 1152
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P1L_S1_C1#006",
+            "recording": "P1L_S1_C1",
+            "frame": 1156
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P1L_S1_C1#006",
+            "recording": "P1L_S1_C1",
+            "frame": 1186
+          }
+        ]
+      },
+      "note": "Girl in a red hoodie and  blue skirt with glasses is walking.",
+      "settled_from": "suite_a_provisional",
+      "agreement": "conflict_pending_maintainer"
+    },
+    {
+      "subject_id": "0026",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "black",
+        "lower_colour": "blue",
+        "outerwear": "jacket",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#016",
+            "recording": "P2E_S1_C2.1",
+            "frame": 3429
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#016",
+            "recording": "P2E_S1_C2.1",
+            "frame": 3439
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#016",
+            "recording": "P2E_S1_C2.1",
+            "frame": 3442
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#016",
+            "recording": "P2E_S1_C2.1",
+            "frame": 3445
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#016",
+            "recording": "P2E_S1_C2.1",
+            "frame": 3448
+          }
+        ]
+      },
+      "note": "Girl in a black jacket and blue pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0026",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "black",
+        "lower_colour": "blue",
+        "outerwear": "jacket",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#010",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2485
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#010",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2505
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#010",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2545
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#010",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2555
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#010",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2557
+          }
+        ]
+      },
+      "note": "Girl in a black jacket and blue pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0028",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#001",
+            "recording": "P2E_S1_C2.1",
+            "frame": 952
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#001",
+            "recording": "P2E_S1_C2.1",
+            "frame": 962
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#001",
+            "recording": "P2E_S1_C2.1",
+            "frame": 982
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#001",
+            "recording": "P2E_S1_C2.1",
+            "frame": 985
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#001",
+            "recording": "P2E_S1_C2.1",
+            "frame": 987
+          }
+        ]
+      },
+      "note": "Man in multicolored shirt and blue pant is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0028",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "multicolour",
+        "lower_colour": "blue",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "present"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#000",
+            "recording": "P2L_S1_C1.1",
+            "frame": 361
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#000",
+            "recording": "P2L_S1_C1.1",
+            "frame": 381
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#000",
+            "recording": "P2L_S1_C1.1",
+            "frame": 411
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#000",
+            "recording": "P2L_S1_C1.1",
+            "frame": 431
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#000",
+            "recording": "P2L_S1_C1.1",
+            "frame": 451
+          }
+        ]
+      },
+      "note": "Man in multicolored shirt and blue pant with glasses is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0029",
+      "view": "P2E_C2",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "grey",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#005",
+            "recording": "P2E_S1_C2.1",
+            "frame": 1630
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2E_S1_C2.1#005",
+            "recording": "P2E_S1_C2.1",
+            "frame": 1640
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2E_S1_C2.1#005",
+            "recording": "P2E_S1_C2.1",
+            "frame": 1643
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2E_S1_C2.1#005",
+            "recording": "P2E_S1_C2.1",
+            "frame": 1646
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2E_S1_C2.1#005",
+            "recording": "P2E_S1_C2.1",
+            "frame": 1648
+          }
+        ]
+      },
+      "note": "Man in grey pant and shirt is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    },
+    {
+      "subject_id": "0029",
+      "view": "P2L_C1",
+      "recording_day": "2010-05-14",
+      "attributes": {
+        "upper_colour": "grey",
+        "lower_colour": "grey",
+        "outerwear": "none",
+        "bag": "absent",
+        "glasses": "absent"
+      },
+      "evidence_by_field": {
+        "upper_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#007",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1919
+          }
+        ],
+        "lower_colour": [
+          {
+            "passage_id": "P2L_S1_C1.1#007",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1929
+          }
+        ],
+        "outerwear": [
+          {
+            "passage_id": "P2L_S1_C1.1#007",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1959
+          }
+        ],
+        "bag": [
+          {
+            "passage_id": "P2L_S1_C1.1#007",
+            "recording": "P2L_S1_C1.1",
+            "frame": 1979
+          }
+        ],
+        "glasses": [
+          {
+            "passage_id": "P2L_S1_C1.1#007",
+            "recording": "P2L_S1_C1.1",
+            "frame": 2009
+          }
+        ]
+      },
+      "note": "Man in grey pant and shirt is walking.",
+      "settled_from": "exact_agreement",
+      "agreement": "exact"
+    }
+  ]
+}

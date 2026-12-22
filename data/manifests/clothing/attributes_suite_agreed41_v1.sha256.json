@@ -1,0 +1,7 @@
+{
+  "path": "data/manifests/clothing/attributes_suite_agreed41_v1.json",
+  "sha256": "507789b6051b9b9a9ecaebc50fcec1b6dfbc5b82e12fbcfb6f4cf778ffd56184",
+  "status": "diagnostic-agreed41-exceptions-excluded",
+  "included_keys": 41,
+  "exceptions": 3
+}

@@ -1,0 +1,42 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-models/
+.DS_Store
+*.tmp
+
+# Model weights and converted artifacts live outside Git (spec §3, §12)
+*.gguf
+*.safetensors
+models/
+
+# Third-party source builds and host build evidence (pinned commit recorded in docs/decisions.md)
+third_party/
+
+# Git bundles from an operator-only manual transfer stay out of the repository
+*.bundle
+
+# Run outputs stay local, except accepted gate evidence (text only, no camera images of people)
+results/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Credentials
+.env
+*.pem
+*.key
+
+# Local project data, recordings and caches stay outside Git
+*.safetensors
+*.gguf
+*.mkv
+*.mp4
+.env.*
+
+# Local demo launcher secrets / logs
+tools/start_demo/config.env
+tools/start_demo/logs/
+artifacts/task8_lora_colab/outputs/

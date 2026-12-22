@@ -1,0 +1,286 @@
+{
+  "scenario": "malformed_and_incomplete_jobs",
+  "worked_example": "docs/SCORING_POLICY.md : Example 7 (malformed/truncated output, failed request, incomplete run)",
+  "description": "Four annotated subjects, four sampled jobs, no usable output: truncated, no JSON, a request error and one job stopped in flight without a post time. Recall is 0 over four opportunities, the invalid outputs stay counted, every entry is censored for delay, and the run is reported incomplete with an unfinished drain. No labels are supplied, so attribute metrics stay absent rather than zero.",
+  "stream": {
+    "stream_id": "fx_malformed",
+    "purpose": "synthetic scoring fixture",
+    "stream_class": "ordinary",
+    "labels_version": "fixture-events-v1",
+    "fps": 30,
+    "duration_s": 300.0,
+    "portal_direction": "P1E",
+    "camera": "C1",
+    "events": [
+      {
+        "event_id": "e000",
+        "subject_id": "0015",
+        "recording_day": "2026-10-16",
+        "entry_t": 30.0,
+        "exit_t": 40.0,
+        "pattern": "single",
+        "window_source": "inspected"
+      },
+      {
+        "event_id": "e001",
+        "subject_id": "0021",
+        "recording_day": "2026-10-16",
+        "entry_t": 100.0,
+        "exit_t": 110.0,
+        "pattern": "single",
+        "window_source": "inspected"
+      },
+      {
+        "event_id": "e002",
+        "subject_id": "0030",
+        "recording_day": "2026-10-16",
+        "entry_t": 170.0,
+        "exit_t": 180.0,
+        "pattern": "single",
+        "window_source": "inspected"
+      },
+      {
+        "event_id": "e003",
+        "subject_id": "0033",
+        "recording_day": "2026-10-16",
+        "entry_t": 240.0,
+        "exit_t": 250.0,
+        "pattern": "single",
+        "window_source": "inspected"
+      }
+    ],
+    "segments": [
+      {
+        "kind": "gap_background",
+        "t_start": 0.0,
+        "t_end": 30.0
+      },
+      {
+        "kind": "passage",
+        "t_start": 30.0,
+        "t_end": 40.0
+      },
+      {
+        "kind": "gap_background",
+        "t_start": 40.0,
+        "t_end": 100.0
+      },
+      {
+        "kind": "passage",
+        "t_start": 100.0,
+        "t_end": 110.0
+      },
+      {
+        "kind": "gap_background",
+        "t_start": 110.0,
+        "t_end": 170.0
+      },
+      {
+        "kind": "passage",
+        "t_start": 170.0,
+        "t_end": 180.0
+      },
+      {
+        "kind": "gap_background",
+        "t_start": 180.0,
+        "t_end": 240.0
+      },
+      {
+        "kind": "passage",
+        "t_start": 240.0,
+        "t_end": 250.0
+      },
+      {
+        "kind": "gap_background",
+        "t_start": 250.0,
+        "t_end": 300.0
+      }
+    ]
+  },
+  "labels": null,
+  "run": {
+    "manifest": {
+      "run_id": "fx_malformed_run",
+      "config_id": "B0_teacher",
+      "evidence_scope": "synthetic_fixture_not_pi_evidence",
+      "platform": "fixture",
+      "stream_id": "fx_malformed",
+      "replay_speed": 1.0,
+      "replay_speed_label": "1x",
+      "description_interval_seconds": 70,
+      "observation_window_seconds": 300.0,
+      "run_completion_status": "incomplete",
+      "termination_reason": "drain ended by wall_limit with 1 pending job(s)",
+      "stream_end_reason": "stream_end",
+      "drain_end_reason": "wall_limit",
+      "accounting_ok": true,
+      "job_frame_accounting": {
+        "frames_seen": 9000,
+        "sampling_skip": 8996,
+        "offered": 4,
+        "accepted": 4,
+        "dropped_jobs": 0,
+        "processed": 2,
+        "failed": 1,
+        "pending": 1
+      },
+      "windows_mono": {
+        "t_run0_mono": 1000.0,
+        "t_stream_end_mono": 1300.0,
+        "t_end_mono": 1305.0
+      }
+    },
+    "jobs": [
+      {
+        "job_id": "j00000",
+        "source_id": "fx_malformed",
+        "source_ts": 35.0,
+        "capture_mono": 1035.0,
+        "enqueue_mono": 1035.01,
+        "start_mono": 1035.02,
+        "queue_wait_s": 0.01,
+        "end_mono": 1040.02,
+        "post_mono": 1040.03,
+        "parse_status": "truncated",
+        "finish_reason": "length",
+        "schema_violations": [],
+        "n_people": null,
+        "n_records_posted": 0
+      },
+      {
+        "job_id": "j00001",
+        "source_id": "fx_malformed",
+        "source_ts": 105.0,
+        "capture_mono": 1105.0,
+        "enqueue_mono": 1105.01,
+        "start_mono": 1105.02,
+        "queue_wait_s": 0.01,
+        "end_mono": 1110.02,
+        "post_mono": 1110.03,
+        "parse_status": "no_json",
+        "finish_reason": "stop",
+        "schema_violations": [],
+        "n_people": null,
+        "n_records_posted": 0
+      },
+      {
+        "job_id": "j00002",
+        "source_id": "fx_malformed",
+        "source_ts": 175.0,
+        "capture_mono": 1175.0,
+        "enqueue_mono": 1175.01,
+        "start_mono": 1175.02,
+        "queue_wait_s": 0.01,
+        "end_mono": 1180.02,
+        "post_mono": 1180.03,
+        "parse_status": "request_error",
+        "error": "transport failure after 5.0 s",
+        "n_people": null,
+        "n_records_posted": 0
+      },
+      {
+        "job_id": "j00003",
+        "source_id": "fx_malformed",
+        "source_ts": 245.0,
+        "capture_mono": 1245.0,
+        "enqueue_mono": 1245.01,
+        "start_mono": 1245.02,
+        "queue_wait_s": 0.01,
+        "parse_status": "stopped_in_flight",
+        "n_people": null
+      }
+    ],
+    "records": []
+  },
+  "expected": {
+    "stream_class": "ordinary",
+    "targets": {
+      "targets_total": 4,
+      "targets_eligible": 4
+    },
+    "recall": {
+      "all": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 4
+      },
+      "sampled": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 4
+      },
+      "miss_reasons": {
+        "malformed_output": 2,
+        "request_failure": 1,
+        "job_pending_or_unposted": 1
+      },
+      "passage": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 4
+      }
+    },
+    "records": {
+      "records_total": 0,
+      "hits": 0,
+      "duplicates": 0,
+      "false_records": 0,
+      "orphan": 0
+    },
+    "error_rates": {
+      "footage_seconds_observed": 245.0,
+      "footage_partial": true,
+      "duplicate_per_hour": 0.0,
+      "false_per_hour": 0.0,
+      "low_duration": true
+    },
+    "delay": {
+      "n": 0,
+      "p50": null,
+      "censored": 4,
+      "reportable_at_1x": true
+    },
+    "attributes": {
+      "accuracy_strict": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "hallucination": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "excluded_no_label_file": 0
+    },
+    "outputs": {
+      "jobs_with_valid_json": 0,
+      "jobs_malformed_or_truncated": 2,
+      "jobs_request_failed": 1,
+      "jobs_censored_in_flight": 1,
+      "records_with_schema_violations": 0,
+      "empty_answer_on_person_frame": 0,
+      "empty_answer_on_empty_frame": 0
+    },
+    "summary_fields": {
+      "entry_recall": 0.0,
+      "entry_hits": 0,
+      "entry_targets": 4,
+      "duplicate_records": 0,
+      "false_records": 0,
+      "attribute_accuracy": null,
+      "hallucination_rate": null,
+      "time_to_post_p50_ms": null,
+      "time_to_post_p95_ms": null
+    },
+    "run_completeness": {
+      "report_completeness": "partial",
+      "drain_complete": false,
+      "jobs_without_post_time": 1,
+      "censored_jobs": 1
+    },
+    "thresholds": {
+      "certified": false
+    }
+  }
+}

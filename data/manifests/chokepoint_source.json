@@ -1,0 +1,124 @@
+{
+  "dataset": "ChokePoint Dataset",
+  "doi": "10.5281/zenodo.815657",
+  "landing_page": "https://arma.sourceforge.net/chokepoint/",
+  "zenodo_record": "https://zenodo.org/records/815657",
+  "licence": "CC BY-NC 4.0 (Zenodo); NICTA terms: non-commercial research/teaching only, keep licence notice, mark derivatives",
+  "required_citation": "Y. Wong, S. Chen, S. Mau, C. Sanderson, B.C. Lovell, 'Patch-based Probabilistic Image Quality Assessment for Face Selection and Improved Video-based Face Recognition', IEEE Biometrics Workshop, CVPR Workshops, pp. 81-88, June 2011. Acknowledge NICTA.",
+  "redistribution": "Frames are NOT stored in Git or shared outside the project; only manifests (paths + hashes) are versioned.",
+  "format": "800x600 JPEG frames at 30 fps; sequence names P<portal><E|L>_S<seq>_C<camera>; first 100 frames of each sequence for background modelling",
+  "subjects": "Portal 1: 25 subjects; Portal 2: 29 subjects",
+  "crowded_sequences": [
+    "P2E_S5",
+    "P2L_S5"
+  ],
+  "not_downloaded": [
+    "P1E/P1L/P2E/P2L.tar.xz (96x96 face crops)",
+    "Still.tar.xz"
+  ],
+  "data_root_env": "EDGELOG_DATA_ROOT (PC: D:\\EdgeLog_data, Pi: ~/data)",
+  "raw_location_pc": "D:\\EdgeLog_data\\chokepoint\raw\\",
+  "downloaded": "2026-10-19",
+  "files": [
+    {
+      "name": "P1E_S1.tar.xz",
+      "bytes": 385315324,
+      "md5": "195191772856c1a62650a1d47e897b2a"
+    },
+    {
+      "name": "P1E_S2.tar.xz",
+      "bytes": 402244872,
+      "md5": "bc58ad9ef36ceb92da592cb092353d55"
+    },
+    {
+      "name": "P1E_S3.tar.xz",
+      "bytes": 424074200,
+      "md5": "8f0c55f28905cb922f4f6513d55c2646"
+    },
+    {
+      "name": "P1E_S4.tar.xz",
+      "bytes": 401106492,
+      "md5": "44516946b1d19c14f5b129a27492fb51"
+    },
+    {
+      "name": "P1L_S1.tar.xz",
+      "bytes": 725701368,
+      "md5": "5673a77c62b4e70d0f6871d1635df367"
+    },
+    {
+      "name": "P1L_S2.tar.xz",
+      "bytes": 777377176,
+      "md5": "58cebfdd0d1ae5e4a62aa726f5f6fd85"
+    },
+    {
+      "name": "P1L_S3.tar.xz",
+      "bytes": 845105084,
+      "md5": "cd54163ad2f3ae275767468ebe0a8f29"
+    },
+    {
+      "name": "P1L_S4.tar.xz",
+      "bytes": 787250640,
+      "md5": "0a6c8e1dab78ed8c15d013845f0bf49b"
+    },
+    {
+      "name": "P2E_S1.tar.xz",
+      "bytes": 571516684,
+      "md5": "eaab899f03df2bebc0864e4f5ff3a799"
+    },
+    {
+      "name": "P2E_S2.tar.xz",
+      "bytes": 576111076,
+      "md5": "cc464106ef29e363b67fdfbfd5e25ed9"
+    },
+    {
+      "name": "P2E_S3.tar.xz",
+      "bytes": 979973888,
+      "md5": "24e77e3b6dad281e867017b008c4ee86"
+    },
+    {
+      "name": "P2E_S4.tar.xz",
+      "bytes": 933293988,
+      "md5": "478d22bd2f18307ceb7151bb198318a3"
+    },
+    {
+      "name": "P2E_S5.tar.xz",
+      "bytes": 180516452,
+      "md5": "e6bca312e40ebebdfb709f2315eebf80"
+    },
+    {
+      "name": "P2L_S1.tar.xz",
+      "bytes": 744449136,
+      "md5": "11cddc4b3e5d0c6fdcd72430f6a9023c"
+    },
+    {
+      "name": "P2L_S2.tar.xz",
+      "bytes": 734250832,
+      "md5": "032c7c0707b02079616fae27b468daeb"
+    },
+    {
+      "name": "P2L_S3.tar.xz",
+      "bytes": 741026188,
+      "md5": "8c88d48efae3958a6a74fccae06c05b9"
+    },
+    {
+      "name": "P2L_S4.tar.xz",
+      "bytes": 728674324,
+      "md5": "8e656c89fb3925999921208ce65b6f70"
+    },
+    {
+      "name": "P2L_S5.tar.xz",
+      "bytes": 143729848,
+      "md5": "14b28f3d83a75b62d3aa6ad5ee117843"
+    },
+    {
+      "name": "README.txt",
+      "bytes": 1446,
+      "md5": "dfdc23d2934fc07b63ecf391d85db9dd"
+    },
+    {
+      "name": "groundtruth.tar.xz",
+      "bytes": 456396,
+      "md5": "5c9d4d38a1c614905fe48da48ecdf06c"
+    }
+  ]
+}

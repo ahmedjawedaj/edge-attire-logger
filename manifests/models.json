@@ -1,0 +1,62 @@
+{
+  "status": "measured",
+  "recorded_at": "2026-10-15",
+  "family_team_choice": "Qwen3.5",
+  "baseline_source_repository": "Qwen/Qwen3.5-2B",
+  "baseline_source_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "source_architecture": "Qwen3_5ForConditionalGeneration (model_type qwen3_5)",
+  "source_licence_reference": "Apache-2.0, https://huggingface.co/Qwen/Qwen3.5-2B/blob/main/LICENSE (not gated, no access token needed)",
+  "source_download": "huggingface_hub 0.36.2 snapshot_download at the pinned revision (scripts/prepare_models.ps1)",
+  "llama_cpp_commit": "620d2225cc436ab0b001e3200e590e3b286ef9ab",
+  "converter_commit": "620d2225cc436ab0b001e3200e590e3b286ef9ab",
+  "converter_environment": "conda a2convert: Python 3.11, torch 2.11.0+cpu, transformers 4.57.6, bundled gguf-py from the same commit",
+  "tokenizer_processor_chat_template_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc (embedded in the decoder GGUF by the converter)",
+  "artifacts": [
+    {
+      "role": "baseline_language_decoder",
+      "required_precision": "BF16",
+      "file": "qwen3.5-2b-bf16.gguf",
+      "path_pc": "D:\\A2_models\\gguf\\qwen3.5-2b-bf16.gguf",
+      "path_pi": "/home/ahmed/models/qwen3.5-2b-bf16.gguf",
+      "bytes": 3897388000,
+      "sha256": "ecbfdc766ca114c2afaf4e39aff394e96be2804d00785bffac673c5880f5df40",
+      "source_url_or_repository": "Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "conversion_command": "python third_party/llama.cpp/convert_hf_to_gguf.py D:\\A2_models\\hf\\Qwen3.5-2B --outtype bf16 --outfile D:\\A2_models\\gguf\\qwen3.5-2b-bf16.gguf",
+      "gguf_general_file_type": 32,
+      "tensor_type_distribution": {
+        "BF16": {"tensors": 195, "parameters": 1942093824, "share_of_parameters": 0.9997},
+        "F32": {"tensors": 140, "parameters": 559424, "share_of_parameters": 0.0003, "note": "norms, SSM/linear-attention state parameters and biases kept at higher precision by the converter"}
+      },
+      "total_parameters": 1942653248,
+      "verified_architecture": "general.architecture = qwen35, block_count = 25, context_length = 262144",
+      "verification_log": "manifests/model_dumps/qwen3.5-2b-bf16.gguf.dump.txt"
+    },
+    {
+      "role": "baseline_vision_encoder_projector",
+      "required_precision": "F16",
+      "file": "mmproj-qwen3.5-2b-f16.gguf",
+      "path_pc": "D:\\A2_models\\gguf\\mmproj-qwen3.5-2b-f16.gguf",
+      "path_pi": "/home/ahmed/models/mmproj-qwen3.5-2b-f16.gguf",
+      "bytes": 668227136,
+      "sha256": "044a0ea136cca70711ae16e23b24d754b44eab6f2462d187aee4d7c7a9503d36",
+      "source_url_or_repository": "Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "conversion_command": "python third_party/llama.cpp/convert_hf_to_gguf.py D:\\A2_models\\hf\\Qwen3.5-2B --mmproj --outtype f16 --outfile D:\\A2_models\\gguf\\mmproj-qwen3.5-2b-f16.gguf",
+      "gguf_general_file_type": 1,
+      "tensor_type_distribution": {
+        "F16": {"tensors": 100, "parameters": 328728576, "share_of_parameters": 0.9919},
+        "F32": {"tensors": 198, "parameters": 2688000, "share_of_parameters": 0.0081, "note": "biases, norms and position embeddings kept at higher precision by the converter"}
+      },
+      "total_parameters": 331416576,
+      "verified_architecture": "general.architecture = clip, clip.has_vision_encoder = true, projector qwen3vl_merger, 24 vision blocks, image_size 768, patch_size 16",
+      "matching_source_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc (same snapshot as the decoder)",
+      "verification_log": "manifests/model_dumps/mmproj-qwen3.5-2b-f16.gguf.dump.txt"
+    }
+  ],
+  "future_artifacts_not_initial_baseline": [
+    "at_least_two_decoder_GGUF_formats",
+    "vision_encoder_below_F16",
+    "INT8_person_detector",
+    "one_further_permitted_VLM_technique"
+  ],
+  "optional_reid_artifact": null
+}

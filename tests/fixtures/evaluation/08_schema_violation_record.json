@@ -1,0 +1,226 @@
+{
+  "scenario": "schema_violation_record",
+  "worked_example": "docs/SCORING_POLICY.md : Example 8 (schema-violating record is scored as written)",
+  "description": "The model writes 'gray' and 'black, white' and claims glasses the annotation marks absent. The record still counts as the hit for its target, the out-of-schema values are counted wrong without repair, and the false claim counts as a hallucination.",
+  "stream": {
+    "stream_id": "fx_schema_violation",
+    "purpose": "synthetic scoring fixture",
+    "stream_class": "ordinary",
+    "labels_version": "fixture-events-v1",
+    "fps": 30,
+    "duration_s": 240.0,
+    "portal_direction": "P1E",
+    "camera": "C1",
+    "events": [
+      {
+        "event_id": "e000",
+        "subject_id": "0015",
+        "recording_day": "2026-10-16",
+        "entry_t": 30.0,
+        "exit_t": 40.0,
+        "pattern": "single",
+        "window_source": "inspected"
+      }
+    ],
+    "segments": [
+      {
+        "kind": "gap_background",
+        "t_start": 0.0,
+        "t_end": 30.0
+      },
+      {
+        "kind": "passage",
+        "t_start": 30.0,
+        "t_end": 40.0
+      },
+      {
+        "kind": "gap_background",
+        "t_start": 40.0,
+        "t_end": 240.0
+      }
+    ]
+  },
+  "labels": {
+    "labels_version": "fixture-attributes-v1",
+    "guide_version": "annotation_guidance_v1",
+    "schema_version": "description_schema_2026-10-20",
+    "status": "synthetic_fixture_not_official",
+    "key_fields": [
+      "subject_id",
+      "view",
+      "recording_day"
+    ],
+    "keys": [
+      {
+        "subject_id": "0015",
+        "view": "P1E_C1",
+        "recording_day": "2026-10-16",
+        "attributes": {
+          "upper_colour": "grey",
+          "lower_colour": "black",
+          "outerwear": "none",
+          "bag": "absent",
+          "glasses": "absent"
+        }
+      }
+    ]
+  },
+  "run": {
+    "manifest": {
+      "run_id": "fx_schema_violation_run",
+      "config_id": "B0_teacher",
+      "evidence_scope": "synthetic_fixture_not_pi_evidence",
+      "platform": "fixture",
+      "stream_id": "fx_schema_violation",
+      "replay_speed": 1.0,
+      "replay_speed_label": "1x",
+      "description_interval_seconds": 30,
+      "observation_window_seconds": 240.0,
+      "run_completion_status": "completed",
+      "termination_reason": null,
+      "stream_end_reason": "stream_end",
+      "drain_end_reason": "queue_empty",
+      "accounting_ok": true,
+      "job_frame_accounting": {
+        "frames_seen": 7200,
+        "sampling_skip": 7199,
+        "offered": 1,
+        "accepted": 1,
+        "dropped_jobs": 0,
+        "processed": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "windows_mono": {
+        "t_run0_mono": 1000.0,
+        "t_stream_end_mono": 1240.0,
+        "t_end_mono": 1241.0
+      }
+    },
+    "jobs": [
+      {
+        "job_id": "j00000",
+        "source_id": "fx_schema_violation",
+        "source_ts": 35.0,
+        "capture_mono": 1035.0,
+        "enqueue_mono": 1035.01,
+        "start_mono": 1035.02,
+        "queue_wait_s": 0.01,
+        "end_mono": 1040.02,
+        "post_mono": 1040.03,
+        "parse_status": "ok_schema_violation",
+        "schema_violations": [
+          {
+            "where": "people[0].upper_colour",
+            "problem": "not_allowed",
+            "value": "gray"
+          },
+          {
+            "where": "people[0].lower_colour",
+            "problem": "not_allowed",
+            "value": "black, white"
+          }
+        ],
+        "n_people": 1,
+        "n_records_posted": 1
+      }
+    ],
+    "records": [
+      {
+        "record_id": "fx_schema_violation_run/j00000/0",
+        "run_id": "fx_schema_violation_run",
+        "job_id": "j00000",
+        "source_id": "fx_schema_violation",
+        "source_ts": 35.0,
+        "parse_status": "ok_schema_violation",
+        "schema_valid": false,
+        "person_index": 0,
+        "attributes": {
+          "upper_colour": "gray",
+          "lower_colour": "black, white",
+          "outerwear": "none",
+          "bag": "absent",
+          "glasses": "present"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "stream_class": "ordinary",
+    "targets": {
+      "targets_total": 1,
+      "targets_eligible": 1
+    },
+    "recall": {
+      "all": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1
+      },
+      "miss_reasons": {},
+      "passage": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1
+      }
+    },
+    "records": {
+      "records_total": 1,
+      "hits": 1,
+      "duplicates": 0,
+      "false_records": 0,
+      "orphan": 0
+    },
+    "record_classes": {
+      "fx_schema_violation_run/j00000/0": "hit"
+    },
+    "record_parse_status": {
+      "fx_schema_violation_run/j00000/0": "ok_schema_violation"
+    },
+    "error_rates": {
+      "footage_seconds_observed": 240.0,
+      "duplicate_per_hour": 0.0,
+      "false_per_hour": 0.0
+    },
+    "delay": {
+      "n": 1,
+      "p50": 10.03,
+      "censored": 0
+    },
+    "attributes": {
+      "accuracy_strict": {
+        "value": 0.4,
+        "numerator": 2,
+        "denominator": 5
+      },
+      "hallucination": {
+        "value": 0.333333,
+        "numerator": 1,
+        "denominator": 3
+      },
+      "coverage": {
+        "value": 1.0,
+        "numerator": 5,
+        "denominator": 5
+      }
+    },
+    "outputs": {
+      "jobs_with_valid_json": 0,
+      "jobs_with_schema_violations": 1,
+      "records_with_schema_violations": 1,
+      "schema_violation_fields": 2
+    },
+    "summary_fields": {
+      "entry_recall": 1.0,
+      "attribute_accuracy": 0.4,
+      "hallucination_rate": 0.333333
+    },
+    "run_completeness": {
+      "report_completeness": "complete",
+      "drain_complete": true
+    },
+    "thresholds": {
+      "certified": false
+    }
+  }
+}

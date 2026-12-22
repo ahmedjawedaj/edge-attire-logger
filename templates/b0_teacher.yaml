@@ -1,0 +1,100 @@
+# INTERFACE TEMPLATE - developer must implement the loader/validator and resolve nulls.
+# Not a launchable implementation or a measured/validated Pi configuration.
+# T-REQ = prescribed teacher baseline; TEAM = selected value/interface choice.
+config_id: B0_teacher
+status: template_not_validated_on_pi
+assignment: EDGELOG
+
+platform:
+  board: Raspberry_Pi_5             # T-REQ
+  ram_gb: 8                         # T-REQ
+  architecture: aarch64             # TEAM OS choice; verify on device
+  deployed_inference_location: pi   # T-REQ
+
+model:
+  family: Qwen3.5                   # TEAM adoption of teacher recommendation
+  source_repository: Qwen/Qwen3.5-2B
+  source_revision: null             # developer must fill actual immutable revision
+  language_size: 2B                 # T-REQ baseline
+  language_storage_precision: BF16  # T-REQ
+  vision_storage_precision: F16     # T-REQ
+  language_artifact_path: null
+  vision_artifact_path: null
+  model_manifest: manifests/models.json
+  weight_quantization: false        # T-REQ B0
+  vision_quantization: false        # T-REQ B0
+  pruning_or_finetuning: false       # T-REQ B0
+
+runtime:
+  engine: llama.cpp
+  commit: null                      # actual tested full SHA
+  binary_path: null                 # actual build entry point
+  backend: cpu                      # TEAM design
+  build_flags_manifest: null
+  lifecycle_policy: null            # document startup/persistence and cold vs warm costs
+  prompt_cache: false               # T-REQ; prove using runtime evidence
+  image_feature_reuse: false        # T-REQ no caching
+  chat_history_reuse: false
+  use_model_default_chat_template: true
+  preserve_default_sampling: true
+  thinking_enabled: true            # T-REQ, including effective template behaviour
+  schema_constrained_generation: false # TEAM baseline protection; later fallback separate
+  threads: null                     # record actual ordinary baseline setting
+  core_affinity: null               # no undocumented tuning
+
+source:
+  mode: replay                      # TEAM baseline evaluation input; camera for smoke
+  stream_manifest: null             # frozen held-out annotated source
+  replay_speed: 1.0                 # T-REQ for latency/drop reporting
+  source_sampled_fps: null           # document independently from description interval
+  frame_mode: full_frame            # T-REQ
+  description_interval_seconds: 30 # TEAM adopts teacher's example; fixed schedule
+  source_resolution: null           # record actual baseline reference resolution
+  preprocessing: model_runtime_defaults
+  person_or_doorway_crop: false      # T-REQ B0
+  replay_waits_for_inference: false  # T-REQ
+
+scheduler:
+  description_job_queue_bound: null # T-REQ unbounded; not zero-length or latest-only
+  drop_policy: none_for_accepted_baseline_jobs
+  log_offered_accepted_failed_pending: true
+  log_source_and_busy_drops: true
+  detector_enabled: false            # T-REQ B0
+  tracker_enabled: false             # T-REQ B0
+  event_gate_enabled: false          # T-REQ B0
+  novelty_suppression_enabled: false # T-REQ B0, retain duplicate returned records
+  best_frame_selection: false       # T-REQ B0
+
+output:
+  request_every_visible_person: true # T-REQ
+  retain_all_returned_person_records: true
+  retain_raw_reasoning_and_response: true
+  schema_validation_file: templates/description_schema.json
+  repair_invalid_output: false
+  jsonl_records_path: null
+
+measurement:
+  run_manifest_path: null
+  raw_telemetry_path: null
+  collector_interval_ms: 500         # TEAM proposed cadence; validate/log overhead
+  power_method: pmic_rail_polling    # T-REQ
+  stage_timing: encoder_prefill_decode_and_pipeline
+  image_token_count: actual_runtime
+  memory_scope: all_relevant_pi_processes
+  ground_truth_manifest: null
+  preserve_terminated_runs: true
+
+run_limits:
+  observation_window_seconds: null   # finite TEAM benchmark duration; record actual
+  output_token_limit: null           # resolve/document default; no hidden thinking disable
+  external_watchdog_seconds: null    # if used, cancellation is an incomplete result
+
+addons:
+  directional_counts: false
+  occupancy: false
+  visit_matching: false
+  visit_duration: false
+  reid_model: null
+
+# Baseline config validator must reject any incompatible precision, crop, detector,
+# tracker, cache, bounded VLM queue, novelty suppression or disabled thinking under B0.

@@ -1,0 +1,105 @@
+# INVALID on purpose (Gate B item 5 evidence): replay waits for inference.
+# Must be rejected by `python run.py validate-config`.
+config_id: B0_teacher
+status: validated_on_pi
+assignment: EDGELOG
+platform:
+  board: Raspberry_Pi_5
+  ram_gb: 8
+  architecture: aarch64
+  deployed_inference_location: pi
+  cooling: active_cooler_lid_off
+  power_supply: official_27w
+model:
+  family: Qwen3.5
+  source_repository: Qwen/Qwen3.5-2B
+  source_revision: 15852e8c16360a2fea060d615a32b45270f8a8fc
+  language_size: 2B
+  language_storage_precision: BF16
+  vision_storage_precision: F16
+  language_artifact_file: qwen3.5-2b-bf16.gguf
+  language_artifact_sha256: ecbfdc766ca114c2afaf4e39aff394e96be2804d00785bffac673c5880f5df40
+  vision_artifact_file: mmproj-qwen3.5-2b-f16.gguf
+  vision_artifact_sha256: 044a0ea136cca70711ae16e23b24d754b44eab6f2462d187aee4d7c7a9503d36
+  model_manifest: manifests/models.json
+  weight_quantization: false
+  vision_quantization: false
+  pruning_or_finetuning: false
+runtime:
+  engine: llama.cpp
+  commit: 620d2225cc436ab0b001e3200e590e3b286ef9ab
+  patches:
+  - file: patches/llama.cpp/0001-mtmd-stage-timing.patch
+    sha256: b9205fee511869a5a78cd674d48cf3cd430d000d6b520d89a5d130571d6a0807
+  binary: third_party/llama.cpp/build/bin/llama-server
+  backend: cpu
+  lifecycle_policy: persistent_server_cache_off
+  prompt_cache: false
+  image_feature_reuse: false
+  chat_history_reuse: false
+  use_model_default_chat_template: true
+  thinking_enabled: true
+  schema_constrained_generation: false
+  sampling:
+    temperature: 0.6
+    top_k: 20
+    top_p: 0.95
+    min_p: 0.0
+    presence_penalty: 0.0
+    repeat_penalty: 1.0
+  context_size: 8192
+  parallel_slots: 1
+  threads: 4
+  core_affinity: null
+source:
+  mode: replay
+  stream_manifest: null
+  replay_speed: 1.0
+  source_sampled_fps: 30
+  frame_mode: full_frame
+  description_interval_seconds: 30
+  source_resolution: 800x600
+  preprocessing: model_runtime_defaults
+  person_or_doorway_crop: false
+  replay_waits_for_inference: true
+scheduler:
+  description_job_queue_bound: null
+  drop_policy: none_for_accepted_baseline_jobs
+  log_offered_accepted_failed_pending: true
+  log_source_and_busy_drops: true
+  detector_enabled: false
+  tracker_enabled: false
+  event_gate_enabled: false
+  novelty_suppression_enabled: false
+  best_frame_selection: false
+output:
+  request_every_visible_person: true
+  retain_all_returned_person_records: true
+  retain_raw_reasoning_and_response: true
+  prompt_file: configs/prompts/b0_people_v1.txt
+  prompt_sha256: 710fe631a714d93a0d759e8d90859c6b026f2d1b2ae647c1e3e53bb636962b3d
+  schema_validation_file: templates/description_schema.json
+  schema_sha256: 9f88b8cf807b028f6a38aaa9d5e25983e520ee70998d32bce1ab2c25be21e7d1
+  repair_invalid_output: false
+measurement:
+  collector_interval_ms: 500
+  power_method: pmic_rail_polling
+  stage_timing: encoder_prefill_decode_and_pipeline
+  image_token_count: actual_runtime
+  memory_scope: all_relevant_pi_processes
+  preserve_terminated_runs: true
+run_limits:
+  max_tokens: 4096
+  request_timeout_seconds: 7200
+  run_wall_limit_seconds: 30600
+fault_stop:
+  thermal_c: 85.0
+  thermal_hold_s: 60.0
+  fan_min_temp_c: 60.0
+  fan_hold_s: 15.0
+addons:
+  directional_counts: false
+  occupancy: false
+  visit_matching: false
+  visit_duration: false
+  reid_model: null

@@ -1,0 +1,4 @@
+subject_id,view,recording_day,conflict_fields,suite_a,suite_b,treatment,note
+0016,P2E_C2,2010-05-14,outerwear,"{""outerwear"": ""other""}","{""outerwear"": ""none""}",accepted_exception_excluded_from_denominator,P2 DONE 2026-12-03: multi-frame dual-draft ambiguity; remain excluded from agreed-41 / official clothing pack
+0025,P1L_C1,2010-04-16,glasses,"{""glasses"": ""absent""}","{""glasses"": ""present""}",accepted_exception_excluded_from_denominator,P2 DONE 2026-12-03: multi-frame dual-draft ambiguity; remain excluded
+0026,P1L_C1,2010-04-16,outerwear,"{""outerwear"": ""hoodie""}","{""outerwear"": ""none""}",accepted_exception_excluded_from_denominator,P2 DONE 2026-12-03: multi-frame dual-draft ambiguity; remain excluded

@@ -1,0 +1,98 @@
+{
+  "scenario": "crowded_stress",
+  "worked_example": "docs/SCORING_POLICY.md : Example 10 (crowded stress stream stays separate)",
+  "description": "A crowded stress stream where two annotated subjects overlap in the captured frame. The two records cannot be attributed to either subject, so neither target is credited and both leave the definite recall denominator; the stress result is the count-based diagnostic (two people annotated, two records posted) plus passage recall, and the class keeps it out of any ordinary-stream aggregate.",
+  "stream": {
+    "stream_id": "fx_crowded",
+    "purpose": "synthetic scoring fixture",
+    "stream_class": "crowded_stress",
+    "labels_version": "fixture-events-v1",
+    "fps": 30,
+    "duration_s": 180.0,
+    "portal_direction": "P2E",
+    "camera": "C2",
+    "events": [
+      {"event_id": "e000", "subject_id": "0015", "recording_day": "2026-11-13", "entry_t": 30.0,
+       "exit_t": 50.0, "visible_intervals": [[30.0, 50.0]], "pattern": "crowded", "window_source": "inspected"},
+      {"event_id": "e001", "subject_id": "0021", "recording_day": "2026-11-13", "entry_t": 40.0,
+       "exit_t": 60.0, "visible_intervals": [[40.0, 60.0]], "pattern": "crowded", "window_source": "inspected"}
+    ],
+    "segments": [
+      {"kind": "gap_background", "t_start": 0.0, "t_end": 30.0},
+      {"kind": "passage", "t_start": 30.0, "t_end": 60.0},
+      {"kind": "gap_background", "t_start": 60.0, "t_end": 180.0}
+    ]
+  },
+  "labels": {
+    "labels_version": "fixture-attributes-v1",
+    "guide_version": "annotation_guidance_v1",
+    "schema_version": "description_schema_2026-10-20",
+    "status": "synthetic_fixture_not_official",
+    "key_fields": ["subject_id", "view", "recording_day"],
+    "keys": [
+      {"subject_id": "0015", "view": "P2E_C2", "recording_day": "2026-11-13",
+       "attributes": {"upper_colour": "black", "lower_colour": "blue", "outerwear": "none",
+                      "bag": "absent", "glasses": "absent"}},
+      {"subject_id": "0021", "view": "P2E_C2", "recording_day": "2026-11-13",
+       "attributes": {"upper_colour": "red", "lower_colour": "grey", "outerwear": "jacket",
+                      "bag": "present", "glasses": "absent"}}
+    ]
+  },
+  "run": {
+    "manifest": {
+      "run_id": "fx_crowded_run", "config_id": "B0_teacher",
+      "evidence_scope": "synthetic_fixture_not_pi_evidence", "platform": "fixture",
+      "stream_id": "fx_crowded", "replay_speed": 1.0, "replay_speed_label": "1x",
+      "description_interval_seconds": 30, "observation_window_seconds": 180.0,
+      "run_completion_status": "completed", "termination_reason": null,
+      "stream_end_reason": "stream_end", "drain_end_reason": "queue_empty", "accounting_ok": true,
+      "job_frame_accounting": {"frames_seen": 5400, "sampling_skip": 5399, "offered": 1, "accepted": 1,
+                               "dropped_jobs": 0, "processed": 1, "failed": 0, "pending": 0},
+      "windows_mono": {"t_run0_mono": 1000.0, "t_stream_end_mono": 1180.0, "t_end_mono": 1181.0}
+    },
+    "jobs": [
+      {"job_id": "j00000", "source_id": "fx_crowded", "source_ts": 45.0,
+       "capture_mono": 1045.0, "enqueue_mono": 1045.01, "start_mono": 1045.02, "queue_wait_s": 0.01,
+       "end_mono": 1050.02, "post_mono": 1050.03, "parse_status": "ok", "schema_violations": [],
+       "n_people": 2, "n_records_posted": 2}
+    ],
+    "records": [
+      {"record_id": "fx_crowded_run/j00000/0", "run_id": "fx_crowded_run", "job_id": "j00000",
+       "source_id": "fx_crowded", "source_ts": 45.0, "parse_status": "ok", "schema_valid": true,
+       "person_index": 0,
+       "attributes": {"upper_colour": "black", "lower_colour": "blue", "outerwear": "none",
+                      "bag": "absent", "glasses": "absent"}},
+      {"record_id": "fx_crowded_run/j00000/1", "run_id": "fx_crowded_run", "job_id": "j00000",
+       "source_id": "fx_crowded", "source_ts": 45.0, "parse_status": "ok", "schema_valid": true,
+       "person_index": 1,
+       "attributes": {"upper_colour": "red", "lower_colour": "grey", "outerwear": "jacket",
+                      "bag": "present", "glasses": "absent"}}
+    ]
+  },
+  "expected": {
+    "stream_class": "crowded_stress",
+    "targets": {"targets_total": 2, "targets_eligible": 2, "targets_definitely_scorable": 0,
+                "targets_ambiguous_excluded": 2, "eligible_passages": 2},
+    "recall": {"all": {"value": null, "numerator": 0, "denominator": 0},
+               "sampled": {"value": null, "numerator": 0, "denominator": 0},
+               "passage": {"value": 1.0, "numerator": 2, "denominator": 2},
+               "ambiguous_targets": 2, "ambiguous_records": 2, "miss_reasons": {}},
+    "records": {"records_total": 2, "hits": 0, "duplicates": 0, "false_records": 0,
+                "unscored_ambiguous_multi_person": 2, "orphan": 0},
+    "record_classes": {"fx_crowded_run/j00000/0": "unscored_ambiguous_multi_person",
+                       "fx_crowded_run/j00000/1": "unscored_ambiguous_multi_person"},
+    "record_subjects": {"fx_crowded_run/j00000/0": null, "fx_crowded_run/j00000/1": null},
+    "record_people_present": {"fx_crowded_run/j00000/0": 2},
+    "error_rates": {"footage_seconds_observed": 180.0, "duplicate_per_hour": 0.0, "false_per_hour": 0.0,
+                    "low_duration": true},
+    "delay": {"n": 0, "p50": null, "censored": 2},
+    "attributes": {"accuracy_strict": {"value": null, "numerator": 0, "denominator": 0}},
+    "crowded_diagnostic": {"multi_person_frames": 1, "frames_with_matching_count": 1,
+                           "frames_with_fewer_records_than_people": 0,
+                           "frames_with_more_records_than_people": 0},
+    "summary_fields": {"entry_recall": null, "duplicate_records": 0, "false_records": 0,
+                       "attribute_accuracy": null},
+    "run_completeness": {"report_completeness": "complete", "drain_complete": true},
+    "thresholds": {"certified": false}
+  }
+}

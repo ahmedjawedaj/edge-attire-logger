@@ -1,0 +1,60 @@
+"""Run the group pipeline on a video file and summarise people logged and latency.
+
+  python -m scripts.video_run clip.mp4 detector.onnx out/run --fast --fps 4
+  python -m scripts.video_run clip.mp4 detector.onnx out/run --server http://127.0.0.1:8080 --model-id x
+"""
+import argparse
+import json
+import statistics
+from pathlib import Path
+
+from src.fast_describe import make_fast_client
+from src.short_vlm_client import make_short_client
+from src.group_replay import YoloCrops, make_client, run
+from src.person_gate import PersonGate
+from src.track_merge import MergingGate
+from src.video_source import VideoSource
+
+
+def summarise(out):
+    events = [json.loads(l) for l in (Path(out) / "events.jsonl").read_text().splitlines()]
+    frames = [e for e in events if e["kind"] == "frame"]
+    results = [e for e in events if e["kind"] == "result"]
+    cands = [e for e in events if e["kind"] == "candidate"]
+    drops = [e for e in events if e["kind"] == "drop"]
+    lat = [r["first_seen_to_post_s"] for r in results if r.get("first_seen_to_post_s") is not None]
+    people = [p for r in results for p in r["people"]]
+    pq = lambda v, q: round(sorted(v)[min(len(v) - 1, int(q * len(v)))], 2) if v else None
+    return dict(frames=len(frames), detector_ms_median=round(1000 * statistics.median([f["detector_s"] for f in frames]), 1) if frames else None,
+                max_people_in_frame=max((f["detections"] for f in frames), default=0), candidates=len(cands),
+                logged=len(lat), dropped=len(drops), latency_s_median=pq(lat, .5), latency_s_p95=pq(lat, .95),
+                latency_s_max=round(max(lat), 2) if lat else None,
+                colours=[(p["upper_colour"], p["lower_colour"]) for p in people])
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("video", type=Path)
+    ap.add_argument("detector")
+    ap.add_argument("out", type=Path)
+    ap.add_argument("--fast", action="store_true")
+    ap.add_argument("--attrs")
+    ap.add_argument("--short", action="store_true", help="fine-tuned short-answer VLM (llama-server)")
+    ap.add_argument("--serial", action="store_true", help="pause detection while a describe job runs (shared cores)")
+    ap.add_argument("--server", default="http://127.0.0.1:8080")
+    ap.add_argument("--model-id", default="fast-colour")
+    ap.add_argument("--fps", type=float, default=4.0)
+    ap.add_argument("--max-seconds", type=float)
+    ap.add_argument("--max-width", type=int)
+    ap.add_argument("--max-wait", type=float, default=8.0)
+    ap.add_argument("--threshold", type=float, default=.5)
+    ap.add_argument("--hits", type=int, default=2)
+    ap.add_argument("--merge", action="store_true", help="merge re-found tracks into one id")
+    ap.add_argument("--merge-sim", type=float, default=0.80)
+    args = ap.parse_args()
+    client = make_fast_client(args.attrs) if args.fast else (make_short_client(args.server) if args.short else make_client(args.server))
+    run(VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width), YoloCrops(args.detector),
+        (MergingGate(min_similarity=args.merge_sim, capacity=8, max_wait=args.max_wait, threshold=args.threshold, hits=args.hits, best_crop=True)
+         if args.merge else PersonGate(capacity=8, max_wait=args.max_wait, threshold=args.threshold, hits=args.hits, best_crop=True)), client, args.out,
+        dict(detector=args.detector, vlm=args.model_id), serial=args.serial)
+    print(json.dumps(summarise(args.out)))

@@ -1,0 +1,2678 @@
+{
+ "_comment": "Frozen snapshot of the published task graph and of the exact task wording, taken from the pre-simplification catalog. Structural fields are verbatim; prose is stored only as truncated sha256 digests of json.dumps(value, ensure_ascii=False, sort_keys=True), so this file is a check and not a second source of task text. Never regenerate it to make a test pass: a diff here means a live task definition, a human checklist item or the dependency graph changed.",
+ "as_of": "2026-10-22",
+ "task_count": 80,
+ "requirement_ids": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R09",
+  "R10",
+  "R11",
+  "R12",
+  "R13"
+ ],
+ "milestone_ids": [
+  "M0",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5"
+ ],
+ "prose_fields": [
+  "title",
+  "plain_goal",
+  "why",
+  "hardware",
+  "owner_role",
+  "start_here",
+  "deliverable",
+  "implementation",
+  "steps",
+  "acceptance"
+ ],
+ "tasks": {
+  "REPO-01": {
+   "phase": "M0",
+   "scope": "team",
+   "area": "delivery",
+   "priority": "P1",
+   "status": "Done",
+   "work_mode": "laptop",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [],
+   "interface_contracts": [
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 1,
+   "prose_sha256": {
+    "title": "7da9204f7c6a5dad",
+    "plain_goal": "a0f0c805ef404fac",
+    "why": "47f1fe622bada119",
+    "hardware": "77708c8158a56863",
+    "owner_role": "d7293c38d6a86c88",
+    "start_here": "34ff6be1b2fec55f",
+    "deliverable": "ef6564b999c16ea2",
+    "implementation": "d9e70af8902e9308",
+    "steps": "8f1153adf98eee2c",
+    "acceptance": "7ef026223e3b4f7d"
+   }
+  },
+  "REPO-02": {
+   "phase": "M0",
+   "scope": "team",
+   "area": "delivery",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [
+    "REPO-01"
+   ],
+   "interface_contracts": [
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 2,
+   "prose_sha256": {
+    "title": "1a247b9ccafb52fc",
+    "plain_goal": "bc544cee0f176e43",
+    "why": "99a87734dd27c8f0",
+    "hardware": "77708c8158a56863",
+    "owner_role": "581aa34a302e33d1",
+    "start_here": "36e68ad170e17adc",
+    "deliverable": "8d02eed54a0479cf",
+    "implementation": "b7e3d44c3da06cf5",
+    "steps": "09dee7f1a715a90c",
+    "acceptance": "ee28c86d1eea3ade"
+   }
+  },
+  "REPO-03": {
+   "phase": "M0",
+   "scope": "team",
+   "area": "delivery",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [
+    "REPO-01"
+   ],
+   "interface_contracts": [
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 3,
+   "prose_sha256": {
+    "title": "b458d644e093a52c",
+    "plain_goal": "b7ff804973dd2e42",
+    "why": "65825de038d3d0e0",
+    "hardware": "77708c8158a56863",
+    "owner_role": "7658e83856220dc5",
+    "start_here": "36e68ad170e17adc",
+    "deliverable": "f77473d5742e90f5",
+    "implementation": "16838ddefe6517ae",
+    "steps": "a19da73e8f9f4833",
+    "acceptance": "9ebac37480063b99"
+   }
+  },
+  "HW-01": {
+   "phase": "M0",
+   "scope": "required",
+   "area": "hardware",
+   "priority": "P2",
+   "status": "Done",
+   "work_mode": "pi",
+   "requirements": [
+    "R01",
+    "R13"
+   ],
+   "dependencies": [],
+   "interface_contracts": [
+    "IF-01",
+    "IF-08"
+   ],
+   "issue": 4,
+   "prose_sha256": {
+    "title": "5bf669ae20cb0e02",
+    "plain_goal": "676523a185159b88",
+    "why": "d988e0b28e96b47c",
+    "hardware": "5719217212e42950",
+    "owner_role": "63bebaed6451140b",
+    "start_here": "d74e3d2b06c1d870",
+    "deliverable": "4f98077942892cfe",
+    "implementation": "17631217dbf3fefa",
+    "steps": "40042db2509cbaa5",
+    "acceptance": "9566a08bba292559"
+   }
+  },
+  "HW-02": {
+   "phase": "M0",
+   "scope": "required",
+   "area": "hardware",
+   "priority": "P2",
+   "status": "Done",
+   "work_mode": "pi",
+   "requirements": [
+    "R01",
+    "R02",
+    "R13"
+   ],
+   "dependencies": [
+    "HW-01"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-08"
+   ],
+   "issue": 5,
+   "prose_sha256": {
+    "title": "8989ec56e55b01f9",
+    "plain_goal": "7fe5d4f33e801da0",
+    "why": "00d7792932a36e2f",
+    "hardware": "5719217212e42950",
+    "owner_role": "63bebaed6451140b",
+    "start_here": "d74e3d2b06c1d870",
+    "deliverable": "47eb82169669733a",
+    "implementation": "d41a1aad7316c078",
+    "steps": "d8d1776adbf72da1",
+    "acceptance": "efd5b86de25c9e21"
+   }
+  },
+  "HW-03": {
+   "phase": "M0",
+   "scope": "required",
+   "area": "hardware",
+   "priority": "P2",
+   "status": "Done",
+   "work_mode": "pi",
+   "requirements": [
+    "R01",
+    "R04"
+   ],
+   "dependencies": [
+    "HW-01"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-08"
+   ],
+   "issue": 6,
+   "prose_sha256": {
+    "title": "34f15c52c9bfec0d",
+    "plain_goal": "c9d3ac71dbecb805",
+    "why": "0c28807e8cf6522e",
+    "hardware": "5719217212e42950",
+    "owner_role": "63bebaed6451140b",
+    "start_here": "d74e3d2b06c1d870",
+    "deliverable": "8fd0a9c6176ec6dd",
+    "implementation": "90e8f0f1d76bf811",
+    "steps": "392b5be984e84569",
+    "acceptance": "1c54c73e5975d72f"
+   }
+  },
+  "FIX-01": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "reliability",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R04",
+    "R13"
+   ],
+   "dependencies": [
+    "REPO-01"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-02",
+    "IF-03",
+    "IF-04"
+   ],
+   "issue": 7,
+   "prose_sha256": {
+    "title": "97576100167860fd",
+    "plain_goal": "2de59978f6d4abd2",
+    "why": "ba4351bd4d0896d4",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "581aa34a302e33d1",
+    "start_here": "8ccf7850199d6fa0",
+    "deliverable": "a9c29c734e9b3ac3",
+    "implementation": "a14f1213009db78a",
+    "steps": "f5621b59ca3f79bd",
+    "acceptance": "08a093dda139ff19"
+   }
+  },
+  "FIX-02": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "reliability",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R04",
+    "R13"
+   ],
+   "dependencies": [
+    "REPO-01"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-02",
+    "IF-03",
+    "IF-04"
+   ],
+   "issue": 8,
+   "prose_sha256": {
+    "title": "94cef52fef2d6f58",
+    "plain_goal": "aa8e714dbfe5b51a",
+    "why": "53e8725d7a0eedb0",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "581aa34a302e33d1",
+    "start_here": "8ccf7850199d6fa0",
+    "deliverable": "530ca5067a9f6b8d",
+    "implementation": "58c5944ef5a7f2d4",
+    "steps": "a534a3845b834687",
+    "acceptance": "5776c24d388bae85"
+   }
+  },
+  "FIX-03": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "reliability",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R04",
+    "R13"
+   ],
+   "dependencies": [
+    "REPO-01"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-02",
+    "IF-03",
+    "IF-04"
+   ],
+   "issue": 9,
+   "prose_sha256": {
+    "title": "7b7d3a78001e9000",
+    "plain_goal": "ae16fa58bf5f294f",
+    "why": "d45ab1657fc4e440",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "581aa34a302e33d1",
+    "start_here": "8ccf7850199d6fa0",
+    "deliverable": "af8ddd2eaab8ea00",
+    "implementation": "032a72828c804f4b",
+    "steps": "65014fbbef8cfbbf",
+    "acceptance": "feacb8c2a3c0e698"
+   }
+  },
+  "FIX-04": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "reliability",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03",
+    "R04"
+   ],
+   "dependencies": [
+    "REPO-01"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-02",
+    "IF-03",
+    "IF-04"
+   ],
+   "issue": 10,
+   "prose_sha256": {
+    "title": "3dd64b5c1f719e07",
+    "plain_goal": "daffd9321a101d3b",
+    "why": "83bb86017fc3dd60",
+    "hardware": "77708c8158a56863",
+    "owner_role": "581aa34a302e33d1",
+    "start_here": "8ccf7850199d6fa0",
+    "deliverable": "6b96ac9495058137",
+    "implementation": "c905010f608fb105",
+    "steps": "879a5705d123b0f4",
+    "acceptance": "b5f766dd8c2baaf0"
+   }
+  },
+  "FIX-05": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "reliability",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [
+    "FIX-01",
+    "FIX-02",
+    "FIX-03",
+    "FIX-04"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-02",
+    "IF-03",
+    "IF-04"
+   ],
+   "issue": 11,
+   "prose_sha256": {
+    "title": "2b6c4555e719a4be",
+    "plain_goal": "7cd410384e1199e4",
+    "why": "66c17101769168ae",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "581aa34a302e33d1",
+    "start_here": "8ccf7850199d6fa0",
+    "deliverable": "5d2a0012b4b3a44d",
+    "implementation": "677c42acbee34556",
+    "steps": "462a9d58958079a0",
+    "acceptance": "e8bd84a33b6209d1"
+   }
+  },
+  "DATA-01": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "data",
+   "priority": "P2",
+   "status": "Done",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03"
+   ],
+   "dependencies": [],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 12,
+   "prose_sha256": {
+    "title": "ab64d8d9bc7a1b20",
+    "plain_goal": "eead60a3db123de5",
+    "why": "1d399804d1c47500",
+    "hardware": "77708c8158a56863",
+    "owner_role": "ed8eb0a9952f79c8",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "932aac0db610b392",
+    "implementation": "edb4b88eabe6e351",
+    "steps": "de12ab1bdcf8e7be",
+    "acceptance": "503d7334bb8f1516"
+   }
+  },
+  "DATA-02": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "data",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03",
+    "R04"
+   ],
+   "dependencies": [
+    "DATA-01"
+   ],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 13,
+   "prose_sha256": {
+    "title": "dd538c1b61d99095",
+    "plain_goal": "31633311cada3066",
+    "why": "fb6bf7b0776d9803",
+    "hardware": "77708c8158a56863",
+    "owner_role": "54fdd7d84f89c500",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "d4747a1eb9d5cb56",
+    "implementation": "8dc8b5294c2d1291",
+    "steps": "57e80b5148c681ae",
+    "acceptance": "821205a692b6c7ea"
+   }
+  },
+  "DATA-03": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "data",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03"
+   ],
+   "dependencies": [
+    "FIX-04",
+    "DATA-02"
+   ],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 14,
+   "prose_sha256": {
+    "title": "12496c0d09edc55b",
+    "plain_goal": "f7cfb957c1bf2c94",
+    "why": "4e990ca35b13e47e",
+    "hardware": "77708c8158a56863",
+    "owner_role": "3c82214c19435b3f",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "8bea2a9dd1df7429",
+    "implementation": "8b5ede4d78968b51",
+    "steps": "fb7ba75340155ab3",
+    "acceptance": "0f34c31cc103bc30"
+   }
+  },
+  "DATA-04": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "data",
+   "priority": "P1",
+   "status": "In progress",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03"
+   ],
+   "dependencies": [
+    "FIX-04",
+    "DATA-02",
+    "DATA-03"
+   ],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 15,
+   "prose_sha256": {
+    "title": "6131689f9ba88dfb",
+    "plain_goal": "3027e7ad6175de09",
+    "why": "63f0fa54b528d80e",
+    "hardware": "77708c8158a56863",
+    "owner_role": "7271936f7a70086d",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "0e5666b681e113cb",
+    "implementation": "c14504241467920d",
+    "steps": "c0bf31ea34f1d2c2",
+    "acceptance": "378accbe668b1608"
+   }
+  },
+  "DATA-05": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "data",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03"
+   ],
+   "dependencies": [
+    "REPO-01",
+    "DATA-02"
+   ],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 16,
+   "prose_sha256": {
+    "title": "273fc63f9ef7c044",
+    "plain_goal": "a4b607408768ecc0",
+    "why": "db62b185eb9eeed3",
+    "hardware": "77708c8158a56863",
+    "owner_role": "3c82214c19435b3f",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "9ef0478919cd48c0",
+    "implementation": "30bfcfbd20f2327b",
+    "steps": "f10744ed94c329e7",
+    "acceptance": "a03c5f6cbe9c3df3"
+   }
+  },
+  "DATA-06": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "data",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03"
+   ],
+   "dependencies": [
+    "DATA-04",
+    "DATA-05"
+   ],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 17,
+   "prose_sha256": {
+    "title": "1114fc33e70f0181",
+    "plain_goal": "282b2fcbc0425e31",
+    "why": "f0cb0528787d079c",
+    "hardware": "77708c8158a56863",
+    "owner_role": "7271936f7a70086d",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "0c76b4ed5652a8c1",
+    "implementation": "2d1bc994512ba4c2",
+    "steps": "0bed3471e321f6c1",
+    "acceptance": "9179de8a2829b71f"
+   }
+  },
+  "DATA-07": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "data",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03",
+    "R13"
+   ],
+   "dependencies": [
+    "DATA-06",
+    "DATA-11"
+   ],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 18,
+   "prose_sha256": {
+    "title": "5acc133b796cb03c",
+    "plain_goal": "f2eaedbc46fa764a",
+    "why": "2acdd7bf5d19663e",
+    "hardware": "77708c8158a56863",
+    "owner_role": "497bd35e619800fa",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "a0c97f6d6189d2d9",
+    "implementation": "1c89cfb3a638c6c2",
+    "steps": "c1362e6ed5637d62",
+    "acceptance": "0b730c9123cfad8f"
+   }
+  },
+  "DATA-08": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "data",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03",
+    "R04"
+   ],
+   "dependencies": [
+    "FIX-03",
+    "DATA-11"
+   ],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 19,
+   "prose_sha256": {
+    "title": "81d19e5da79e8b4c",
+    "plain_goal": "8081ceefb711eb5e",
+    "why": "a9f88120887a3fa9",
+    "hardware": "77708c8158a56863",
+    "owner_role": "5f23b772f892bdcb",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "ffe53073d52332ea",
+    "implementation": "10066a4aa2f70f68",
+    "steps": "754afebaddd1d26a",
+    "acceptance": "267d0e1ea21efd1a"
+   }
+  },
+  "DATA-09": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "data",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03",
+    "R04"
+   ],
+   "dependencies": [
+    "DATA-02",
+    "FIX-03"
+   ],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 20,
+   "prose_sha256": {
+    "title": "68581b063e9e9030",
+    "plain_goal": "674511333b575efb",
+    "why": "0a07df1f427a9e8d",
+    "hardware": "77708c8158a56863",
+    "owner_role": "0e27ead1c94aa91d",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "6b0487674bf4feb6",
+    "implementation": "048335df8010a2b6",
+    "steps": "deb0042704e70c7b",
+    "acceptance": "159014c07f13fdb0"
+   }
+  },
+  "DATA-10": {
+   "phase": "M5",
+   "scope": "research",
+   "area": "data",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R03"
+   ],
+   "dependencies": [
+    "DATA-08",
+    "EVAL-02"
+   ],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 21,
+   "prose_sha256": {
+    "title": "12b9c1718aa5c9b5",
+    "plain_goal": "a513db8908cc9371",
+    "why": "94e906f1efb0070c",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "5f23b772f892bdcb",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "41753152e474e207",
+    "implementation": "dd80e1e1f65c270c",
+    "steps": "b5f688a838c975ae",
+    "acceptance": "8e537659ff13d8da"
+   }
+  },
+  "DATA-11": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "data",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R03",
+    "R13"
+   ],
+   "dependencies": [
+    "DATA-04"
+   ],
+   "interface_contracts": [
+    "IF-02"
+   ],
+   "issue": 22,
+   "prose_sha256": {
+    "title": "29a56ffc903e5998",
+    "plain_goal": "21ec619899b4dd82",
+    "why": "e32fdeded47932c7",
+    "hardware": "77708c8158a56863",
+    "owner_role": "497bd35e619800fa",
+    "start_here": "5d5faf4568484a7c",
+    "deliverable": "691522c483efe218",
+    "implementation": "20cf190f0f2c150c",
+    "steps": "cb5cad5c2fecc360",
+    "acceptance": "c681a4d8fa8b649f"
+   }
+  },
+  "EVAL-01": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "evaluation",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R04",
+    "R12"
+   ],
+   "dependencies": [
+    "DATA-02"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-04",
+    "IF-05"
+   ],
+   "issue": 23,
+   "prose_sha256": {
+    "title": "15fd256c672ec71f",
+    "plain_goal": "845f4bde90159f4e",
+    "why": "95a32e69571f4e3f",
+    "hardware": "77708c8158a56863",
+    "owner_role": "9008944d9bea08f6",
+    "start_here": "1a91e06127eb1186",
+    "deliverable": "d08b773c5c04d6c1",
+    "implementation": "1bd83251cce0f2e3",
+    "steps": "9180f1990cdf81aa",
+    "acceptance": "fececfff726afbbe"
+   }
+  },
+  "EVAL-02": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "evaluation",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R04",
+    "R12"
+   ],
+   "dependencies": [
+    "REPO-01",
+    "EVAL-01"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-04",
+    "IF-05"
+   ],
+   "issue": 24,
+   "prose_sha256": {
+    "title": "375fe74f2c2b3c4f",
+    "plain_goal": "1272e9bbe0c5ec61",
+    "why": "92590b232aa1d9ce",
+    "hardware": "77708c8158a56863",
+    "owner_role": "cba4ad5756b412d4",
+    "start_here": "1a91e06127eb1186",
+    "deliverable": "959b645330495e1b",
+    "implementation": "f65095d4775e23f9",
+    "steps": "4f9a2cc30e012929",
+    "acceptance": "ee1b6bced7740318"
+   }
+  },
+  "EVAL-03": {
+   "phase": "M1",
+   "scope": "team",
+   "area": "evaluation",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R04"
+   ],
+   "dependencies": [
+    "EVAL-01",
+    "EVAL-02"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-04",
+    "IF-05"
+   ],
+   "issue": 25,
+   "prose_sha256": {
+    "title": "f8fc7de34beb9578",
+    "plain_goal": "b8d0255b0f892969",
+    "why": "b21b0dbd63e6edfe",
+    "hardware": "77708c8158a56863",
+    "owner_role": "cba4ad5756b412d4",
+    "start_here": "1a91e06127eb1186",
+    "deliverable": "db4ccb346080973b",
+    "implementation": "18ce06daebb6b096",
+    "steps": "d5c4da4b4e7ac867",
+    "acceptance": "4f6e07df940b448b"
+   }
+  },
+  "EVAL-04": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "evaluation",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "pi",
+   "requirements": [
+    "R05",
+    "R12"
+   ],
+   "dependencies": [
+    "REPO-01",
+    "HW-02"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-04",
+    "IF-05"
+   ],
+   "issue": 26,
+   "prose_sha256": {
+    "title": "97e1dedec3f18fd3",
+    "plain_goal": "4cdfcdc8da230c23",
+    "why": "e6208b1a9f7b6f71",
+    "hardware": "5719217212e42950",
+    "owner_role": "cad7be0f766ad444",
+    "start_here": "1a91e06127eb1186",
+    "deliverable": "0315c9ab0b334bd7",
+    "implementation": "a3c2c2f2a7e3b067",
+    "steps": "b2f4d2be44927170",
+    "acceptance": "277f368365a97bba"
+   }
+  },
+  "EVAL-05": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "evaluation",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R05",
+    "R12"
+   ],
+   "dependencies": [
+    "REPO-01",
+    "HW-01"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-04",
+    "IF-05"
+   ],
+   "issue": 27,
+   "prose_sha256": {
+    "title": "28a2b8fca196b05d",
+    "plain_goal": "4b08a74ccf1b19e7",
+    "why": "bf3ae38e364011ec",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "cad7be0f766ad444",
+    "start_here": "1a91e06127eb1186",
+    "deliverable": "852a62c9a0c12ef7",
+    "implementation": "03af17d5808fe501",
+    "steps": "2945eb7565ecd325",
+    "acceptance": "3d6806aaac44084a"
+   }
+  },
+  "BASE-01": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "baseline",
+   "priority": "P2",
+   "status": "Done",
+   "work_mode": "both",
+   "requirements": [
+    "R02"
+   ],
+   "dependencies": [
+    "HW-02"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-03",
+    "IF-04",
+    "IF-05",
+    "IF-08"
+   ],
+   "issue": 28,
+   "prose_sha256": {
+    "title": "edbb470b0d0f5a9e",
+    "plain_goal": "4373e33be4129db8",
+    "why": "49c525c6ba754e00",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "581aa34a302e33d1",
+    "start_here": "44449bfd7ed91914",
+    "deliverable": "3b6f9ff170e9cd6d",
+    "implementation": "22a0a775979d4aca",
+    "steps": "282566678cf21276",
+    "acceptance": "7fb21918e81a0939"
+   }
+  },
+  "BASE-02": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "baseline",
+   "priority": "P2",
+   "status": "Done",
+   "work_mode": "both",
+   "requirements": [
+    "R02",
+    "R04"
+   ],
+   "dependencies": [
+    "HW-03",
+    "BASE-01"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-03",
+    "IF-04",
+    "IF-05",
+    "IF-08"
+   ],
+   "issue": 29,
+   "prose_sha256": {
+    "title": "5762e6e80a8f09a0",
+    "plain_goal": "feaa4f49adaab719",
+    "why": "558d3cac246dfc8f",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "581aa34a302e33d1",
+    "start_here": "44449bfd7ed91914",
+    "deliverable": "9e9812d9e1c8fdb7",
+    "implementation": "2abdf7e81832c098",
+    "steps": "250b408a99def7cd",
+    "acceptance": "f9ab34c925058a93"
+   }
+  },
+  "BASE-03": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "baseline",
+   "priority": "P2",
+   "status": "Done",
+   "work_mode": "pi",
+   "requirements": [
+    "R02",
+    "R05"
+   ],
+   "dependencies": [
+    "HW-02"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-03",
+    "IF-04",
+    "IF-05",
+    "IF-08"
+   ],
+   "issue": 30,
+   "prose_sha256": {
+    "title": "87e688a3d974535a",
+    "plain_goal": "0a706dfac678afdc",
+    "why": "2b3545e0a8124faf",
+    "hardware": "5719217212e42950",
+    "owner_role": "63bebaed6451140b",
+    "start_here": "44449bfd7ed91914",
+    "deliverable": "f6d4182f229b24ef",
+    "implementation": "d834c692b886e6a6",
+    "steps": "95f1a7291c71b461",
+    "acceptance": "b9d0491384c15317"
+   }
+  },
+  "BASE-04": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "baseline",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "pi",
+   "requirements": [
+    "R05"
+   ],
+   "dependencies": [
+    "REPO-01",
+    "HW-02",
+    "BASE-03"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-03",
+    "IF-04",
+    "IF-05",
+    "IF-08"
+   ],
+   "issue": 31,
+   "prose_sha256": {
+    "title": "72c54f602cd9ab11",
+    "plain_goal": "5d9035bd1aa4b5ce",
+    "why": "dda5d9b0f39dad47",
+    "hardware": "5719217212e42950",
+    "owner_role": "cad7be0f766ad444",
+    "start_here": "44449bfd7ed91914",
+    "deliverable": "9a240ac67d18000b",
+    "implementation": "bb76726655f979bb",
+    "steps": "f406e5051cad8f60",
+    "acceptance": "0f795aa1bba15fb4"
+   }
+  },
+  "BASE-05": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "baseline",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "pi",
+   "requirements": [
+    "R05"
+   ],
+   "dependencies": [
+    "REPO-01",
+    "BASE-02",
+    "FIX-02"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-03",
+    "IF-04",
+    "IF-05",
+    "IF-08"
+   ],
+   "issue": 32,
+   "prose_sha256": {
+    "title": "3f603cbbc1d0276a",
+    "plain_goal": "cb11b0a38f6e113b",
+    "why": "04d0010f20561693",
+    "hardware": "5719217212e42950",
+    "owner_role": "cad7be0f766ad444",
+    "start_here": "44449bfd7ed91914",
+    "deliverable": "641ed644adaa0917",
+    "implementation": "ca86f73d427af444",
+    "steps": "b3a468f4087e2c8b",
+    "acceptance": "351b2eba7aa0ec7d"
+   }
+  },
+  "BASE-06": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "baseline",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "pi",
+   "requirements": [
+    "R05"
+   ],
+   "dependencies": [
+    "REPO-01",
+    "HW-02",
+    "FIX-02"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-03",
+    "IF-04",
+    "IF-05",
+    "IF-08"
+   ],
+   "issue": 33,
+   "prose_sha256": {
+    "title": "e06dc87f68eebf88",
+    "plain_goal": "9dbb42efe1207b9d",
+    "why": "124bae0b412b5934",
+    "hardware": "5719217212e42950",
+    "owner_role": "cad7be0f766ad444",
+    "start_here": "44449bfd7ed91914",
+    "deliverable": "854af8308b7ca6be",
+    "implementation": "e9e37fd7aa4980df",
+    "steps": "a7fdf01620b7e272",
+    "acceptance": "230aaf7ce865d096"
+   }
+  },
+  "BASE-07": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "baseline",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "pi",
+   "requirements": [
+    "R02",
+    "R04",
+    "R05"
+   ],
+   "dependencies": [
+    "FIX-05",
+    "DATA-08",
+    "DATA-09",
+    "BASE-01",
+    "BASE-02"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-03",
+    "IF-04",
+    "IF-05",
+    "IF-08"
+   ],
+   "issue": 34,
+   "prose_sha256": {
+    "title": "b78e42e260e520cf",
+    "plain_goal": "4fc13381eb65e010",
+    "why": "5ca8c07da8669905",
+    "hardware": "5719217212e42950",
+    "owner_role": "63bebaed6451140b",
+    "start_here": "44449bfd7ed91914",
+    "deliverable": "3c5ccef61faec867",
+    "implementation": "92000524d2c4fdd7",
+    "steps": "aaa5bccfddf60470",
+    "acceptance": "008826d7b6b554b6"
+   }
+  },
+  "BASE-08": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "baseline",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R02",
+    "R05",
+    "R12",
+    "R13"
+   ],
+   "dependencies": [
+    "BASE-04",
+    "BASE-05",
+    "BASE-06",
+    "BASE-07",
+    "DATA-07",
+    "EVAL-03",
+    "EVAL-04",
+    "EVAL-05"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-03",
+    "IF-04",
+    "IF-05",
+    "IF-08"
+   ],
+   "issue": 35,
+   "prose_sha256": {
+    "title": "54f58939c5033564",
+    "plain_goal": "6fc752b588eac69d",
+    "why": "96890a28f2122cb1",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "79c29522d7265597",
+    "start_here": "44449bfd7ed91914",
+    "deliverable": "0232ae5c1b2f146f",
+    "implementation": "e22ccc9c6730f331",
+    "steps": "6b3daf58b9823b32",
+    "acceptance": "7de42bfc1215e7e0"
+   }
+  },
+  "OPT-01": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "runtime",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R12",
+    "R13"
+   ],
+   "dependencies": [
+    "BASE-08"
+   ],
+   "interface_contracts": [
+    "IF-03",
+    "IF-04",
+    "IF-10"
+   ],
+   "issue": 36,
+   "prose_sha256": {
+    "title": "aa45a958aa9e40fc",
+    "plain_goal": "4dda163a9eaa542a",
+    "why": "783f922732fc6ad9",
+    "hardware": "77708c8158a56863",
+    "owner_role": "80e0dbe578c6bfd2",
+    "start_here": "a60d41f30e76de43",
+    "deliverable": "15f0f8811d831d18",
+    "implementation": "be9033d47390698b",
+    "steps": "411392b429d27b31",
+    "acceptance": "9c44bb44c3c10b38"
+   }
+  },
+  "OPT-02": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "runtime",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R06",
+    "R12"
+   ],
+   "dependencies": [
+    "OPT-01"
+   ],
+   "interface_contracts": [
+    "IF-03",
+    "IF-04",
+    "IF-10"
+   ],
+   "issue": 37,
+   "prose_sha256": {
+    "title": "1a19c183e65c5d51",
+    "plain_goal": "0e5d86607d1781bd",
+    "why": "c328f5db3a5af4c3",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "d57e130b307298d5",
+    "start_here": "a60d41f30e76de43",
+    "deliverable": "abecf56c80b1d1ee",
+    "implementation": "6a1bbe883216dc5c",
+    "steps": "8aa9eccf28c37334",
+    "acceptance": "da7bdde63d77fd7b"
+   }
+  },
+  "OPT-03": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "runtime",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R06",
+    "R12"
+   ],
+   "dependencies": [
+    "OPT-02"
+   ],
+   "interface_contracts": [
+    "IF-03",
+    "IF-04",
+    "IF-10"
+   ],
+   "issue": 38,
+   "prose_sha256": {
+    "title": "5d9a03e694f3873b",
+    "plain_goal": "8bf5938de38ef8c0",
+    "why": "a7f630fa74f3aac2",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "d57e130b307298d5",
+    "start_here": "a60d41f30e76de43",
+    "deliverable": "ed41ba165ef3bd72",
+    "implementation": "05e7595a7de877bd",
+    "steps": "22159f0076d8adc9",
+    "acceptance": "b2ce27828586420a"
+   }
+  },
+  "OPT-04": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "runtime",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "pi",
+   "requirements": [
+    "R06",
+    "R12"
+   ],
+   "dependencies": [
+    "OPT-03",
+    "GATE-01"
+   ],
+   "interface_contracts": [
+    "IF-03",
+    "IF-04",
+    "IF-10"
+   ],
+   "issue": 39,
+   "prose_sha256": {
+    "title": "1619cfe62d916f30",
+    "plain_goal": "0c31ffb82ced59fa",
+    "why": "4d9f6750daf7d1e1",
+    "hardware": "5719217212e42950",
+    "owner_role": "cad7be0f766ad444",
+    "start_here": "a60d41f30e76de43",
+    "deliverable": "3187071a5b14b85f",
+    "implementation": "fc1d548bd8eb419f",
+    "steps": "003711bd64aeb65f",
+    "acceptance": "034312cd7913df9f"
+   }
+  },
+  "GATE-01": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "gating",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R07",
+    "R12"
+   ],
+   "dependencies": [
+    "OPT-03",
+    "DATA-01"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-06"
+   ],
+   "issue": 40,
+   "prose_sha256": {
+    "title": "9dc9aa6d8b048b64",
+    "plain_goal": "439f7bb183177b0c",
+    "why": "e2019ade8bcf6851",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "45f5b04646898528",
+    "start_here": "b8e9fabdad904eab",
+    "deliverable": "569df912d64ec822",
+    "implementation": "7d44deee15335f45",
+    "steps": "bdb9301e7ddceffd",
+    "acceptance": "8c01f7fc8cec1435"
+   }
+  },
+  "GATE-02": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "gating",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R07"
+   ],
+   "dependencies": [
+    "GATE-01",
+    "OPT-02"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-06"
+   ],
+   "issue": 41,
+   "prose_sha256": {
+    "title": "c7c8a2178f71041e",
+    "plain_goal": "5a9c698f45a9d13e",
+    "why": "cd9c9e90585e9323",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "45f5b04646898528",
+    "start_here": "b8e9fabdad904eab",
+    "deliverable": "8d0bd7a66e82d296",
+    "implementation": "997f182b5c14c1ed",
+    "steps": "9f5dbbd2937cbb42",
+    "acceptance": "78e2ff941c72ed11"
+   }
+  },
+  "GATE-03": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "gating",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R07",
+    "R12"
+   ],
+   "dependencies": [
+    "GATE-02"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-06"
+   ],
+   "issue": 42,
+   "prose_sha256": {
+    "title": "2afa5f7c8b2ccdf9",
+    "plain_goal": "8024194c15337464",
+    "why": "d9487cee62d0497c",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "b296a7279018b8f3",
+    "start_here": "b8e9fabdad904eab",
+    "deliverable": "3c06794a5bac6028",
+    "implementation": "227bc10a3958a975",
+    "steps": "6db3ab0b23a0eb2a",
+    "acceptance": "a3aab8e1e069c760"
+   }
+  },
+  "GATE-04": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "gating",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R07",
+    "R12"
+   ],
+   "dependencies": [
+    "GATE-03",
+    "OPT-04",
+    "EVAL-02"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-06"
+   ],
+   "issue": 43,
+   "prose_sha256": {
+    "title": "f42b0f2f66a04505",
+    "plain_goal": "b4de7b8e9e28b957",
+    "why": "89057b783b133f3e",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "07a4c0858d080d82",
+    "start_here": "b8e9fabdad904eab",
+    "deliverable": "e8238fde7b8bdf70",
+    "implementation": "2c84e9f11bd5627c",
+    "steps": "37f2988c8cea34a9",
+    "acceptance": "3decb535c11de686"
+   }
+  },
+  "INPUT-01": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "input",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R08",
+    "R12"
+   ],
+   "dependencies": [
+    "GATE-03"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-06",
+    "IF-07"
+   ],
+   "issue": 44,
+   "prose_sha256": {
+    "title": "9ad5d6565766fb9a",
+    "plain_goal": "8c0b2fb8fd9ba717",
+    "why": "46ee2fa6e1ec2017",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "45f5b04646898528",
+    "start_here": "38cecab706334de5",
+    "deliverable": "690b81ad7f6c09dc",
+    "implementation": "0465ae6bd4c44070",
+    "steps": "c5fabca36061318c",
+    "acceptance": "4f16321ad542738f"
+   }
+  },
+  "INPUT-02": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "input",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R08",
+    "R12"
+   ],
+   "dependencies": [
+    "INPUT-01",
+    "GATE-04"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-06",
+    "IF-07"
+   ],
+   "issue": 45,
+   "prose_sha256": {
+    "title": "23f7a733a299a4d8",
+    "plain_goal": "31a1a7732e2ef0bb",
+    "why": "49566e40b5c3b13a",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "07a4c0858d080d82",
+    "start_here": "38cecab706334de5",
+    "deliverable": "bc23dc866df7d288",
+    "implementation": "43fbc1631b868b43",
+    "steps": "700e318995ab8b32",
+    "acceptance": "040eeb976e6524e9"
+   }
+  },
+  "INPUT-03": {
+   "phase": "M5",
+   "scope": "research",
+   "area": "input",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R07",
+    "R12"
+   ],
+   "dependencies": [
+    "INPUT-02"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-06",
+    "IF-07"
+   ],
+   "issue": 46,
+   "prose_sha256": {
+    "title": "dc071edaa013e767",
+    "plain_goal": "669a569907facac0",
+    "why": "f54ac26acea28b57",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "45f5b04646898528",
+    "start_here": "38cecab706334de5",
+    "deliverable": "18bfa6f55414ea82",
+    "implementation": "a94813060a32395e",
+    "steps": "a5459fab781343d9",
+    "acceptance": "69c9f6ac57f1be7c"
+   }
+  },
+  "INPUT-04": {
+   "phase": "M5",
+   "scope": "research",
+   "area": "input",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R08",
+    "R12"
+   ],
+   "dependencies": [
+    "INPUT-02"
+   ],
+   "interface_contracts": [
+    "IF-01",
+    "IF-06",
+    "IF-07"
+   ],
+   "issue": 47,
+   "prose_sha256": {
+    "title": "3885f1bc5d0cceaf",
+    "plain_goal": "77494d20c1fe60ef",
+    "why": "8cbe3fc4b8253d1d",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "b8cf4e8b14b9500b",
+    "start_here": "38cecab706334de5",
+    "deliverable": "1042d35f2f73fe5e",
+    "implementation": "98e55d252f3ceb39",
+    "steps": "e8c8b2072bbbdff7",
+    "acceptance": "c15dce80cb4b131b"
+   }
+  },
+  "QUANT-01": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "compression",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R09",
+    "R12"
+   ],
+   "dependencies": [
+    "INPUT-02"
+   ],
+   "interface_contracts": [
+    "IF-05",
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 48,
+   "prose_sha256": {
+    "title": "9315d5d8a1663c81",
+    "plain_goal": "5309e8af1eb4242c",
+    "why": "469045c1d0fec552",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "b8cf4e8b14b9500b",
+    "start_here": "170291553ea1bf3c",
+    "deliverable": "8cd88f3351a14337",
+    "implementation": "779bf7f1bff96fca",
+    "steps": "b124903b5fd758c2",
+    "acceptance": "7851ab6bc812fec9"
+   }
+  },
+  "QUANT-02": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "compression",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R09",
+    "R13"
+   ],
+   "dependencies": [
+    "BASE-08"
+   ],
+   "interface_contracts": [
+    "IF-05",
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 49,
+   "prose_sha256": {
+    "title": "9e592492781d6212",
+    "plain_goal": "31462063f5bb94fa",
+    "why": "2f8e1ae181608964",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "b8cf4e8b14b9500b",
+    "start_here": "170291553ea1bf3c",
+    "deliverable": "312d790103763189",
+    "implementation": "9cfa15ef7e57fb70",
+    "steps": "8a6f04d28a0c0eef",
+    "acceptance": "847e7d38b3a3c798"
+   }
+  },
+  "QUANT-03": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "compression",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R09",
+    "R12"
+   ],
+   "dependencies": [
+    "QUANT-01",
+    "QUANT-02"
+   ],
+   "interface_contracts": [
+    "IF-05",
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 50,
+   "prose_sha256": {
+    "title": "936071feb8afd080",
+    "plain_goal": "62b5c7ac54e553f8",
+    "why": "5372a45a9edb8690",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "37b98aff3fcb424b",
+    "start_here": "170291553ea1bf3c",
+    "deliverable": "c23bae1f57746e42",
+    "implementation": "654c87f19d54c020",
+    "steps": "faa68d93ef63adc1",
+    "acceptance": "55d5111ed236bf3b"
+   }
+  },
+  "QUANT-04": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "compression",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R09",
+    "R12"
+   ],
+   "dependencies": [
+    "GATE-01",
+    "DATA-01"
+   ],
+   "interface_contracts": [
+    "IF-05",
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 51,
+   "prose_sha256": {
+    "title": "f709b90e88b20c54",
+    "plain_goal": "ecccbbef83681325",
+    "why": "3bbbb49289ac84ad",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "02b614943791376c",
+    "start_here": "170291553ea1bf3c",
+    "deliverable": "f4332b96d133c63a",
+    "implementation": "9447003a77a44d9f",
+    "steps": "0f4063f3d4b67be3",
+    "acceptance": "8d703a7780906841"
+   }
+  },
+  "COMP-01": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "compression",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "host_heavy",
+   "requirements": [
+    "R10"
+   ],
+   "dependencies": [
+    "BASE-08",
+    "QUANT-01"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-05",
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 52,
+   "prose_sha256": {
+    "title": "268f5a0da4f2893d",
+    "plain_goal": "34a8553acd5d72c5",
+    "why": "056625bc778d09a0",
+    "hardware": "34cc6825a84c7c78",
+    "owner_role": "85ba8df0544bc87f",
+    "start_here": "487564eb49664bcd",
+    "deliverable": "80ee503a9dd0b6fe",
+    "implementation": "18b92515d0918740",
+    "steps": "d7c6d6c0f6877091",
+    "acceptance": "687c5aa6dd295253"
+   }
+  },
+  "COMP-02": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "compression",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "host_heavy",
+   "requirements": [
+    "R10",
+    "R13"
+   ],
+   "dependencies": [
+    "COMP-01",
+    "DATA-01"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-05",
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 53,
+   "prose_sha256": {
+    "title": "84c061b8a99cbe34",
+    "plain_goal": "91a4acda11a17a8b",
+    "why": "1aed4211b91ea80c",
+    "hardware": "34cc6825a84c7c78",
+    "owner_role": "18a4e40352f72122",
+    "start_here": "487564eb49664bcd",
+    "deliverable": "4de50086e49e57b5",
+    "implementation": "991585883714ee9b",
+    "steps": "cfd0dc3ddde7370e",
+    "acceptance": "04f5cd907f43c80d"
+   }
+  },
+  "COMP-03": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "compression",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "host_heavy",
+   "requirements": [
+    "R10"
+   ],
+   "dependencies": [
+    "COMP-02"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-05",
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 54,
+   "prose_sha256": {
+    "title": "ca23151a98cc7f05",
+    "plain_goal": "f7de36c066e4b283",
+    "why": "95355d4c72060b2a",
+    "hardware": "34cc6825a84c7c78",
+    "owner_role": "b8cf4e8b14b9500b",
+    "start_here": "487564eb49664bcd",
+    "deliverable": "e9303c9333699b4f",
+    "implementation": "16aebbb83799ea9a",
+    "steps": "21aa4d5ff7e48701",
+    "acceptance": "bddca76d554d4afb"
+   }
+  },
+  "COMP-04": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "compression",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R10",
+    "R13"
+   ],
+   "dependencies": [
+    "COMP-03"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-05",
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 55,
+   "prose_sha256": {
+    "title": "2a87d711c06dd0e8",
+    "plain_goal": "ba76e679546c64a5",
+    "why": "9a2ff32544daf4f4",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "98f92f315bb56e39",
+    "start_here": "487564eb49664bcd",
+    "deliverable": "a045e3111675c7aa",
+    "implementation": "35a87a89f3895c34",
+    "steps": "63fa85649865c5eb",
+    "acceptance": "a6f11d0e7836c4db"
+   }
+  },
+  "COMP-05": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "compression",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R10",
+    "R12"
+   ],
+   "dependencies": [
+    "COMP-04",
+    "QUANT-03"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-05",
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 56,
+   "prose_sha256": {
+    "title": "be9fcbee5f9017a3",
+    "plain_goal": "1ce4618fd1b03777",
+    "why": "2ce09c2b9bdaed47",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "000ad4fedc32b285",
+    "start_here": "487564eb49664bcd",
+    "deliverable": "29f74f8a84131547",
+    "implementation": "1c3de6bb18fd2871",
+    "steps": "9769a351b9efe463",
+    "acceptance": "3ae074d9613adf64"
+   }
+  },
+  "COMP-06": {
+   "phase": "M5",
+   "scope": "research",
+   "area": "compression",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "host_heavy",
+   "requirements": [
+    "R10",
+    "R12"
+   ],
+   "dependencies": [
+    "COMP-05"
+   ],
+   "interface_contracts": [
+    "IF-02",
+    "IF-05",
+    "IF-08",
+    "IF-10"
+   ],
+   "issue": 57,
+   "prose_sha256": {
+    "title": "2b45211d03f18010",
+    "plain_goal": "e6113f43bbb2032e",
+    "why": "72d1bed3803c93c1",
+    "hardware": "34cc6825a84c7c78",
+    "owner_role": "85ba8df0544bc87f",
+    "start_here": "487564eb49664bcd",
+    "deliverable": "c7b8682a1d013e1d",
+    "implementation": "45110fcef6241780",
+    "steps": "95a2876ff60b3782",
+    "acceptance": "1849be3fc7c4d98a"
+   }
+  },
+  "DEMO-01": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "integration",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R11"
+   ],
+   "dependencies": [
+    "GATE-03"
+   ],
+   "interface_contracts": [
+    "IF-04",
+    "IF-05",
+    "IF-09"
+   ],
+   "issue": 58,
+   "prose_sha256": {
+    "title": "8a4167a89f9650b7",
+    "plain_goal": "a0ba0420fc945e33",
+    "why": "4f811f420f51b5d4",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "353d70938158bb9c",
+    "start_here": "d44d46826c0dc706",
+    "deliverable": "59406ca831cbed63",
+    "implementation": "303bbedeaf593bcd",
+    "steps": "4921eb618b07246f",
+    "acceptance": "0a8d025df3c7ee81"
+   }
+  },
+  "DEMO-02": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "integration",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12"
+   ],
+   "dependencies": [
+    "GATE-04",
+    "INPUT-02",
+    "OPT-04",
+    "QUANT-03",
+    "QUANT-04",
+    "COMP-05",
+    "DEMO-01"
+   ],
+   "interface_contracts": [
+    "IF-04",
+    "IF-05",
+    "IF-09"
+   ],
+   "issue": 59,
+   "prose_sha256": {
+    "title": "16a6ee3c144d21a9",
+    "plain_goal": "7bc860c1effa4c40",
+    "why": "8cf01719d67e20e9",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "acd517d46e02d877",
+    "start_here": "d44d46826c0dc706",
+    "deliverable": "dd3a6a3fdda9854b",
+    "implementation": "05c5f01870ccba09",
+    "steps": "08eabcac12c7516d",
+    "acceptance": "c2adbdef43676577"
+   }
+  },
+  "DEMO-03": {
+   "phase": "M2",
+   "scope": "team",
+   "area": "integration",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R01",
+    "R11"
+   ],
+   "dependencies": [
+    "HW-03"
+   ],
+   "interface_contracts": [
+    "IF-04",
+    "IF-05",
+    "IF-09"
+   ],
+   "issue": 60,
+   "prose_sha256": {
+    "title": "c4387afeb0d194b5",
+    "plain_goal": "393c07af632ca416",
+    "why": "6920536e93467c00",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "cde401ecf9531528",
+    "start_here": "d44d46826c0dc706",
+    "deliverable": "6c4a68f45fb23fd1",
+    "implementation": "2bfbef72a8ba5af0",
+    "steps": "6bc56592db29b6bb",
+    "acceptance": "b65fa01d53ba7a93"
+   }
+  },
+  "DEMO-04": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "integration",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R11",
+    "R13"
+   ],
+   "dependencies": [
+    "DATA-08",
+    "DATA-09",
+    "DEMO-02"
+   ],
+   "interface_contracts": [
+    "IF-04",
+    "IF-05",
+    "IF-09"
+   ],
+   "issue": 61,
+   "prose_sha256": {
+    "title": "7db8533055efa511",
+    "plain_goal": "3d124246a8bf9f12",
+    "why": "8aba0d281c19c063",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "b7d67e056d641db5",
+    "start_here": "d44d46826c0dc706",
+    "deliverable": "fbb7e18507381f80",
+    "implementation": "fb788a40b1bd3e15",
+    "steps": "5a06d88216870ce3",
+    "acceptance": "950c2600f6fdb3bb"
+   }
+  },
+  "DEMO-05": {
+   "phase": "M3",
+   "scope": "team",
+   "area": "integration",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R11"
+   ],
+   "dependencies": [
+    "DEMO-02",
+    "DEMO-03"
+   ],
+   "interface_contracts": [
+    "IF-04",
+    "IF-05",
+    "IF-09"
+   ],
+   "issue": 62,
+   "prose_sha256": {
+    "title": "5dc48f59abbebb57",
+    "plain_goal": "f004a33dc18b4837",
+    "why": "61716e1480be14a9",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "eec18189e4155130",
+    "start_here": "d44d46826c0dc706",
+    "deliverable": "47179e4dbf5abf10",
+    "implementation": "afff527ee719222f",
+    "steps": "30b59a1e468502cf",
+    "acceptance": "f6f225b492b68fbe"
+   }
+  },
+  "DEMO-06": {
+   "phase": "M4",
+   "scope": "required",
+   "area": "delivery",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [
+    "DEMO-02",
+    "REPO-02",
+    "REPO-03"
+   ],
+   "interface_contracts": [
+    "IF-04",
+    "IF-05",
+    "IF-09"
+   ],
+   "issue": 63,
+   "prose_sha256": {
+    "title": "787ce5d6ab3b63b1",
+    "plain_goal": "c58b4224b2c3adf0",
+    "why": "39c19f966caabdc8",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "f300a2519f0420b0",
+    "start_here": "d44d46826c0dc706",
+    "deliverable": "fa19da09084f5a9f",
+    "implementation": "142c2a06ce14d0f4",
+    "steps": "c237f1f02a46e3d2",
+    "acceptance": "277bad6b167ed22c"
+   }
+  },
+  "DEMO-07": {
+   "phase": "M3",
+   "scope": "team",
+   "area": "delivery",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [
+    "BASE-08",
+    "DEMO-02"
+   ],
+   "interface_contracts": [
+    "IF-04",
+    "IF-05",
+    "IF-09"
+   ],
+   "issue": 64,
+   "prose_sha256": {
+    "title": "1fbbc98750505ec4",
+    "plain_goal": "e2acd5622237b322",
+    "why": "82dd7f5481481607",
+    "hardware": "77708c8158a56863",
+    "owner_role": "56c424a239f22088",
+    "start_here": "d44d46826c0dc706",
+    "deliverable": "1c393964f3716385",
+    "implementation": "a792dd755b80afc7",
+    "steps": "a0a42c414b34c032",
+    "acceptance": "7034f4f60211f34f"
+   }
+  },
+  "DEMO-08": {
+   "phase": "M4",
+   "scope": "team",
+   "area": "delivery",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [],
+   "dependencies": [
+    "DEMO-06",
+    "DUE-05"
+   ],
+   "interface_contracts": [
+    "IF-04",
+    "IF-05",
+    "IF-09"
+   ],
+   "issue": 65,
+   "prose_sha256": {
+    "title": "b9d33b390074eca9",
+    "plain_goal": "9e473d8fde0d1bda",
+    "why": "81e623868f55af83",
+    "hardware": "77708c8158a56863",
+    "owner_role": "a0a1daaae9acaeb5",
+    "start_here": "d44d46826c0dc706",
+    "deliverable": "b90254bae3b871ac",
+    "implementation": "3069994bfa9cd4fa",
+    "steps": "182da486180ec8d2",
+    "acceptance": "860021fe7661f20f"
+   }
+  },
+  "DUE-01": {
+   "phase": "M0",
+   "scope": "team",
+   "area": "delivery",
+   "priority": "P1",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [],
+   "interface_contracts": [
+    "IF-05",
+    "IF-10"
+   ],
+   "issue": 66,
+   "prose_sha256": {
+    "title": "fedc7b19833e58e6",
+    "plain_goal": "a03caf7005881368",
+    "why": "6526f877cdaececf",
+    "hardware": "77708c8158a56863",
+    "owner_role": "cc83f569b957fc3b",
+    "start_here": "30f74e009683aa0a",
+    "deliverable": "f109034e24689e6c",
+    "implementation": "d34fdfa74d60dd85",
+    "steps": "bea3e1a42a2b4a77",
+    "acceptance": "275cfbaf7ddae399"
+   }
+  },
+  "DUE-02": {
+   "phase": "M1",
+   "scope": "required",
+   "area": "delivery",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [
+    "BASE-08"
+   ],
+   "interface_contracts": [
+    "IF-05",
+    "IF-10"
+   ],
+   "issue": 67,
+   "prose_sha256": {
+    "title": "f8f87f935e2836a0",
+    "plain_goal": "401841f80d6a8c83",
+    "why": "cfa8b8e81c881197",
+    "hardware": "77708c8158a56863",
+    "owner_role": "efb347ad3d1425aa",
+    "start_here": "30f74e009683aa0a",
+    "deliverable": "e4fbb0834ccac59c",
+    "implementation": "2c5ad7d19c1d16c3",
+    "steps": "04f5cac0ae2e63db",
+    "acceptance": "1c1e026505a4a9a0"
+   }
+  },
+  "DUE-03": {
+   "phase": "M2",
+   "scope": "required",
+   "area": "delivery",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [
+    "OPT-04",
+    "GATE-04",
+    "INPUT-02",
+    "DEMO-01"
+   ],
+   "interface_contracts": [
+    "IF-05",
+    "IF-10"
+   ],
+   "issue": 68,
+   "prose_sha256": {
+    "title": "654840bde8ba9c81",
+    "plain_goal": "617b9a27b444a9ae",
+    "why": "d1352f19cf8e73b1",
+    "hardware": "77708c8158a56863",
+    "owner_role": "efb347ad3d1425aa",
+    "start_here": "30f74e009683aa0a",
+    "deliverable": "bcf36c76531488c3",
+    "implementation": "75c8e38e62a8946e",
+    "steps": "ef259726a13200fe",
+    "acceptance": "c4bdc661e59cc7f7"
+   }
+  },
+  "DUE-04": {
+   "phase": "M3",
+   "scope": "required",
+   "area": "delivery",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [
+    "DEMO-04",
+    "DEMO-07",
+    "COMP-05",
+    "QUANT-04"
+   ],
+   "interface_contracts": [
+    "IF-05",
+    "IF-10"
+   ],
+   "issue": 69,
+   "prose_sha256": {
+    "title": "be752f67e2981b4b",
+    "plain_goal": "3fe8be731230380d",
+    "why": "1bf78216495ac89f",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "efb347ad3d1425aa",
+    "start_here": "30f74e009683aa0a",
+    "deliverable": "f175c1a1cfaac01f",
+    "implementation": "b64051a7164d20bc",
+    "steps": "5697122c9c98936a",
+    "acceptance": "0cb64cd1fe04bb8d"
+   }
+  },
+  "DUE-05": {
+   "phase": "M4",
+   "scope": "required",
+   "area": "delivery",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [
+    "R13"
+   ],
+   "dependencies": [
+    "DEMO-06",
+    "DUE-04"
+   ],
+   "interface_contracts": [
+    "IF-05",
+    "IF-10"
+   ],
+   "issue": 70,
+   "prose_sha256": {
+    "title": "bea3169234f0e678",
+    "plain_goal": "bafe9853a46e5b4a",
+    "why": "bd2bfb184f74407f",
+    "hardware": "77708c8158a56863",
+    "owner_role": "efb347ad3d1425aa",
+    "start_here": "30f74e009683aa0a",
+    "deliverable": "4adef457d76e541f",
+    "implementation": "aa6e8f828ca91c8c",
+    "steps": "242a280bd431af8b",
+    "acceptance": "aad450b19fb00e1f"
+   }
+  },
+  "ADD-01": {
+   "phase": "M5",
+   "scope": "addon",
+   "area": "visits",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [],
+   "dependencies": [
+    "DEMO-03"
+   ],
+   "interface_contracts": [
+    "IF-06",
+    "IF-09"
+   ],
+   "issue": 71,
+   "prose_sha256": {
+    "title": "f5a10f57f8fd8b27",
+    "plain_goal": "51e56e4c6843484e",
+    "why": "65d81567133a5f79",
+    "hardware": "77708c8158a56863",
+    "owner_role": "908c7e206abcd7dc",
+    "start_here": "c4b7d4fe87e6ee3a",
+    "deliverable": "869b4418335012e2",
+    "implementation": "fde9d675ceb5adc7",
+    "steps": "9c8f25a1be5dde45",
+    "acceptance": "add984921a586381"
+   }
+  },
+  "ADD-02": {
+   "phase": "M5",
+   "scope": "addon",
+   "area": "visits",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [],
+   "dependencies": [
+    "ADD-01",
+    "GATE-02"
+   ],
+   "interface_contracts": [
+    "IF-06",
+    "IF-09"
+   ],
+   "issue": 72,
+   "prose_sha256": {
+    "title": "5b294ce8b78e5f34",
+    "plain_goal": "9ac41d488a444714",
+    "why": "d5a458bcbafe3b63",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "239de17476fa7bdf",
+    "start_here": "c4b7d4fe87e6ee3a",
+    "deliverable": "4431bbd992f2d5d8",
+    "implementation": "15491f90babe3294",
+    "steps": "1c275c3b59e84328",
+    "acceptance": "fdddb4edda1536e0"
+   }
+  },
+  "ADD-03": {
+   "phase": "M5",
+   "scope": "addon",
+   "area": "visits",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [],
+   "dependencies": [
+    "ADD-02"
+   ],
+   "interface_contracts": [
+    "IF-06",
+    "IF-09"
+   ],
+   "issue": 73,
+   "prose_sha256": {
+    "title": "1ed006a8f7a7cdca",
+    "plain_goal": "6b18bf291ee112e0",
+    "why": "f8aabc5b68782caf",
+    "hardware": "77708c8158a56863",
+    "owner_role": "218c83aee31637dd",
+    "start_here": "c4b7d4fe87e6ee3a",
+    "deliverable": "ab52b00f19f0a954",
+    "implementation": "c9954688df02ffe2",
+    "steps": "30232041062991e9",
+    "acceptance": "796d481f71e50a40"
+   }
+  },
+  "ADD-04": {
+   "phase": "M5",
+   "scope": "addon",
+   "area": "visits",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [],
+   "dependencies": [
+    "ADD-01",
+    "INPUT-01"
+   ],
+   "interface_contracts": [
+    "IF-06",
+    "IF-09"
+   ],
+   "issue": 74,
+   "prose_sha256": {
+    "title": "1313725a05c716a4",
+    "plain_goal": "472b0dc3977c7eb6",
+    "why": "cebbc2b7fdc013a8",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "45f5b04646898528",
+    "start_here": "c4b7d4fe87e6ee3a",
+    "deliverable": "d63eac77b83266a2",
+    "implementation": "7f75f7533c1439f5",
+    "steps": "82770528d4708089",
+    "acceptance": "d1b99a75a98e9a04"
+   }
+  },
+  "ADD-05": {
+   "phase": "M5",
+   "scope": "addon",
+   "area": "visits",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [],
+   "dependencies": [
+    "ADD-02",
+    "ADD-04"
+   ],
+   "interface_contracts": [
+    "IF-06",
+    "IF-09"
+   ],
+   "issue": 75,
+   "prose_sha256": {
+    "title": "81697cd65f1dc12b",
+    "plain_goal": "298a55411bc0c2e4",
+    "why": "8d3bb3119a20a555",
+    "hardware": "77708c8158a56863",
+    "owner_role": "218c83aee31637dd",
+    "start_here": "c4b7d4fe87e6ee3a",
+    "deliverable": "48d6ea10d320f643",
+    "implementation": "a8ae03115de4bd56",
+    "steps": "14e5558624f4b5dc",
+    "acceptance": "67e53bf75d166a73"
+   }
+  },
+  "ADD-06": {
+   "phase": "M5",
+   "scope": "addon",
+   "area": "visits",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "laptop",
+   "requirements": [],
+   "dependencies": [
+    "ADD-05"
+   ],
+   "interface_contracts": [
+    "IF-06",
+    "IF-09"
+   ],
+   "issue": 76,
+   "prose_sha256": {
+    "title": "e5ca771cc5b68cff",
+    "plain_goal": "e504ac8b1b05198e",
+    "why": "90a864ae33a4f10b",
+    "hardware": "77708c8158a56863",
+    "owner_role": "218c83aee31637dd",
+    "start_here": "c4b7d4fe87e6ee3a",
+    "deliverable": "2dade6c05dfba106",
+    "implementation": "cf15058a0167b97b",
+    "steps": "d1a0c8cbfdc9ef51",
+    "acceptance": "5ce0c7f531a2cce3"
+   }
+  },
+  "ADD-07": {
+   "phase": "M5",
+   "scope": "addon",
+   "area": "dashboard",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [],
+   "dependencies": [
+    "DEMO-01",
+    "ADD-05",
+    "ADD-06"
+   ],
+   "interface_contracts": [
+    "IF-06",
+    "IF-09"
+   ],
+   "issue": 77,
+   "prose_sha256": {
+    "title": "99ee0f351cbfae7a",
+    "plain_goal": "f530b21b923fa575",
+    "why": "53dc92d9585fa6b3",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "86758e7bc0f5129a",
+    "start_here": "c4b7d4fe87e6ee3a",
+    "deliverable": "7680d7a08c4dbccc",
+    "implementation": "4e5b7acd98029d4f",
+    "steps": "0effd64c7c308eef",
+    "acceptance": "fceaeb23c0c5ab9f"
+   }
+  },
+  "ADD-08": {
+   "phase": "M5",
+   "scope": "addon",
+   "area": "evaluation",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [],
+   "dependencies": [
+    "ADD-03",
+    "ADD-06",
+    "ADD-07"
+   ],
+   "interface_contracts": [
+    "IF-06",
+    "IF-09"
+   ],
+   "issue": 78,
+   "prose_sha256": {
+    "title": "2e85dae5e08e5913",
+    "plain_goal": "e2bfcd1b4fbda8bf",
+    "why": "c18de9415dcdcb2c",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "7e48d4cf480452ee",
+    "start_here": "c4b7d4fe87e6ee3a",
+    "deliverable": "6237218095934285",
+    "implementation": "54d5cfbf6d6a9a44",
+    "steps": "8b5d98fd202fc801",
+    "acceptance": "25eb2bc5b114175a"
+   }
+  },
+  "ADD-09": {
+   "phase": "M5",
+   "scope": "addon",
+   "area": "evaluation",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "pi",
+   "requirements": [],
+   "dependencies": [
+    "ADD-08",
+    "DEMO-02"
+   ],
+   "interface_contracts": [
+    "IF-06",
+    "IF-09"
+   ],
+   "issue": 79,
+   "prose_sha256": {
+    "title": "4d8375894db6bc54",
+    "plain_goal": "3108a46e856c968e",
+    "why": "86432203aa5bd694",
+    "hardware": "5719217212e42950",
+    "owner_role": "cad7be0f766ad444",
+    "start_here": "c4b7d4fe87e6ee3a",
+    "deliverable": "9796becc47ee4643",
+    "implementation": "766d31d91175003d",
+    "steps": "1c96fdfe49b8d078",
+    "acceptance": "51731f2510bae689"
+   }
+  },
+  "ADD-10": {
+   "phase": "M5",
+   "scope": "addon",
+   "area": "integration",
+   "priority": "P2",
+   "status": "Todo",
+   "work_mode": "both",
+   "requirements": [],
+   "dependencies": [
+    "ADD-08",
+    "ADD-09",
+    "DEMO-03"
+   ],
+   "interface_contracts": [
+    "IF-06",
+    "IF-09"
+   ],
+   "issue": 80,
+   "prose_sha256": {
+    "title": "8f8101c9d066057d",
+    "plain_goal": "2d9348dc9762e051",
+    "why": "507a1d35a1f3b56f",
+    "hardware": "4e1b599e18d330d4",
+    "owner_role": "94f8e87bc1c58212",
+    "start_here": "c4b7d4fe87e6ee3a",
+    "deliverable": "91728f1408b0a56c",
+    "implementation": "b389fafe095f877a",
+    "steps": "3148e8b7d0ba46f5",
+    "acceptance": "5a5ef85763d817a4"
+   }
+  }
+ }
+}

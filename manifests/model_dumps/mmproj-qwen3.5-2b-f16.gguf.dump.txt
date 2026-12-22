@@ -1,0 +1,334 @@
+﻿* File is LITTLE endian, script is running on a LITTLE endian host.
+* Dumping 33 key/value pair(s)
+      1: UINT32     |        1 | GGUF.version = 3
+      2: UINT64     |        1 | GGUF.tensor_count = 298
+      3: UINT64     |        1 | GGUF.kv_count = 30
+      4: STRING     |        1 | general.architecture = 'clip'
+      5: STRING     |        1 | general.type = 'mmproj'
+      6: STRING     |        1 | general.name = 'Qwen3.5 2B'
+      7: STRING     |        1 | general.finetune = '2b'
+      8: STRING     |        1 | general.basename = 'Qwen3.5'
+      9: STRING     |        1 | general.size_label = '331M'
+     10: STRING     |        1 | general.license = 'apache-2.0'
+     11: STRING     |        1 | general.license.link = 'https://huggingface.co/Qwen/Qwen3.5-2B/blob/main/LICENSE'
+     12: UINT32     |        1 | general.base_model.count = 1
+     13: STRING     |        1 | general.base_model.0.name = 'Qwen3.5 2B Base'
+     14: STRING     |        1 | general.base_model.0.organization = 'Qwen'
+     15: STRING     |        1 | general.base_model.0.repo_url = 'https://huggingface.co/Qwen/Qwen3.5-2B-Base'
+     16: [STRING]   |        1 | general.tags = ['image-text-to-text']
+     17: UINT32     |        1 | general.file_type = 1
+     18: BOOL       |        1 | clip.has_vision_encoder = True
+     19: UINT32     |        1 | clip.vision.projection_dim = 2048
+     20: UINT32     |        1 | clip.vision.image_size = 768
+     21: UINT32     |        1 | clip.vision.patch_size = 16
+     22: UINT32     |        1 | clip.vision.embedding_length = 1024
+     23: UINT32     |        1 | clip.vision.feed_forward_length = 4096
+     24: UINT32     |        1 | clip.vision.block_count = 24
+     25: UINT32     |        1 | clip.vision.attention.head_count = 16
+     26: [FLOAT32]  |        3 | clip.vision.image_mean = [0.5, 0.5, 0.5]
+     27: [FLOAT32]  |        3 | clip.vision.image_std = [0.5, 0.5, 0.5]
+     28: STRING     |        1 | clip.projector_type = 'qwen3vl_merger'
+     29: BOOL       |        1 | clip.use_gelu = True
+     30: UINT32     |        1 | clip.vision.spatial_merge_size = 2
+     31: FLOAT32    |        1 | clip.vision.attention.layer_norm_epsilon = 9.999999974752427e-07
+     32: [BOOL]     |       24 | clip.vision.is_deepstack_layers = [False, False, False, False, False, False, ...]
+     33: UINT32     |        1 | general.quantization_version = 2
+* Dumping 298 tensor(s)
+      1:       1024 |  1024,     1,     1,     1 | F32     | v.blk.0.attn_out.bias
+      2:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.0.attn_out.weight
+      3:       3072 |  3072,     1,     1,     1 | F32     | v.blk.0.attn_qkv.bias
+      4:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.0.attn_qkv.weight
+      5:       4096 |  4096,     1,     1,     1 | F32     | v.blk.0.ffn_up.bias
+      6:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.0.ffn_up.weight
+      7:       1024 |  1024,     1,     1,     1 | F32     | v.blk.0.ffn_down.bias
+      8:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.0.ffn_down.weight
+      9:       1024 |  1024,     1,     1,     1 | F32     | v.blk.0.ln1.bias
+     10:       1024 |  1024,     1,     1,     1 | F32     | v.blk.0.ln1.weight
+     11:       1024 |  1024,     1,     1,     1 | F32     | v.blk.0.ln2.bias
+     12:       1024 |  1024,     1,     1,     1 | F32     | v.blk.0.ln2.weight
+     13:       1024 |  1024,     1,     1,     1 | F32     | v.blk.1.attn_out.bias
+     14:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.1.attn_out.weight
+     15:       3072 |  3072,     1,     1,     1 | F32     | v.blk.1.attn_qkv.bias
+     16:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.1.attn_qkv.weight
+     17:       4096 |  4096,     1,     1,     1 | F32     | v.blk.1.ffn_up.bias
+     18:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.1.ffn_up.weight
+     19:       1024 |  1024,     1,     1,     1 | F32     | v.blk.1.ffn_down.bias
+     20:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.1.ffn_down.weight
+     21:       1024 |  1024,     1,     1,     1 | F32     | v.blk.1.ln1.bias
+     22:       1024 |  1024,     1,     1,     1 | F32     | v.blk.1.ln1.weight
+     23:       1024 |  1024,     1,     1,     1 | F32     | v.blk.1.ln2.bias
+     24:       1024 |  1024,     1,     1,     1 | F32     | v.blk.1.ln2.weight
+     25:       1024 |  1024,     1,     1,     1 | F32     | v.blk.10.attn_out.bias
+     26:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.10.attn_out.weight
+     27:       3072 |  3072,     1,     1,     1 | F32     | v.blk.10.attn_qkv.bias
+     28:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.10.attn_qkv.weight
+     29:       4096 |  4096,     1,     1,     1 | F32     | v.blk.10.ffn_up.bias
+     30:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.10.ffn_up.weight
+     31:       1024 |  1024,     1,     1,     1 | F32     | v.blk.10.ffn_down.bias
+     32:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.10.ffn_down.weight
+     33:       1024 |  1024,     1,     1,     1 | F32     | v.blk.10.ln1.bias
+     34:       1024 |  1024,     1,     1,     1 | F32     | v.blk.10.ln1.weight
+     35:       1024 |  1024,     1,     1,     1 | F32     | v.blk.10.ln2.bias
+     36:       1024 |  1024,     1,     1,     1 | F32     | v.blk.10.ln2.weight
+     37:       1024 |  1024,     1,     1,     1 | F32     | v.blk.11.attn_out.bias
+     38:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.11.attn_out.weight
+     39:       3072 |  3072,     1,     1,     1 | F32     | v.blk.11.attn_qkv.bias
+     40:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.11.attn_qkv.weight
+     41:       4096 |  4096,     1,     1,     1 | F32     | v.blk.11.ffn_up.bias
+     42:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.11.ffn_up.weight
+     43:       1024 |  1024,     1,     1,     1 | F32     | v.blk.11.ffn_down.bias
+     44:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.11.ffn_down.weight
+     45:       1024 |  1024,     1,     1,     1 | F32     | v.blk.11.ln1.bias
+     46:       1024 |  1024,     1,     1,     1 | F32     | v.blk.11.ln1.weight
+     47:       1024 |  1024,     1,     1,     1 | F32     | v.blk.11.ln2.bias
+     48:       1024 |  1024,     1,     1,     1 | F32     | v.blk.11.ln2.weight
+     49:       1024 |  1024,     1,     1,     1 | F32     | v.blk.12.attn_out.bias
+     50:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.12.attn_out.weight
+     51:       3072 |  3072,     1,     1,     1 | F32     | v.blk.12.attn_qkv.bias
+     52:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.12.attn_qkv.weight
+     53:       4096 |  4096,     1,     1,     1 | F32     | v.blk.12.ffn_up.bias
+     54:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.12.ffn_up.weight
+     55:       1024 |  1024,     1,     1,     1 | F32     | v.blk.12.ffn_down.bias
+     56:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.12.ffn_down.weight
+     57:       1024 |  1024,     1,     1,     1 | F32     | v.blk.12.ln1.bias
+     58:       1024 |  1024,     1,     1,     1 | F32     | v.blk.12.ln1.weight
+     59:       1024 |  1024,     1,     1,     1 | F32     | v.blk.12.ln2.bias
+     60:       1024 |  1024,     1,     1,     1 | F32     | v.blk.12.ln2.weight
+     61:       1024 |  1024,     1,     1,     1 | F32     | v.blk.13.attn_out.bias
+     62:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.13.attn_out.weight
+     63:       3072 |  3072,     1,     1,     1 | F32     | v.blk.13.attn_qkv.bias
+     64:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.13.attn_qkv.weight
+     65:       4096 |  4096,     1,     1,     1 | F32     | v.blk.13.ffn_up.bias
+     66:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.13.ffn_up.weight
+     67:       1024 |  1024,     1,     1,     1 | F32     | v.blk.13.ffn_down.bias
+     68:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.13.ffn_down.weight
+     69:       1024 |  1024,     1,     1,     1 | F32     | v.blk.13.ln1.bias
+     70:       1024 |  1024,     1,     1,     1 | F32     | v.blk.13.ln1.weight
+     71:       1024 |  1024,     1,     1,     1 | F32     | v.blk.13.ln2.bias
+     72:       1024 |  1024,     1,     1,     1 | F32     | v.blk.13.ln2.weight
+     73:       1024 |  1024,     1,     1,     1 | F32     | v.blk.14.attn_out.bias
+     74:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.14.attn_out.weight
+     75:       3072 |  3072,     1,     1,     1 | F32     | v.blk.14.attn_qkv.bias
+     76:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.14.attn_qkv.weight
+     77:       4096 |  4096,     1,     1,     1 | F32     | v.blk.14.ffn_up.bias
+     78:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.14.ffn_up.weight
+     79:       1024 |  1024,     1,     1,     1 | F32     | v.blk.14.ffn_down.bias
+     80:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.14.ffn_down.weight
+     81:       1024 |  1024,     1,     1,     1 | F32     | v.blk.14.ln1.bias
+     82:       1024 |  1024,     1,     1,     1 | F32     | v.blk.14.ln1.weight
+     83:       1024 |  1024,     1,     1,     1 | F32     | v.blk.14.ln2.bias
+     84:       1024 |  1024,     1,     1,     1 | F32     | v.blk.14.ln2.weight
+     85:       1024 |  1024,     1,     1,     1 | F32     | v.blk.15.attn_out.bias
+     86:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.15.attn_out.weight
+     87:       3072 |  3072,     1,     1,     1 | F32     | v.blk.15.attn_qkv.bias
+     88:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.15.attn_qkv.weight
+     89:       4096 |  4096,     1,     1,     1 | F32     | v.blk.15.ffn_up.bias
+     90:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.15.ffn_up.weight
+     91:       1024 |  1024,     1,     1,     1 | F32     | v.blk.15.ffn_down.bias
+     92:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.15.ffn_down.weight
+     93:       1024 |  1024,     1,     1,     1 | F32     | v.blk.15.ln1.bias
+     94:       1024 |  1024,     1,     1,     1 | F32     | v.blk.15.ln1.weight
+     95:       1024 |  1024,     1,     1,     1 | F32     | v.blk.15.ln2.bias
+     96:       1024 |  1024,     1,     1,     1 | F32     | v.blk.15.ln2.weight
+     97:       1024 |  1024,     1,     1,     1 | F32     | v.blk.16.attn_out.bias
+     98:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.16.attn_out.weight
+     99:       3072 |  3072,     1,     1,     1 | F32     | v.blk.16.attn_qkv.bias
+    100:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.16.attn_qkv.weight
+    101:       4096 |  4096,     1,     1,     1 | F32     | v.blk.16.ffn_up.bias
+    102:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.16.ffn_up.weight
+    103:       1024 |  1024,     1,     1,     1 | F32     | v.blk.16.ffn_down.bias
+    104:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.16.ffn_down.weight
+    105:       1024 |  1024,     1,     1,     1 | F32     | v.blk.16.ln1.bias
+    106:       1024 |  1024,     1,     1,     1 | F32     | v.blk.16.ln1.weight
+    107:       1024 |  1024,     1,     1,     1 | F32     | v.blk.16.ln2.bias
+    108:       1024 |  1024,     1,     1,     1 | F32     | v.blk.16.ln2.weight
+    109:       1024 |  1024,     1,     1,     1 | F32     | v.blk.17.attn_out.bias
+    110:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.17.attn_out.weight
+    111:       3072 |  3072,     1,     1,     1 | F32     | v.blk.17.attn_qkv.bias
+    112:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.17.attn_qkv.weight
+    113:       4096 |  4096,     1,     1,     1 | F32     | v.blk.17.ffn_up.bias
+    114:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.17.ffn_up.weight
+    115:       1024 |  1024,     1,     1,     1 | F32     | v.blk.17.ffn_down.bias
+    116:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.17.ffn_down.weight
+    117:       1024 |  1024,     1,     1,     1 | F32     | v.blk.17.ln1.bias
+    118:       1024 |  1024,     1,     1,     1 | F32     | v.blk.17.ln1.weight
+    119:       1024 |  1024,     1,     1,     1 | F32     | v.blk.17.ln2.bias
+    120:       1024 |  1024,     1,     1,     1 | F32     | v.blk.17.ln2.weight
+    121:       1024 |  1024,     1,     1,     1 | F32     | v.blk.18.attn_out.bias
+    122:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.18.attn_out.weight
+    123:       3072 |  3072,     1,     1,     1 | F32     | v.blk.18.attn_qkv.bias
+    124:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.18.attn_qkv.weight
+    125:       4096 |  4096,     1,     1,     1 | F32     | v.blk.18.ffn_up.bias
+    126:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.18.ffn_up.weight
+    127:       1024 |  1024,     1,     1,     1 | F32     | v.blk.18.ffn_down.bias
+    128:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.18.ffn_down.weight
+    129:       1024 |  1024,     1,     1,     1 | F32     | v.blk.18.ln1.bias
+    130:       1024 |  1024,     1,     1,     1 | F32     | v.blk.18.ln1.weight
+    131:       1024 |  1024,     1,     1,     1 | F32     | v.blk.18.ln2.bias
+    132:       1024 |  1024,     1,     1,     1 | F32     | v.blk.18.ln2.weight
+    133:       1024 |  1024,     1,     1,     1 | F32     | v.blk.19.attn_out.bias
+    134:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.19.attn_out.weight
+    135:       3072 |  3072,     1,     1,     1 | F32     | v.blk.19.attn_qkv.bias
+    136:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.19.attn_qkv.weight
+    137:       4096 |  4096,     1,     1,     1 | F32     | v.blk.19.ffn_up.bias
+    138:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.19.ffn_up.weight
+    139:       1024 |  1024,     1,     1,     1 | F32     | v.blk.19.ffn_down.bias
+    140:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.19.ffn_down.weight
+    141:       1024 |  1024,     1,     1,     1 | F32     | v.blk.19.ln1.bias
+    142:       1024 |  1024,     1,     1,     1 | F32     | v.blk.19.ln1.weight
+    143:       1024 |  1024,     1,     1,     1 | F32     | v.blk.19.ln2.bias
+    144:       1024 |  1024,     1,     1,     1 | F32     | v.blk.19.ln2.weight
+    145:       1024 |  1024,     1,     1,     1 | F32     | v.blk.2.attn_out.bias
+    146:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.2.attn_out.weight
+    147:       3072 |  3072,     1,     1,     1 | F32     | v.blk.2.attn_qkv.bias
+    148:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.2.attn_qkv.weight
+    149:       4096 |  4096,     1,     1,     1 | F32     | v.blk.2.ffn_up.bias
+    150:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.2.ffn_up.weight
+    151:       1024 |  1024,     1,     1,     1 | F32     | v.blk.2.ffn_down.bias
+    152:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.2.ffn_down.weight
+    153:       1024 |  1024,     1,     1,     1 | F32     | v.blk.2.ln1.bias
+    154:       1024 |  1024,     1,     1,     1 | F32     | v.blk.2.ln1.weight
+    155:       1024 |  1024,     1,     1,     1 | F32     | v.blk.2.ln2.bias
+    156:       1024 |  1024,     1,     1,     1 | F32     | v.blk.2.ln2.weight
+    157:       1024 |  1024,     1,     1,     1 | F32     | v.blk.20.attn_out.bias
+    158:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.20.attn_out.weight
+    159:       3072 |  3072,     1,     1,     1 | F32     | v.blk.20.attn_qkv.bias
+    160:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.20.attn_qkv.weight
+    161:       4096 |  4096,     1,     1,     1 | F32     | v.blk.20.ffn_up.bias
+    162:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.20.ffn_up.weight
+    163:       1024 |  1024,     1,     1,     1 | F32     | v.blk.20.ffn_down.bias
+    164:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.20.ffn_down.weight
+    165:       1024 |  1024,     1,     1,     1 | F32     | v.blk.20.ln1.bias
+    166:       1024 |  1024,     1,     1,     1 | F32     | v.blk.20.ln1.weight
+    167:       1024 |  1024,     1,     1,     1 | F32     | v.blk.20.ln2.bias
+    168:       1024 |  1024,     1,     1,     1 | F32     | v.blk.20.ln2.weight
+    169:       1024 |  1024,     1,     1,     1 | F32     | v.blk.21.attn_out.bias
+    170:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.21.attn_out.weight
+    171:       3072 |  3072,     1,     1,     1 | F32     | v.blk.21.attn_qkv.bias
+    172:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.21.attn_qkv.weight
+    173:       4096 |  4096,     1,     1,     1 | F32     | v.blk.21.ffn_up.bias
+    174:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.21.ffn_up.weight
+    175:       1024 |  1024,     1,     1,     1 | F32     | v.blk.21.ffn_down.bias
+    176:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.21.ffn_down.weight
+    177:       1024 |  1024,     1,     1,     1 | F32     | v.blk.21.ln1.bias
+    178:       1024 |  1024,     1,     1,     1 | F32     | v.blk.21.ln1.weight
+    179:       1024 |  1024,     1,     1,     1 | F32     | v.blk.21.ln2.bias
+    180:       1024 |  1024,     1,     1,     1 | F32     | v.blk.21.ln2.weight
+    181:       1024 |  1024,     1,     1,     1 | F32     | v.blk.22.attn_out.bias
+    182:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.22.attn_out.weight
+    183:       3072 |  3072,     1,     1,     1 | F32     | v.blk.22.attn_qkv.bias
+    184:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.22.attn_qkv.weight
+    185:       4096 |  4096,     1,     1,     1 | F32     | v.blk.22.ffn_up.bias
+    186:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.22.ffn_up.weight
+    187:       1024 |  1024,     1,     1,     1 | F32     | v.blk.22.ffn_down.bias
+    188:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.22.ffn_down.weight
+    189:       1024 |  1024,     1,     1,     1 | F32     | v.blk.22.ln1.bias
+    190:       1024 |  1024,     1,     1,     1 | F32     | v.blk.22.ln1.weight
+    191:       1024 |  1024,     1,     1,     1 | F32     | v.blk.22.ln2.bias
+    192:       1024 |  1024,     1,     1,     1 | F32     | v.blk.22.ln2.weight
+    193:       1024 |  1024,     1,     1,     1 | F32     | v.blk.23.attn_out.bias
+    194:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.23.attn_out.weight
+    195:       3072 |  3072,     1,     1,     1 | F32     | v.blk.23.attn_qkv.bias
+    196:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.23.attn_qkv.weight
+    197:       4096 |  4096,     1,     1,     1 | F32     | v.blk.23.ffn_up.bias
+    198:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.23.ffn_up.weight
+    199:       1024 |  1024,     1,     1,     1 | F32     | v.blk.23.ffn_down.bias
+    200:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.23.ffn_down.weight
+    201:       1024 |  1024,     1,     1,     1 | F32     | v.blk.23.ln1.bias
+    202:       1024 |  1024,     1,     1,     1 | F32     | v.blk.23.ln1.weight
+    203:       1024 |  1024,     1,     1,     1 | F32     | v.blk.23.ln2.bias
+    204:       1024 |  1024,     1,     1,     1 | F32     | v.blk.23.ln2.weight
+    205:       1024 |  1024,     1,     1,     1 | F32     | v.blk.3.attn_out.bias
+    206:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.3.attn_out.weight
+    207:       3072 |  3072,     1,     1,     1 | F32     | v.blk.3.attn_qkv.bias
+    208:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.3.attn_qkv.weight
+    209:       4096 |  4096,     1,     1,     1 | F32     | v.blk.3.ffn_up.bias
+    210:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.3.ffn_up.weight
+    211:       1024 |  1024,     1,     1,     1 | F32     | v.blk.3.ffn_down.bias
+    212:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.3.ffn_down.weight
+    213:       1024 |  1024,     1,     1,     1 | F32     | v.blk.3.ln1.bias
+    214:       1024 |  1024,     1,     1,     1 | F32     | v.blk.3.ln1.weight
+    215:       1024 |  1024,     1,     1,     1 | F32     | v.blk.3.ln2.bias
+    216:       1024 |  1024,     1,     1,     1 | F32     | v.blk.3.ln2.weight
+    217:       1024 |  1024,     1,     1,     1 | F32     | v.blk.4.attn_out.bias
+    218:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.4.attn_out.weight
+    219:       3072 |  3072,     1,     1,     1 | F32     | v.blk.4.attn_qkv.bias
+    220:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.4.attn_qkv.weight
+    221:       4096 |  4096,     1,     1,     1 | F32     | v.blk.4.ffn_up.bias
+    222:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.4.ffn_up.weight
+    223:       1024 |  1024,     1,     1,     1 | F32     | v.blk.4.ffn_down.bias
+    224:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.4.ffn_down.weight
+    225:       1024 |  1024,     1,     1,     1 | F32     | v.blk.4.ln1.bias
+    226:       1024 |  1024,     1,     1,     1 | F32     | v.blk.4.ln1.weight
+    227:       1024 |  1024,     1,     1,     1 | F32     | v.blk.4.ln2.bias
+    228:       1024 |  1024,     1,     1,     1 | F32     | v.blk.4.ln2.weight
+    229:       1024 |  1024,     1,     1,     1 | F32     | v.blk.5.attn_out.bias
+    230:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.5.attn_out.weight
+    231:       3072 |  3072,     1,     1,     1 | F32     | v.blk.5.attn_qkv.bias
+    232:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.5.attn_qkv.weight
+    233:       4096 |  4096,     1,     1,     1 | F32     | v.blk.5.ffn_up.bias
+    234:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.5.ffn_up.weight
+    235:       1024 |  1024,     1,     1,     1 | F32     | v.blk.5.ffn_down.bias
+    236:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.5.ffn_down.weight
+    237:       1024 |  1024,     1,     1,     1 | F32     | v.blk.5.ln1.bias
+    238:       1024 |  1024,     1,     1,     1 | F32     | v.blk.5.ln1.weight
+    239:       1024 |  1024,     1,     1,     1 | F32     | v.blk.5.ln2.bias
+    240:       1024 |  1024,     1,     1,     1 | F32     | v.blk.5.ln2.weight
+    241:       1024 |  1024,     1,     1,     1 | F32     | v.blk.6.attn_out.bias
+    242:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.6.attn_out.weight
+    243:       3072 |  3072,     1,     1,     1 | F32     | v.blk.6.attn_qkv.bias
+    244:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.6.attn_qkv.weight
+    245:       4096 |  4096,     1,     1,     1 | F32     | v.blk.6.ffn_up.bias
+    246:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.6.ffn_up.weight
+    247:       1024 |  1024,     1,     1,     1 | F32     | v.blk.6.ffn_down.bias
+    248:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.6.ffn_down.weight
+    249:       1024 |  1024,     1,     1,     1 | F32     | v.blk.6.ln1.bias
+    250:       1024 |  1024,     1,     1,     1 | F32     | v.blk.6.ln1.weight
+    251:       1024 |  1024,     1,     1,     1 | F32     | v.blk.6.ln2.bias
+    252:       1024 |  1024,     1,     1,     1 | F32     | v.blk.6.ln2.weight
+    253:       1024 |  1024,     1,     1,     1 | F32     | v.blk.7.attn_out.bias
+    254:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.7.attn_out.weight
+    255:       3072 |  3072,     1,     1,     1 | F32     | v.blk.7.attn_qkv.bias
+    256:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.7.attn_qkv.weight
+    257:       4096 |  4096,     1,     1,     1 | F32     | v.blk.7.ffn_up.bias
+    258:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.7.ffn_up.weight
+    259:       1024 |  1024,     1,     1,     1 | F32     | v.blk.7.ffn_down.bias
+    260:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.7.ffn_down.weight
+    261:       1024 |  1024,     1,     1,     1 | F32     | v.blk.7.ln1.bias
+    262:       1024 |  1024,     1,     1,     1 | F32     | v.blk.7.ln1.weight
+    263:       1024 |  1024,     1,     1,     1 | F32     | v.blk.7.ln2.bias
+    264:       1024 |  1024,     1,     1,     1 | F32     | v.blk.7.ln2.weight
+    265:       1024 |  1024,     1,     1,     1 | F32     | v.blk.8.attn_out.bias
+    266:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.8.attn_out.weight
+    267:       3072 |  3072,     1,     1,     1 | F32     | v.blk.8.attn_qkv.bias
+    268:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.8.attn_qkv.weight
+    269:       4096 |  4096,     1,     1,     1 | F32     | v.blk.8.ffn_up.bias
+    270:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.8.ffn_up.weight
+    271:       1024 |  1024,     1,     1,     1 | F32     | v.blk.8.ffn_down.bias
+    272:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.8.ffn_down.weight
+    273:       1024 |  1024,     1,     1,     1 | F32     | v.blk.8.ln1.bias
+    274:       1024 |  1024,     1,     1,     1 | F32     | v.blk.8.ln1.weight
+    275:       1024 |  1024,     1,     1,     1 | F32     | v.blk.8.ln2.bias
+    276:       1024 |  1024,     1,     1,     1 | F32     | v.blk.8.ln2.weight
+    277:       1024 |  1024,     1,     1,     1 | F32     | v.blk.9.attn_out.bias
+    278:    1048576 |  1024,  1024,     1,     1 | F16     | v.blk.9.attn_out.weight
+    279:       3072 |  3072,     1,     1,     1 | F32     | v.blk.9.attn_qkv.bias
+    280:    3145728 |  1024,  3072,     1,     1 | F16     | v.blk.9.attn_qkv.weight
+    281:       4096 |  4096,     1,     1,     1 | F32     | v.blk.9.ffn_up.bias
+    282:    4194304 |  1024,  4096,     1,     1 | F16     | v.blk.9.ffn_up.weight
+    283:       1024 |  1024,     1,     1,     1 | F32     | v.blk.9.ffn_down.bias
+    284:    4194304 |  4096,  1024,     1,     1 | F16     | v.blk.9.ffn_down.weight
+    285:       1024 |  1024,     1,     1,     1 | F32     | v.blk.9.ln1.bias
+    286:       1024 |  1024,     1,     1,     1 | F32     | v.blk.9.ln1.weight
+    287:       1024 |  1024,     1,     1,     1 | F32     | v.blk.9.ln2.bias
+    288:       1024 |  1024,     1,     1,     1 | F32     | v.blk.9.ln2.weight
+    289:       4096 |  4096,     1,     1,     1 | F32     | mm.0.bias
+    290:   16777216 |  4096,  4096,     1,     1 | F16     | mm.0.weight
+    291:       2048 |  2048,     1,     1,     1 | F32     | mm.2.bias
+    292:    8388608 |  4096,  2048,     1,     1 | F16     | mm.2.weight
+    293:       1024 |  1024,     1,     1,     1 | F32     | v.post_ln.bias
+    294:       1024 |  1024,     1,     1,     1 | F32     | v.post_ln.weight
+    295:       1024 |  1024,     1,     1,     1 | F32     | v.patch_embd.bias
+    296:     786432 |    16,    16,     3,  1024 | F16     | v.patch_embd.weight
+    297:     786432 |    16,    16,     3,  1024 | F16     | v.patch_embd.weight.1
+    298:    2359296 |  1024,  2304,     1,     1 | F32     | v.position_embd.weight

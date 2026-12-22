@@ -1,0 +1,73 @@
+{
+  "status": "measured",
+  "collected_at": "2026-10-19T13:10:42+0500",
+  "board": {
+    "model": "Raspberry Pi 5 Model B Rev 1.0",
+    "revision_code": "d04170",
+    "serial_suffix": "0fbe",
+    "mem_total_kb": 8251728,
+    "cpu": "CPU(s): 4\nModel name: Cortex-A76\nCPU(s) scaling MHz: 67%",
+    "architecture": "aarch64"
+  },
+  "os": {
+    "pretty_name": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.50+rpt-rpi-2712",
+    "kernel_version": "#1 SMP PREEMPT Debian 1:6.18.50-1+rpt1 (2026-09-11)",
+    "boot_default_target": "multi-user.target",
+    "firmware": "2025/08/27 20:01:47 \nCopyright (c) 2012 Broadcom\nversion 000d3ca2 (release) (embedded)",
+    "bootloader": "2025/08/27 20:01:47"
+  },
+  "cpu_power": {
+    "governor": "ondemand",
+    "min_khz": "1500000",
+    "max_khz": "2400000",
+    "arm_freq_config": "arm_freq=2400",
+    "over_voltage_config": "over_voltage=0",
+    "throttled": "throttled=0x0",
+    "temp": "temp=48.3'C",
+    "ext5v": "EXT5V_V volt(24)=5.13220000V",
+    "usb_max_current_enable": "usb_max_current_enable=1"
+  },
+  "cooling": {
+    "fan_present": true,
+    "fan_rpm": "0",
+    "fan_pwm": "0",
+    "hardware_description": "official Raspberry Pi Active Cooler, thermal pads re-seated 2026-10-19, case lid off, board upright (docs/decisions.md D8e)"
+  },
+  "storage": {
+    "root": "/dev/mmcblk0p2 60945321984 12916228096 45475160064",
+    "device": "mmcblk0 58.2G  mmc",
+    "card_cid_name": "USD",
+    "card_manfid": "0x00001d"
+  },
+  "swap": {
+    "swaps": "Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority\n/dev/zram0                              partition\t2097136\t\t0\t\t100",
+    "swappiness": "60",
+    "zram": "zram0"
+  },
+  "power_supply": {
+    "max_current_ma": "5000",
+    "usb_max_current_enable": "1",
+    "usbpd_power_data_objects": "134320628 184620 245985 307380\n 0 0 0"
+  },
+  "camera": {
+    "usb_devices": "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 001 Device 002: ID 09da:2268 A4Tech Co., Ltd. Keyboard (FK11)\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 003 Device 002: ID 046d:0843 Logitech, Inc. Webcam C930e\nBus 003 Device 003: ID 046d:c542 Logitech, Inc. M185 compact wireless mouse\nBus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub",
+    "v4l2_devices": "pispbe (platform:1000880000.pisp_be):\n\t/dev/video20\n\t/dev/video21\n\t/dev/video22\n\t/dev/video23\n\t/dev/video24\n\t/dev/video25\n\t/dev/video26\n\t/dev/video27\n\t/dev/video28\n\t/dev/video29\n\t/dev/video30\n\t/dev/video31\n\t/dev/video32\n\t/dev/video33\n\t/dev/video34\n\t/dev/video35\n\t/dev/media0\n\t/dev/media1\n\nrpi-hevc-dec (platform:rpi-hevc-dec):\n\t/dev/video19\n\t/dev/media3\n\nLogitech Webcam C930e (usb-xhci-hcd.1-1):\n\t/dev/video0\n\t/dev/video1\n\t/dev/media2",
+    "c930e_controls": "User Controls\n\n                     brightness 0x00980900 (int)    : min=0 max=255 step=1 default=128 value=128 flags=has-min-max\n                       contrast 0x00980901 (int)    : min=0 max=255 step=1 default=128 value=128 flags=has-min-max\n                     saturation 0x00980902 (int)    : min=0 max=255 step=1 default=128 value=128 flags=has-min-max\n        white_balance_automatic 0x0098090c (bool)   : default=1 value=1\n                           gain 0x00980913 (int)    : min=0 max=255 step=1 default=0 value=0 flags=has-min-max\n           power_line_frequency 0x00980918 (menu)   : min=0 max=2 default=2 value=2 (60 Hz)\n      white_balance_temperature 0x0098091a (int)    : min=2000 max=7500 step=1 default=4000 value=4000 flags=inactive, has-min-max\n                      sharpness 0x0098091b (int)    : min=0 max=255 step=1 default=128 value=128 flags=has-min-max\n         backlight_compensation 0x0098091c (int)    : min=0 max=1 step=1 default=0 value=0 flags=has-min-max\n\nCamera Controls\n\n                  auto_exposure 0x009a0901 (menu)   : min=0 max=3 default=3 value=3 (Aperture Priority Mode)\n         exposure_time_absolute 0x009a0902 (int)    : min=3 max=2047 step=1 default=250 value=250 flags=inactive, has-min-max\n     exposure_dynamic_framerate 0x009a0903 (bool)   : default=0 value=1\n                   pan_absolute 0x009a0908 (int)    : min=-36000 max=36000 step=3600 default=0 value=0 flags=has-min-max\n                  tilt_absolute 0x009a0909 (int)    : min=-36000 max=36000 step=3600 default=0 value=0 flags=has-min-max\n                 focus_absolute 0x009a090a (int)    : min=0 max=255 step=5 default=0 value=0 flags=inactive, has-min-max\n     focus_automatic_continuous 0x009a090c (bool)   : default=1 value=1\n                  zoom_absolute 0x009a090d (int)    : min=100 max=400 step=1 default=100 value=100 flags=has-min-max"
+  },
+  "journald": "[Journal]\nStorage=persistent\nSystemMaxUse=200M",
+  "network": {
+    "hostname": "pi5-a2"
+  },
+  "toolchain": {
+    "python": "3.13.5",
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "cmake": "cmake version 3.31.6"
+  },
+  "llama_cpp": {
+    "commit": "620d2225cc436ab0b001e3200e590e3b286ef9ab",
+    "local_changes": "",
+    "versions": "gcc (Debian 14.2.0-19) 14.2.0\ncmake version 3.31.6\nPython 3.13.5\nversion: 0.7.0-dev (build 11669, commit 620d2225c)\nbuilt with GNU 14.2.0 for Linux aarch64",
+    "cmake_cache": "manifests/build/CMakeCache.txt"
+  }
+}

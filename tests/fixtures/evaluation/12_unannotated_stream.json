@@ -1,0 +1,67 @@
+{
+  "scenario": "unannotated_stream",
+  "worked_example": "docs/SCORING_POLICY.md : Example 12 (an unannotated stream cannot produce false records)",
+  "description": "A diagnostic stream with no ground-truth events, like the supplied campus dry-run: a person was in front of the camera but nobody has stated when. Its records are unscored evidence, the false/duplicate rates are null with a reason, and an empty answer is not credited as a correct abstention.",
+  "stream": {
+    "stream_id": "fx_unannotated",
+    "purpose": "DIAGNOSTIC synthetic fixture; no annotated ground truth",
+    "fps": 15,
+    "duration_s": 120.0,
+    "events_note": "person visible somewhere around 60-90 s; never annotated"
+  },
+  "labels": null,
+  "run": {
+    "manifest": {
+      "run_id": "fx_unannotated_run", "config_id": "B0_teacher",
+      "evidence_scope": "diagnostic_fixture_not_pi_evidence", "platform": "fixture",
+      "stream_id": "fx_unannotated", "replay_speed": 1.0, "replay_speed_label": "1x",
+      "description_interval_seconds": 30, "observation_window_seconds": 120.0,
+      "run_completion_status": "completed", "termination_reason": null,
+      "stream_end_reason": "stream_end", "drain_end_reason": "queue_empty", "accounting_ok": true,
+      "job_frame_accounting": {"frames_seen": 1800, "sampling_skip": 1798, "offered": 2, "accepted": 2,
+                               "dropped_jobs": 0, "processed": 2, "failed": 0, "pending": 0},
+      "windows_mono": {"t_run0_mono": 1000.0, "t_stream_end_mono": 1120.0, "t_end_mono": 1121.0}
+    },
+    "jobs": [
+      {"job_id": "j00000", "source_id": "fx_unannotated", "source_ts": 30.0,
+       "capture_mono": 1030.0, "enqueue_mono": 1030.01, "start_mono": 1030.02, "queue_wait_s": 0.01,
+       "end_mono": 1035.02, "post_mono": 1035.03, "parse_status": "ok", "schema_violations": [],
+       "n_people": 0, "n_records_posted": 0},
+      {"job_id": "j00001", "source_id": "fx_unannotated", "source_ts": 75.0,
+       "capture_mono": 1075.0, "enqueue_mono": 1075.01, "start_mono": 1075.02, "queue_wait_s": 0.01,
+       "end_mono": 1080.02, "post_mono": 1080.03, "parse_status": "ok", "schema_violations": [],
+       "n_people": 1, "n_records_posted": 1}
+    ],
+    "records": [
+      {"record_id": "fx_unannotated_run/j00001/0", "run_id": "fx_unannotated_run", "job_id": "j00001",
+       "source_id": "fx_unannotated", "source_ts": 75.0, "parse_status": "ok", "schema_valid": true,
+       "person_index": 0,
+       "attributes": {"upper_colour": "brown", "lower_colour": "brown", "outerwear": "none",
+                      "bag": "absent", "glasses": "absent"}}
+    ]
+  },
+  "expected": {
+    "stream_class": "diagnostic",
+    "targets": {"targets_total": 0, "targets_eligible": 0},
+    "recall": {"all": {"value": null, "numerator": 0, "denominator": 0},
+               "sampled": {"value": null, "numerator": 0, "denominator": 0},
+               "passage": {"value": null, "numerator": 0, "denominator": 0},
+               "miss_reasons": {}},
+    "records": {"records_total": 1, "hits": 0, "duplicates": 0, "false_records": 0,
+                "unscored_unidentified_person": 0, "unscored_ineligible_target": 0,
+                "unscored_unannotated_stream": 1, "orphan": 0},
+    "record_classes": {"fx_unannotated_run/j00001/0": "unscored_unannotated_stream"},
+    "error_rates": {"footage_seconds_observed": 120.0, "duplicate_per_hour": null, "false_per_hour": null,
+                    "false_and_duplicate_scorable": false},
+    "delay": {"n": 0, "p50": null, "censored": 0},
+    "attributes": {"accuracy_strict": {"value": null, "numerator": 0, "denominator": 0}},
+    "outputs": {"empty_answer_on_person_frame": 0, "empty_answer_on_empty_frame": 0,
+                "empty_answer_on_unannotated_frame": 1},
+    "summary_fields": {"entry_recall": null, "entry_hits": 0, "entry_targets": 0,
+                       "duplicate_records": null, "false_records": null,
+                       "duplicate_records_per_hour": null, "false_records_per_hour": null,
+                       "attribute_accuracy": null, "hallucination_rate": null},
+    "run_completeness": {"report_completeness": "complete", "drain_complete": true},
+    "thresholds": {"certified": false}
+  }
+}

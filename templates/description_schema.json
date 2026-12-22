@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/edgelog/description-schema",
+  "title": "TEAM proposed five-attribute description envelope",
+  "description": "Use for validation/annotation guidance. Do not enable constrained generation in B0. Empty people array represents no visible person; retain raw invalid output separately.",
+  "type": "object",
+  "required": ["people"],
+  "additionalProperties": false,
+  "properties": {
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["upper_colour", "lower_colour", "outerwear", "bag", "glasses"],
+        "properties": {
+          "upper_colour": {"$ref": "#/$defs/colour"},
+          "lower_colour": {"$ref": "#/$defs/colour"},
+          "outerwear": {
+            "type": "string",
+            "enum": ["none", "jacket", "coat", "hoodie", "other", "unknown", "not_visible"]
+          },
+          "bag": {"$ref": "#/$defs/presence"},
+          "glasses": {"$ref": "#/$defs/presence"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "colour": {
+      "type": "string",
+      "enum": ["black", "white", "grey", "brown", "red", "orange", "yellow", "green", "blue", "purple", "pink", "multicolour", "other", "unknown", "not_visible"]
+    },
+    "presence": {
+      "type": "string",
+      "enum": ["present", "absent", "unknown", "not_visible"]
+    }
+  }
+}

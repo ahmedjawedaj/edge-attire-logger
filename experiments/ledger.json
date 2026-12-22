@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "EDGELOG-EXPERIMENT-LEDGER",
+  "accepted_tip": "B0_teacher",
+  "notes": "OPT-01 root. Every later experiment must set parent_entry_id to the current accepted_tip (or an explicit prior accepted id) before measuring. Discarded trials stay in entries with status=discarded.",
+  "entries": [
+    {
+      "entry_id": "B0_teacher",
+      "kind": "baseline",
+      "status": "accepted",
+      "parent_entry_id": null,
+      "config_path": "configs/b0_teacher.yaml",
+      "config_id": "B0_teacher",
+      "measured_deficiency": null,
+      "exact_change": "Teacher-prescribed unoptimized baseline (BF16 decoder, F16 vision, 30 s full-frame interval, cache off, unbounded queue). No optimization applied.",
+      "host_class": "pi",
+      "replay_speed": "1x",
+      "cold_or_warm": "cold_load_reported_separately",
+      "evidence": {
+        "note": "run notes and raw evidence are kept in the private working repository"
+      },
+      "metrics_summary": {
+        "policy": "EDGELOG-EVAL-SCORING 0.3.0-candidate",
+        "merged_entry_recall": 0.19,
+        "merged_entry_recall_fraction": "4/21",
+        "attr_accuracy_p1e": 0.8,
+        "attr_accuracy_p1l": 0.7,
+        "duplicate_records": 0,
+        "false_records": 0,
+        "primary_miss_cause": "not_sampled (30 s B0 interval)",
+        "official_use_blocked_by": [
+          "candidate_scoring_policy"
+        ],
+        "lead_accepted_task5": true,
+        "lead_accepted_at": "2026-11-16"
+      },
+      "keep_discard_reason": "Maintainer-accepted immutable B0 baseline. Working parent for Task 6 keep/discard.",
+      "recorded_at": "2026-11-09"
+    },
+    {
+      "entry_id": "OPT_scaffold",
+      "kind": "optimization",
+      "status": "scaffold",
+      "parent_entry_id": "B0_teacher",
+      "config_path": "configs/optimized/OPT_scaffold.yaml",
+      "config_id": "OPT_scaffold",
+      "measured_deficiency": "Structural OPT-01 scaffold only — not a measured experiment.",
+      "exact_change": "Separate optimized config schema with lineage fields; values still match B0 until a real OPT-02+ experiment changes them.",
+      "host_class": "mock",
+      "replay_speed": "n/a",
+      "cold_or_warm": "n/a",
+      "evidence": {
+        "schema_doc": "docs/OPT01_EXPERIMENT_LEDGER.md",
+        "optimized_readme": "configs/optimized/README.md"
+      },
+      "metrics_summary": {},
+      "keep_discard_reason": "Not kept as accepted tip. Exists so OPT-02+ can copy the schema without touching B0.",
+      "recorded_at": "2026-11-09"
+    },
+    {
+      "entry_id": "QUANT02_vision_q8_0",
+      "kind": "quantization",
+      "status": "accepted",
+      "parent_entry_id": "B0_teacher",
+      "config_path": "configs/optimized/OPT_quant02_vision_q8.yaml",
+      "config_id": "OPT_quant02_vision_q8",
+      "measured_deficiency": "Teacher R09 requires proving vision below F16 can run on the Pi (separate from decoder quant).",
+      "exact_change": "Converted mmproj to Q8_0 (~365 MB); kept BF16 decoder; Pi smoke with ~/models_quant02_q8.",
+      "host_class": "pi",
+      "replay_speed": "n/a_smoke",
+      "cold_or_warm": "cold_load",
+      "evidence": {
+        "note": "run notes and raw evidence are kept in the private working repository"
+      },
+      "metrics_summary": {
+        "run_id": "diag_s0_20261110_115247",
+        "completed_image_jobs": 2,
+        "job_01_s": 778.3,
+        "job_02_s": 663.3,
+        "jobs_03_04": "not_required_server_exited_during_03",
+        "vision_bytes": 364664384,
+        "throttled": false
+      },
+      "keep_discard_reason": "Accepted as QUANT-02 proof that below-F16 (Q8_0) vision runs on Pi. accepted_tip stays B0_teacher (F16 baseline unchanged). Quality sensitivity is QUANT-03.",
+      "recorded_at": "2026-11-10"
+    },
+    {
+      "entry_id": "OPT_02_bounded_queue",
+      "kind": "optimization",
+      "status": "scaffold",
+      "parent_entry_id": "B0_teacher",
+      "config_path": "configs/optimized/OPT_02_bounded_queue.yaml",
+      "config_id": "OPT_02_bounded_queue",
+      "measured_deficiency": "B0 unbounded queue can grow without bound under bursty arrivals.",
+      "exact_change": "Set description_job_queue_bound=8 and drop_policy=drop_newest_when_full (prep code in src/opt_queue.py).",
+      "host_class": "mock",
+      "replay_speed": "n/a",
+      "cold_or_warm": "n/a",
+      "evidence": {
+        "note": "run notes and raw evidence are kept in the private working repository"
+      },
+      "metrics_summary": {},
+      "keep_discard_reason": "Scaffold/trial only. Not measured. accepted_tip unchanged.",
+      "recorded_at": "2026-11-16"
+    },
+    {
+      "entry_id": "OPT_03_prompt_cache",
+      "kind": "optimization",
+      "status": "scaffold",
+      "parent_entry_id": "B0_teacher",
+      "config_path": "configs/optimized/OPT_03_prompt_cache.yaml",
+      "config_id": "OPT_03_prompt_cache",
+      "measured_deficiency": "B0 forces cache_prompt=false on every request.",
+      "exact_change": "Enable runtime.prompt_cache for persistent-server trials (src/opt_prompt_cache.py).",
+      "host_class": "mock",
+      "replay_speed": "n/a",
+      "cold_or_warm": "n/a",
+      "evidence": {
+        "note": "run notes and raw evidence are kept in the private working repository"
+      },
+      "metrics_summary": {},
+      "keep_discard_reason": "Scaffold/trial only. Not measured. accepted_tip unchanged.",
+      "recorded_at": "2026-11-16"
+    },
+    {
+      "entry_id": "OPT_GATE_mock_detector",
+      "kind": "optimization",
+      "status": "scaffold",
+      "parent_entry_id": "B0_teacher",
+      "config_path": "configs/optimized/OPT_GATE_mock_detector.yaml",
+      "config_id": "OPT_GATE_mock_detector",
+      "measured_deficiency": "B0 has no person detector/tracker; empty scenes still interval-sample.",
+      "exact_change": "Enable detector/tracker/event_gate flags; mock modules under src/gate/ for laptop tests.",
+      "host_class": "mock",
+      "replay_speed": "n/a",
+      "cold_or_warm": "n/a",
+      "evidence": {
+        "note": "run notes and raw evidence are kept in the private working repository"
+      },
+      "metrics_summary": {},
+      "keep_discard_reason": "Scaffold only. No Pi keep/discard vs B0.",
+      "recorded_at": "2026-11-16"
+    },
+    {
+      "entry_id": "OPT_INPUT01_person_crop",
+      "kind": "optimization",
+      "status": "scaffold",
+      "parent_entry_id": "B0_teacher",
+      "config_path": "configs/optimized/OPT_INPUT01_person_crop.yaml",
+      "config_id": "OPT_INPUT01_person_crop",
+      "measured_deficiency": "B0 sends full frames; image tokens dominate cost.",
+      "exact_change": "person_or_doorway_crop=true + offline token notes (src/input_crop.py).",
+      "host_class": "mock",
+      "replay_speed": "n/a",
+      "cold_or_warm": "n/a",
+      "evidence": {
+        "note": "run notes and raw evidence are kept in the private working repository"
+      },
+      "metrics_summary": {},
+      "keep_discard_reason": "Scaffold only. Offline estimates are not measured wins.",
+      "recorded_at": "2026-11-16"
+    },
+    {
+      "entry_id": "QUANT01_decoder_q4km_smoke",
+      "kind": "quantization",
+      "status": "scaffold",
+      "parent_entry_id": "B0_teacher",
+      "config_path": "configs/optimized/OPT_quant01_decoder_q4km_smoke.yaml",
+      "config_id": "OPT_quant01_decoder_q4km_smoke",
+      "measured_deficiency": "Teacher requires comparing at least two decoder GGUF formats.",
+      "exact_change": "Pin Q4_K_M decoder artifact path for a future smoke (hash pending).",
+      "host_class": "mock",
+      "replay_speed": "n/a",
+      "cold_or_warm": "n/a",
+      "evidence": {
+        "note": "run notes and raw evidence are kept in the private working repository"
+      },
+      "metrics_summary": {},
+      "keep_discard_reason": "Smoke scaffold only. No quality/speed claim. tip stays B0_teacher.",
+      "recorded_at": "2026-11-16"
+    },
+    {
+      "entry_id": "OPT_06_live_clothing_bridge",
+      "kind": "optimization",
+      "status": "scaffold",
+      "parent_entry_id": "B0_teacher",
+      "config_path": "configs/optimized/OPT_02_bounded_queue.yaml",
+      "config_id": "OPT_02_bounded_queue",
+      "measured_deficiency": "Need live camera clothing descriptions on the dashboard after the accepted B0 baseline.",
+      "exact_change": "Live motion gate + clothing event bridge to dashboard (src/live_clothing_bridge.py); not yet a measured Pi keep/discard vs B0 latency/quality.",
+      "host_class": "mixed",
+      "replay_speed": "1x_live",
+      "cold_or_warm": "n/a",
+      "evidence": {
+        "note": "run notes and raw evidence are kept in the private working repository"
+      },
+      "metrics_summary": {},
+      "keep_discard_reason": "Bridge/demo path after Task 5 accept. Keep/discard vs B0 waits a measured run.",
+      "recorded_at": "2026-11-16"
+    }
+  ]
+}

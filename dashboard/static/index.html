@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EdgeLog — passage console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #e9eef2;
+      --muted: #8b9aab;
+      --dim: #5d6b7a;
+      --bg0: #0c1014;
+      --bg1: #141b22;
+      --panel: rgba(20, 28, 36, 0.92);
+      --line: #2a3644;
+      --amber: #e4a13a;
+      --amber-soft: rgba(228, 161, 58, 0.16);
+      --teal: #5fb8b0;
+      --teal-soft: rgba(95, 184, 176, 0.14);
+      --danger: #e06b5c;
+      --ok: #6fbf8a;
+      --zone-a: rgba(228, 161, 58, 0.12);
+      --zone-b: rgba(95, 184, 176, 0.12);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Outfit", system-ui, sans-serif;
+      background:
+        radial-gradient(900px 420px at 8% -8%, #1a2a33 0%, transparent 55%),
+        radial-gradient(700px 380px at 100% 0%, #2a2214 0%, transparent 45%),
+        linear-gradient(180deg, #10161c, var(--bg0));
+      min-height: 100vh;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.25rem 0 2.5rem;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .brand {
+      display: grid;
+      gap: 0.25rem;
+    }
+    .brand-mark {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 600;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 36rem;
+    }
+    /* Always hide delivery blurb + claim banner (demo chrome). */
+    .brand p,
+    .claim {
+      display: none !important;
+    }
+    body.live-ui #stage,
+    body.live-ui .controls .demo-only {
+      display: none !important;
+    }
+    body.live-ui .live-preview {
+      display: block;
+    }
+    .live-preview {
+      display: none;
+      margin-bottom: 0.75rem;
+    }
+    .live-preview .pipe-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+    .live-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    @media (max-width: 720px) {
+      .live-grid { grid-template-columns: 1fr; }
+    }
+    .live-block {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.75rem;
+      background: rgba(12, 18, 24, 0.55);
+    }
+    .live-block h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .live-block img.preview {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #d7dde4;
+      /* Underexposed USB frames: lift midtones for monitor-like readability */
+      filter: brightness(1.28) contrast(1.12) saturate(1.05);
+    }
+    /* Live camera: keep wide landscape frame; grow into space where hint text was */
+    .live-block.live-cam {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .live-block.live-cam img.preview {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 420px;
+      max-height: min(58vh, 520px);
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      object-position: center;
+      background: #0a0e12;
+    }
+    .live-block .hint {
+      margin: 0.4rem 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .frame-pass-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 0.65rem;
+    }
+    .frame-pass-actions input[type="file"] {
+      max-width: 100%;
+      font-size: 0.85rem;
+    }
+    .frame-pass-actions input[type="number"] {
+      margin: 0 0.15rem;
+      padding: 0.2rem 0.3rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.35);
+      color: inherit;
+    }
+    .upload-sep {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin: 0.85rem 0 0.65rem;
+    }
+    .controls .file-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 0.55rem 1rem;
+      font: inherit;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+    }
+    .controls .file-btn:hover { filter: brightness(1.08); }
+    .controls .file-btn input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 100px; /* enlarge hit target for stubborn browsers */
+      width: 100%;
+      height: 100%;
+    }
+    #videoUploadBanner {
+      margin: 0.5rem 1rem 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .reid-panel {
+      margin-top: 1rem;
+      border: 1px solid rgba(111, 191, 138, 0.35);
+    }
+    .reid-panel .empty { padding: 0.75rem 0; }
+    .reid-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin: 0 0 0.75rem;
+    }
+    .reid-strip .chip.ok { border-color: rgba(111, 191, 138, 0.55); color: #9fe0b4; }
+    .reid-strip .chip.warn { border-color: rgba(228, 161, 58, 0.55); color: #f3d7a1; }
+    .reid-ttl-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin: 0 0 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .reid-ttl-row input[type="range"] { width: min(220px, 50vw); }
+    .reid-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .reid-card {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 0.65rem;
+      padding: 0.65rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .reid-card.skip { border-color: rgba(111, 191, 138, 0.45); }
+    .reid-card img {
+      width: 72px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #111;
+    }
+    .reid-card .who { font-weight: 650; color: #e8eef8; }
+    .reid-card .skip-line {
+      color: #9fe0b4;
+      font-size: 0.82rem;
+      margin-top: 0.2rem;
+    }
+    .reid-card .meta { color: var(--muted); font-size: 0.78rem; margin-top: 0.25rem; }
+    .term-panel {
+      margin-top: 1rem;
+      border: 1px solid rgba(120, 160, 220, 0.35);
+    }
+    .term-log {
+      font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      background: #0b1018;
+      color: #b7f0c8;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      max-height: 320px;
+      overflow: auto;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .term-log .dim { color: #7f93a8; }
+    .term-log .hi { color: #ffe08a; }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .upload-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .upload-strip img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .claim {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(228, 161, 58, 0.35);
+      color: #f3d7a1;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .claim strong {
+      color: var(--amber);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 1rem;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .chip {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.22rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+    }
+    .chip.live { color: var(--ok); border-color: rgba(111,191,138,0.4); }
+    .chip.demo { color: var(--teal); border-color: rgba(95,184,176,0.4); }
+    .chip.idle { color: var(--amber); border-color: rgba(228,161,58,0.35); }
+
+    .stage-wrap { padding: 0.85rem 1rem 1rem; }
+    .stage {
+      position: relative;
+      height: min(42vh, 360px);
+      min-height: 260px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, var(--zone-a) 0 42%, transparent 42% 58%, var(--zone-b) 58% 100%),
+        repeating-linear-gradient(
+          -32deg,
+          rgba(255,255,255,0.015) 0 10px,
+          rgba(255,255,255,0.03) 10px 20px
+        ),
+        #10161d;
+      overflow: hidden;
+    }
+    .zone-label {
+      position: absolute;
+      top: 0.75rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 2;
+    }
+    .zone-label.outside { left: 0.85rem; color: var(--amber); }
+    .zone-label.inside { right: 0.85rem; color: var(--teal); }
+    .door {
+      position: absolute;
+      left: 50%;
+      top: 8%;
+      bottom: 8%;
+      width: 4px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, #7d8794 12%, #7d8794 88%, transparent);
+      box-shadow: 0 0 0 10px rgba(125, 135, 148, 0.08);
+      z-index: 1;
+    }
+    .door::before,
+    .door::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 18px;
+      height: 18px;
+      border: 1px solid #7d8794;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: #151c24;
+    }
+    .door::before { top: -4px; }
+    .door::after { bottom: -4px; }
+
+    .actor {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      margin-left: -27px;
+      margin-top: -27px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.55);
+      background: radial-gradient(circle at 35% 30%, #f4f7fa, #8ea0b3 55%, #4d5d6e);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      display: grid;
+      place-items: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #10151a;
+      transition: left 0.85s cubic-bezier(.2,.8,.2,1), top 0.85s cubic-bezier(.2,.8,.2,1), opacity 0.35s ease, transform 0.35s ease;
+      z-index: 3;
+      opacity: 0;
+      transform: scale(0.7);
+      pointer-events: none;
+    }
+    .actor.visible { opacity: 1; transform: scale(1); }
+    .actor.selected {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+    }
+    .actor .tag {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      background: rgba(12,16,20,0.85);
+      border: 1px solid var(--line);
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+    }
+
+    .stage-caption {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      min-height: 1.35em;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+    button {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #1b2430;
+      color: var(--ink);
+      padding: 0.55rem 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    button:hover { background: #243040; border-color: #3a4a5c; }
+    button:active { transform: translateY(1px); }
+    button:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+    button.primary {
+      background: linear-gradient(180deg, #efb45a, #d8922c);
+      color: #1a1206;
+      border-color: #c98424;
+    }
+    button.primary:hover { filter: brightness(1.05); }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .side {
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      padding: 0.9rem 1rem 1rem;
+    }
+    .metric {
+      padding: 0.75rem 0.8rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--line);
+    }
+    .metric .label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+    .metric .value {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .metric .value.tip { font-size: 0.95rem; color: var(--teal); }
+
+    .steps {
+      padding: 0 1rem 1rem;
+    }
+    .steps ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .steps li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.65rem;
+      align-items: start;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .steps li .n {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--dim);
+      padding-top: 0.15rem;
+    }
+    .steps li.active {
+      background: var(--teal-soft);
+      border-color: rgba(95,184,176,0.35);
+      color: var(--ink);
+    }
+    .steps li.done { color: var(--dim); }
+    .steps li.done .n { color: var(--ok); }
+
+    .feed-panel { margin-top: 1rem; }
+    .feed-table-wrap {
+      padding: 0 0.35rem 0.5rem;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    td.mono { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; }
+    .status-pill {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-family: "IBM Plex Mono", monospace;
+      border: 1px solid var(--line);
+    }
+    .status-pill.posted { color: var(--ok); border-color: rgba(111,191,138,0.45); }
+    .status-pill.suppressed { color: var(--amber); border-color: rgba(228,161,58,0.4); }
+    .status-pill.event { color: var(--teal); border-color: rgba(95,184,176,0.4); }
+    .status-pill.idle { color: var(--muted); }
+    .empty {
+      padding: 1.25rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-note {
+      margin-top: 1rem;
+      color: var(--dim);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .people-panel { margin-top: 1rem; }
+    .people-list { display: flex; flex-direction: column; gap: 0.55rem; padding: 0.35rem 0.85rem 1rem; }
+    .reid-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0 0.85rem 0.65rem;
+    }
+    .reid-strip .chip.ok { color: var(--ok); border-color: rgba(111,191,138,0.35); }
+    .reid-strip .chip.warn { color: var(--amber); border-color: rgba(228,161,58,0.35); }
+    .person-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.02);
+      overflow: hidden;
+    }
+    .person-card.reuse {
+      border-color: rgba(111, 191, 138, 0.45);
+      background: rgba(111, 191, 138, 0.06);
+    }
+    .person-summary {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+    }
+    .person-summary:hover { background: rgba(255,255,255,0.03); }
+    .person-summary .who {
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--teal);
+      font-weight: 600;
+      min-width: 2.5rem;
+    }
+    .person-summary .badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.45rem;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .person-summary .badge.available {
+      color: var(--ok);
+      border-color: rgba(111,191,138,0.4);
+      background: rgba(111,191,138,0.1);
+    }
+    .person-summary .badge.new {
+      color: var(--amber);
+      border-color: rgba(228,161,58,0.4);
+      background: var(--amber-soft);
+    }
+    .person-summary .desc {
+      flex: 1;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+    .person-summary .meta {
+      color: var(--muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .person-summary .chev {
+      color: var(--dim);
+      transition: transform 0.2s ease;
+    }
+    .person-card.open .chev { transform: rotate(90deg); }
+    .person-body {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding: 0.9rem 1rem 1.05rem;
+      gap: 1rem;
+    }
+    .person-card.open .person-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+    .person-frames {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+    .person-frames img {
+      height: 140px;
+      width: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0a0e12;
+      cursor: zoom-in;
+    }
+    .person-frames img.active {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 1px rgba(95,184,176,0.35);
+    }
+    .person-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .person-detail .big-frame {
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0e12;
+    }
+    .person-detail p {
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+    .person-detail .close-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .person-detail .close-row button {
+      font-size: 0.82rem;
+    }
+    @media (max-width: 900px) {
+      .person-card.open .person-body { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .actor { transition: none; }
+      .person-summary .chev { transition: none; }
+    }
+
+    /* —— EdgeLog passage console (distinct from green CCTV-style demos) —— */
+    .monitor-shell {
+      display: none;
+      margin: 0 0 0.85rem;
+      border: 1px solid rgba(228, 161, 58, 0.28);
+      border-radius: 18px;
+      background:
+        linear-gradient(145deg, rgba(26, 34, 48, 0.95), rgba(12, 16, 22, 0.98)),
+        radial-gradient(600px 280px at 100% 0%, rgba(228, 161, 58, 0.08), transparent 60%);
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.4);
+    }
+    body.live-ui .monitor-shell { display: block; }
+    body.live-ui .layout > .side,
+    body.live-ui #peoplePanel,
+    body.live-ui #reidPanel .feed-table-wrap,
+    body.live-ui .feed-panel,
+    body.live-ui .footer-note,
+    body.live-ui .topbar .brand h1,
+    body.live-ui .live-block.live-cam {
+      display: none !important;
+    }
+    body.live-ui .brand-mark {
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+    }
+    body.live-ui .topbar {
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+    body.live-ui .live-grid { grid-template-columns: 1fr; }
+    body.live-ui .shell { width: min(1400px, calc(100% - 1.25rem)); }
+    body.live-ui .layout { grid-template-columns: 1fr; }
+    body.live-ui #previewTitle::after { content: none; }
+    .monitor-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      padding: 0.85rem 1rem 0.7rem;
+      border-bottom: 1px solid rgba(228, 161, 58, 0.18);
+      background: linear-gradient(90deg, rgba(228, 161, 58, 0.08), transparent 55%);
+    }
+    .mon-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .mon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-family: "Outfit", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .mon-badge.detected {
+      background: rgba(95, 184, 176, 0.12);
+      color: #9fd9d3;
+      border-color: rgba(95, 184, 176, 0.35);
+    }
+    .mon-badge.detected.on {
+      background: rgba(95, 184, 176, 0.28);
+      color: #e8fffc;
+      border-color: #5fb8b0;
+    }
+    .mon-badge.revisited {
+      background: rgba(224, 107, 92, 0.12);
+      color: #e8a39a;
+      border-color: rgba(224, 107, 92, 0.35);
+    }
+    .mon-badge.revisited.on {
+      background: #c44536;
+      color: #fff7f5;
+      border-color: #e06b5c;
+      box-shadow: 0 0 0 1px rgba(224, 107, 92, 0.35);
+    }
+    .mon-badge.id {
+      background: rgba(228, 161, 58, 0.14);
+      color: #f0c878;
+      border-color: rgba(228, 161, 58, 0.4);
+    }
+    .mon-stats {
+      flex: 1 1 220px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.7rem;
+      color: #8b9aab;
+      line-height: 1.4;
+    }
+    .monitor-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
+      gap: 0;
+      min-height: 520px;
+    }
+    @media (max-width: 900px) {
+      .monitor-body { grid-template-columns: 1fr; }
+    }
+    .monitor-video {
+      position: relative;
+      background:
+        linear-gradient(180deg, #0b1016, #151c26);
+      min-height: 420px;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .monitor-video img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      max-height: min(68vh, 640px);
+      object-fit: contain;
+      display: block;
+      background: #0b1016;
+    }
+    .monitor-video .mon-overlay-id {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      padding: 0.28rem 0.65rem;
+      background: rgba(228, 161, 58, 0.9);
+      color: #1a1408;
+      font-family: "Outfit", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-radius: 999px;
+      border: none;
+      display: none;
+    }
+    .monitor-video .mon-overlay-id.show { display: inline-block; }
+    .monitor-video .mon-overlay-id.rev {
+      background: #c44536;
+      color: #fff;
+    }
+    .monitor-vlm {
+      display: flex;
+      flex-direction: column;
+      background: rgba(10, 14, 20, 0.92);
+      min-height: 420px;
+      max-height: min(68vh, 640px);
+    }
+    .monitor-vlm h3 {
+      margin: 0;
+      padding: 0.85rem 1rem 0.65rem;
+      font-family: "Outfit", system-ui, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 650;
+      color: #f0c878;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid rgba(228, 161, 58, 0.2);
+    }
+    .monitor-vlm h3 span {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #8b9aab;
+      letter-spacing: 0.01em;
+    }
+    .mon-vlm-list {
+      flex: 1 1 auto;
+      overflow: auto;
+      padding: 0.75rem 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .mon-vlm-empty {
+      color: #6b7787;
+      font-size: 0.85rem;
+      padding: 0.75rem 0.25rem;
+    }
+    .mon-vlm-card {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 0.7rem;
+      padding: 0.65rem 0.7rem;
+      border-radius: 14px;
+      background: rgba(20, 28, 38, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-left: 3px solid #5fb8b0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .mon-vlm-card.revisited {
+      border-left-color: #e06b5c;
+      background: rgba(48, 22, 24, 0.55);
+      border-color: rgba(224, 107, 92, 0.35);
+    }
+    .mon-vlm-card img {
+      width: 76px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #111820;
+    }
+    .mon-vlm-card.revisited img { border-color: rgba(224, 107, 92, 0.55); }
+    .mon-vlm-card .who {
+      font-family: "Outfit", system-ui, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f2f5f8;
+      letter-spacing: 0.02em;
+    }
+    .mon-vlm-card .status-line {
+      font-family: "Outfit", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 650;
+      margin-top: 0.2rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .mon-vlm-card .status-line.new { color: #5fb8b0; }
+    .mon-vlm-card .status-line.rev {
+      color: #e06b5c;
+      font-weight: 700;
+    }
+    .group-kpi { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) minmax(180px,1.6fr); gap:10px; padding:12px; }
+    .group-kpi[hidden] { display:none }
+    .kpi { background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0 }
+    .kpi b { display:block; font-size:1.55rem; line-height:1.1; font-weight:600 }
+    .kpi span { display:block; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:4px }
+    .kpi.good b { color:var(--ok) } .kpi.warn b { color:var(--amber) } .kpi.bad b { color:var(--danger) }
+    .kpi.spark svg { width:100%; height:46px; display:block }
+    .chip-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px }
+    .attr-chip { font-size:.72rem; padding:2px 9px; border-radius:999px; border:1px solid var(--line); color:var(--dim) }
+    .attr-chip.on { color:var(--ink); border-color:rgba(111,191,138,0.55); background:rgba(111,191,138,0.12) }
+    .attr-chip.off { color:var(--muted); border-color:rgba(139,154,171,0.4) }
+    @media (max-width: 900px) { .group-kpi { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+    .colour-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35); vertical-align: -1px; margin-right: 2px; }
+    .mon-vlm-card .desc {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: #c5d0db;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .mon-vlm-card .meta {
+      margin-top: 0.4rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      color: #8794a3;
+      letter-spacing: 0.02em;
+    }
+    .badge.revisited-red {
+      background: rgba(224, 107, 92, 0.2);
+      color: #e06b5c;
+      border: 1px solid rgba(224, 107, 92, 0.45);
+      font-weight: 700;
+    }
+    body.live-ui.group-ui .live-preview,
+    body.live-ui.group-ui .controls,
+    body.live-ui.group-ui section[aria-labelledby="termTitle"],
+    body.live-ui.group-ui #reidPanel,
+    body.live-ui.group-ui #snapshotStatus,
+    body.live-ui.group-ui #videoUploadBanner,
+    body.live-ui.group-ui #clockChip { display:none }
+    .group-ui .mon-stats { font-size:.8rem; color:#c3d1df }
+    .group-ui .mon-vlm-card { grid-template-columns:78px minmax(0,1fr); overflow-wrap:anywhere }
+    .group-ui .mon-vlm-card .desc { font-size:.85rem; line-height:1.55 }
+    .group-ui .mon-vlm-card details { margin-top:.5rem; font-size:.78rem; color:#b5c7da }
+    .group-ui .mon-vlm-card summary { cursor:pointer }
+    .group-ui pre { white-space:pre-wrap; font-size:.74rem; max-height:10rem; overflow:auto }
+    .group-ui .track-id { color:#b5c7da; font-size:1.5rem; font-weight:600 }
+    .group-ui .track-status { font-weight:600; font-size:.86rem; color:#efc36d }
+    .group-ui .track-status.posted { color:#72d6bd }
+    .group-ui .track-status.issue { color:#fc9d94 }
+    @media(max-width:600px) {
+      .group-ui .monitor-video,.group-ui .monitor-video img { min-height:180px; max-height:42vh }
+      .group-ui .monitor-body { min-height:0 }
+      .group-ui .mon-badge { padding:.3rem .5rem; font-size:.68rem }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">EdgeLog</div>
+        <h1>Passage clothing console</h1>
+      </div>
+      <span class="chip" id="modeChip">idle</span>
+    </div>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="previewTitle">
+        <div class="panel-head">
+          <h2 id="previewTitle">Passage console</h2>
+          <span class="chip" id="clockChip">session 00:00</span>
+        </div>
+        <div class="stage-wrap">
+          <div class="stage" id="stage" aria-live="polite">
+            <div class="zone-label outside">Outside · Zone A</div>
+            <div class="zone-label inside">Inside · Zone B</div>
+            <div class="door" aria-hidden="true"></div>
+            <div class="actor" id="actorA" style="left:18%; top:55%;"><span>A</span><span class="tag">Person A</span></div>
+            <div class="actor" id="actorB" style="left:18%; top:70%;"><span>B</span><span class="tag">Person B</span></div>
+          </div>
+          <div id="monitorShell" class="monitor-shell" aria-label="Passage console">
+            <div class="group-kpi" id="groupKpi" hidden></div>
+            <div class="monitor-top">
+              <div class="mon-badges">
+                <span class="mon-badge detected" id="badgeDetected">NEW: —</span>
+                <span class="mon-badge revisited" id="badgeRevisited">RETURN: —</span>
+                <span class="mon-badge id" id="badgePersonId">PERSON: —</span>
+              </div>
+              <div class="mon-stats" id="monStats">frames — · described — · re-id —</div>
+            </div>
+            <div class="monitor-body">
+              <div class="monitor-video">
+                <img id="monFrame" alt="Live / video feed" />
+                <span class="mon-overlay-id" id="monOverlayId">id: —</span>
+              </div>
+              <aside class="monitor-vlm">
+                <h3>Passage clothing log<span>EdgeLog tip · clothing cards + Re-ID</span></h3>
+                <div class="mon-vlm-list" id="monVlmList">
+                  <div class="mon-vlm-empty" id="monVlmEmpty">Waiting for passages… stream demo will fill this log.</div>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <div id="livePreviewWrap" class="live-preview" hidden>
+            <div class="pipe-row">
+              <span class="chip" id="pipeDet">detector —</span>
+              <span class="chip" id="pipeFps">sample fps —</span>
+              <span class="chip" id="pipeVlm">frames→VLM —</span>
+              <span class="chip" id="pipeQ">queue —</span>
+              <span class="chip" id="pipeLat">latency —</span>
+              <span class="chip" id="pipeTok">tokens —</span>
+              <span class="chip" id="pipeAcc">accuracy —</span>
+              <span class="chip" id="pipeReid">re-id —</span>
+            </div>
+            <div class="live-grid">
+              <div class="live-block live-cam">
+                <h3>Live camera</h3>
+                <img id="liveFrame" class="preview" alt="Live CCTV MJPEG stream" />
+              </div>
+              <div class="live-block" id="framePassWrap">
+                <h3>Image / video upload</h3>
+                <img id="uploadPreview" class="preview" alt="Uploaded frame preview" hidden />
+                <div id="uploadPreviewStrip" class="upload-strip" hidden></div>
+                <div class="frame-pass-actions">
+                  <input type="file" id="framePassInput" accept="image/jpeg,image/png,image/webp" multiple />
+                  <button type="button" class="primary" id="btnDescribeFrame">Check frame(s)</button>
+                </div>
+                <p class="hint" id="framePassStatus">Stills: upload JPEG/PNG of the same person, then Check frame(s).</p>
+                <hr class="upload-sep" />
+                <div class="frame-pass-actions">
+                  <input type="file" id="videoPassInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" />
+                  <label class="hint" for="videoEveryN">every
+                    <input type="number" id="videoEveryN" min="1" max="60" value="15" style="width:3.2rem" />
+                    th frame
+                  </label>
+                  <label class="hint" for="videoLimit">max
+                    <input type="number" id="videoLimit" min="1" max="120" value="30" style="width:3.2rem" />
+                  </label>
+                  <button type="button" class="primary" id="btnDescribeVideo">Upload video → describe</button>
+                </div>
+                <p class="hint" id="videoPassStatus">Demo order: person1 → person2 → person3 (each NEW + ID), then person1 again → RETURN in coral (same ID, describe skipped). Or run <code>scripts/run_reid_demo_sequence.py</code> on the Pi.</p>
+              </div>
+            </div>
+          </div>
+          <p class="stage-caption" id="caption">Live camera describes people automatically. No camera? Use <strong>Image / video upload</strong> on the right.</p>
+          <div class="controls">
+            <button type="button" class="primary demo-only" id="btnRun">Run demo</button>
+            <button type="button" class="demo-only" id="btnPause" disabled>Pause</button>
+            <button type="button" class="demo-only" id="btnStep" disabled>Step</button>
+            <button type="button" class="demo-only" id="btnReset">Reset</button>
+            <button type="button" id="btnLive">Live / uploads</button>
+            <label class="file-btn" id="btnChooseVideo" title="Choose an MP4 to stage">
+              Choose video
+              <input type="file" id="videoPassInputTop" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" />
+            </label>
+            <button type="button" class="primary" id="btnRunVideo" disabled>Run video pipeline</button>
+            <button type="button" id="btnSnapshotResults" title="Save live_dashboard artifacts + stats under evidence/">Save results + stats</button>
+          </div>
+          <p class="hint" id="videoUploadBanner">1) Choose video · 2) Run video pipeline · same video again within TTL → already available (skip VLM)</p>
+          <p class="hint" id="snapshotStatus">Results are also saved under evidence/live_dashboard_&lt;UTC&gt;/ (summary.json + STATS.md).</p>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel" aria-labelledby="sysTitle">
+          <div class="panel-head">
+            <h2 id="sysTitle">IN / OUT + system</h2>
+          </div>
+          <div class="metrics">
+            <div class="metric">
+              <span class="label">Passages</span>
+              <span class="value" id="passages">0</span>
+            </div>
+            <div class="metric">
+              <span class="label">Queue</span>
+              <span class="value" id="queue">0</span>
+            </div>
+            <div class="metric">
+              <span class="label">Dropped jobs</span>
+              <span class="value" id="drops">0</span>
+            </div>
+            <div class="metric">
+              <span class="label">Accepted tip</span>
+              <span class="value tip" id="tip">—</span>
+            </div>
+          </div>
+          <div class="steps">
+            <ol id="stepList"></ol>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel people-panel" id="peoplePanel" aria-labelledby="peopleTitle">
+      <div class="panel-head">
+        <h2 id="peopleTitle">People / clothing cards</h2>
+        <span class="chip" id="peopleCount">0 people</span>
+      </div>
+      <div class="people-list" id="peopleList"></div>
+      <div class="empty" id="peopleEmpty">No clothing posts yet. Run a video or upload frames — descriptions appear here.</div>
+    </section>
+
+    <section class="panel term-panel" id="termPanel" aria-labelledby="termTitle">
+      <div class="panel-head">
+        <h2 id="termTitle">VLM terminal — latency / tokens / accuracy / quality</h2>
+        <span class="chip" id="termCount">0 lines</span>
+      </div>
+      <pre class="term-log" id="termLog" aria-live="polite">Waiting for VLM / Re-ID events…</pre>
+    </section>
+
+    <section class="panel reid-panel" id="reidPanel" aria-labelledby="reidTitle">
+      <div class="panel-head">
+        <h2 id="reidTitle">Re-ID skip dashboard — not sent: same person again</h2>
+        <span class="chip" id="reidFeedCount">0 skips</span>
+      </div>
+      <div class="reid-strip" id="reidStrip" aria-live="polite">
+        <span class="chip" id="reidTtl">TTL —</span>
+        <span class="chip ok" id="reidReuse">already available 0</span>
+        <span class="chip warn" id="reidNew">new 0</span>
+        <span class="chip" id="reidDescribed">described 0</span>
+      </div>
+      <div class="reid-ttl-row">
+        <label for="reidTtlRange">Reuse TTL (1–20 min)</label>
+        <input type="range" id="reidTtlRange" min="1" max="20" value="20" />
+        <strong id="reidTtlValue">20 min</strong>
+        <button type="button" id="btnSetReidTtl">Apply TTL</button>
+        <span class="hint" id="reidTtlStatus">Live + video upload share this TTL.</span>
+      </div>
+      <div class="reid-gallery" id="reidGallery" aria-live="polite"></div>
+      <div class="feed-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Person</th>
+              <th>Action</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody id="reidFeedBody"></tbody>
+        </table>
+        <div class="empty" id="reidFeedEmpty">When the same person returns within the TTL (live camera or uploaded video), skips show as “not sent: same person again”.</div>
+      </div>
+    </section>
+
+    <section class="panel feed-panel" aria-labelledby="feedTitle">
+      <div class="panel-head">
+        <h2 id="feedTitle">Description &amp; crossing feed</h2>
+        <span class="chip" id="feedCount">0 events</span>
+      </div>
+      <div class="feed-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Kind</th>
+              <th>Status</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody id="feedBody"></tbody>
+        </table>
+        <div class="empty" id="feedEmpty">No events yet. Run the demo to populate the feed.</div>
+      </div>
+    </section>
+
+    <p class="footer-note">Demo only · not Gate B · not an accepted Task 6 keep/discard result · tip stays B0 until the maintainer accepts.</p>
+  </div>
+
+  <script>
+    const SCRIPT = [
+      {
+        id: "empty",
+        title: "Empty doorway",
+        caption: "Empty scene — shadows and door motion must not create a person record.",
+        place: { A: null, B: null },
+        passagesDelta: 0,
+        feed: [{ kind: "system", status: "idle", detail: "Empty doorway; no person record." }],
+      },
+      {
+        id: "a_in",
+        title: "A enters",
+        caption: "Person A crosses Outside → Inside. One description posts; count one IN.",
+        place: { A: "inside", B: null },
+        passagesDelta: 1,
+        feed: [
+          { kind: "crossing", status: "event", detail: "IN · Person A completed Outside → Inside." },
+          { kind: "description", status: "posted", detail: "A · upper white · lower grey · glasses yes." },
+        ],
+      },
+      {
+        id: "a_linger",
+        title: "A lingers",
+        caption: "A lingers in view — consecutive duplicate is suppressed (novelty rule).",
+        place: { A: "inside", B: null },
+        passagesDelta: 0,
+        feed: [{ kind: "description", status: "suppressed", detail: "Repeat of A suppressed; still last logged person." }],
+      },
+      {
+        id: "a_out",
+        title: "A exits",
+        caption: "A exits Inside → Outside. OUT event stays even if description was suppressed earlier.",
+        place: { A: "outside", B: null },
+        passagesDelta: 1,
+        feed: [{ kind: "crossing", status: "event", detail: "OUT · Person A completed Inside → Outside." }],
+      },
+      {
+        id: "b_in",
+        title: "B enters",
+        caption: "Person B enters — new description is allowed.",
+        place: { A: null, B: "inside" },
+        passagesDelta: 1,
+        feed: [
+          { kind: "crossing", status: "event", detail: "IN · Person B completed Outside → Inside." },
+          { kind: "description", status: "posted", detail: "B · upper navy · lower black · bag yes." },
+        ],
+      },
+      {
+        id: "a_return",
+        title: "A returns",
+        caption: "A returns after B — A, B, A is valid; another description posts.",
+        place: { A: "inside", B: "inside" },
+        passagesDelta: 1,
+        feed: [
+          { kind: "crossing", status: "event", detail: "IN · Person A returned." },
+          { kind: "description", status: "posted", detail: "A · upper white · lower grey · glasses yes." },
+        ],
+      },
+      {
+        id: "noise",
+        title: "Non-person motion",
+        caption: "Door / shadow only — no person record, no passage.",
+        place: { A: null, B: null },
+        passagesDelta: 0,
+        feed: [{ kind: "system", status: "idle", detail: "Non-person motion ignored." }],
+      },
+    ];
+
+    const POS = {
+      outside: { left: "18%", top: "58%" },
+      inside: { left: "78%", top: "42%" },
+    };
+
+    const state = {
+      step: -1,
+      playing: false,
+      timer: null,
+      startedAt: null,
+      clockTimer: null,
+      passages: 0,
+      queue: 0,
+      drops: 0,
+      tip: "B0_teacher",
+      feed: [],
+      claim: "",
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function setMode(mode) {
+      const chip = $("modeChip");
+      chip.textContent = mode;
+      chip.className = "chip " + mode;
+    }
+
+    function renderSteps() {
+      const ol = $("stepList");
+      ol.innerHTML = "";
+      SCRIPT.forEach((s, i) => {
+        const li = document.createElement("li");
+        if (i < state.step) li.classList.add("done");
+        if (i === state.step) li.classList.add("active");
+        li.innerHTML = `<span class="n">${String(i + 1).padStart(2, "0")}</span><span>${s.title}</span>`;
+        ol.appendChild(li);
+      });
+    }
+
+    function placeActor(el, where) {
+      if (!where) {
+        el.classList.remove("visible", "selected");
+        return;
+      }
+      const p = POS[where];
+      el.style.left = p.left;
+      el.style.top = p.top;
+      el.classList.add("visible");
+    }
+
+    function renderActors(place) {
+      placeActor($("actorA"), place.A);
+      placeActor($("actorB"), place.B);
+      $("actorA").classList.toggle("selected", Boolean(place.A) && !place.B);
+      $("actorB").classList.toggle("selected", Boolean(place.B) && place.A !== "inside");
+      if (place.A && place.B) {
+        $("actorA").classList.add("selected");
+        $("actorB").classList.remove("selected");
+      }
+    }
+
+    function renderFeed() {
+      const body = $("feedBody");
+      const empty = $("feedEmpty");
+      body.innerHTML = "";
+      if (!state.feed.length) {
+        empty.style.display = "block";
+        $("feedCount").textContent = "0 events";
+        return;
+      }
+      empty.style.display = "none";
+      $("feedCount").textContent = state.feed.length + " events";
+      for (const row of [...state.feed].reverse()) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="mono">${row.time}</td>
+          <td>${row.kind}</td>
+          <td><span class="status-pill ${row.status}">${row.status}</span></td>
+          <td>${row.detail}</td>`;
+        body.appendChild(tr);
+      }
+    }
+
+    function renderMetrics() {
+      $("passages").textContent = String(state.passages);
+      $("queue").textContent = String(state.queue);
+      $("drops").textContent = String(state.drops);
+      $("tip").textContent = state.tip;
+    }
+
+    function nowStamp() {
+      const d = new Date();
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function applyStep(i) {
+      const step = SCRIPT[i];
+      state.step = i;
+      state.passages += step.passagesDelta;
+      state.queue = step.id === "a_linger" ? 1 : 0;
+      state.drops = 0;
+      for (const item of step.feed) {
+        state.feed.push({ time: nowStamp(), kind: item.kind, status: item.status, detail: item.detail });
+      }
+      $("caption").textContent = step.caption;
+      renderActors(step.place);
+      renderSteps();
+      renderMetrics();
+      renderFeed();
+    }
+
+    function stopTimer() {
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+      }
+      state.playing = false;
+      $("btnPause").disabled = true;
+      $("btnPause").textContent = "Pause";
+      $("btnRun").disabled = false;
+      $("btnStep").disabled = state.step >= SCRIPT.length - 1;
+      if (state.step < 0) setMode("idle");
+      else if (state.step >= SCRIPT.length - 1) setMode("idle");
+      else setMode("demo");
+    }
+
+    function advance() {
+      if (state.step >= SCRIPT.length - 1) {
+        stopTimer();
+        $("caption").textContent = "Demo complete. Reset to run again — still not Gate B.";
+        setMode("idle");
+        return;
+      }
+      applyStep(state.step + 1);
+      if (state.step >= SCRIPT.length - 1) {
+        stopTimer();
+        $("caption").textContent = "Demo complete. Reset to run again — still not Gate B.";
+      }
+    }
+
+    function startClock() {
+      if (state.clockTimer) return;
+      state.startedAt = Date.now();
+      state.clockTimer = setInterval(() => {
+        const sec = Math.floor((Date.now() - state.startedAt) / 1000);
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        $("clockChip").textContent = "session " + m + ":" + s;
+      }, 500);
+    }
+
+    function runDemo() {
+      if (state.step >= SCRIPT.length - 1 || state.step < 0) {
+        resetDemo(false);
+      }
+      state.playing = true;
+      setMode("demo");
+      startClock();
+      $("btnRun").disabled = true;
+      $("btnPause").disabled = false;
+      $("btnStep").disabled = true;
+      if (state.step < 0) advance();
+      state.timer = setInterval(advance, 2200);
+    }
+
+    function pauseDemo() {
+      if (!state.playing) {
+        runDemo();
+        $("btnPause").textContent = "Pause";
+        return;
+      }
+      stopTimer();
+      $("btnPause").disabled = false;
+      $("btnPause").textContent = "Resume";
+      $("btnStep").disabled = state.step >= SCRIPT.length - 1;
+      setMode("demo");
+    }
+
+    function resetDemo(updateCaption = true) {
+      stopTimer();
+      state.step = -1;
+      state.passages = 0;
+      state.queue = 0;
+      state.drops = 0;
+      state.feed = [];
+      renderActors({ A: null, B: null });
+      renderSteps();
+      renderMetrics();
+      renderFeed();
+      $("btnStep").disabled = false;
+      $("btnPause").textContent = "Pause";
+      $("btnPause").disabled = true;
+      setMode("idle");
+      if (updateCaption) {
+        $("caption").textContent = "Press Run demo to walk the short doorway script.";
+      }
+    }
+
+    function stepOnce() {
+      if (state.playing) return;
+      startClock();
+      setMode("demo");
+      advance();
+      $("btnPause").disabled = true;
+      $("btnStep").disabled = state.step >= SCRIPT.length - 1;
+    }
+
+    async function pullStatus() {
+      try {
+        const s = await fetch("/api/status").then((r) => r.json());
+        state.tip = s.accepted_tip || state.tip;
+        $("tip").textContent = state.tip;
+      } catch (err) {
+        /* tip chip optional */
+      }
+    }
+
+    let uiMode = "script"; // script | live
+    let liveTimer = null;
+    let openPersonId = null;
+    let peopleCache = [];
+    let peopleFingerprint = "";
+    let reidTtlDirty = false;
+    let monitorCardsFp = "";
+
+    function showLiveFeed(events) {
+      state.feed = events.map((e) => ({
+        time: e.time || "—",
+        kind: e.kind || "system",
+        status: e.status || "idle",
+        detail: e.detail || "",
+        person_id: e.person_id || null,
+      }));
+      renderFeed();
+      renderReidFeed(events);
+    }
+
+    function renderTerminal(lines) {
+      const log = $("termLog");
+      const count = $("termCount");
+      if (!log) return;
+      const rows = lines || [];
+      if (count) count.textContent = rows.length + " lines";
+      if (!rows.length) {
+        log.textContent = "Waiting for VLM / Re-ID events…";
+        return;
+      }
+      log.textContent = rows.join("\n");
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function renderReidGallery(people, skips) {
+      const gal = $("reidGallery");
+      if (!gal) return;
+      gal.innerHTML = "";
+      const skipByPerson = {};
+      (skips || []).forEach((e) => {
+        const pid = e.person_id || e.who;
+        if (!pid) return;
+        if (!skipByPerson[pid]) skipByPerson[pid] = e;
+      });
+      const cards = (people || []).slice(0, 12);
+      if (!cards.length) return;
+      cards.forEach((person) => {
+        const isSkip =
+          (person.last_reid_action || "") === "reuse_no_vlm" ||
+          !!skipByPerson[person.person_id];
+        const urls = person.vlm_frame_urls || person.frame_urls || [];
+        const thumb = urls.length ? urls[urls.length - 1] : "";
+        const card = document.createElement("div");
+        card.className = "reid-card" + (isSkip ? " skip" : "");
+        const skipEv = skipByPerson[person.person_id];
+        card.innerHTML =
+          (thumb
+            ? '<img src="' + thumb + "?t=" + Date.now() + '" alt="' + person.person_id + '" />'
+            : '<div style="width:72px;height:96px;border-radius:8px;background:#111"></div>') +
+          '<div><div class="who">' +
+          person.person_id +
+          "</div>" +
+          (isSkip
+            ? '<div class="skip-line">not sent: same person again</div>'
+            : '<div class="meta">sent to VLM / described</div>') +
+          '<div class="meta">' +
+          (person.description || "—").slice(0, 120) +
+          "</div>" +
+          '<div class="meta">' +
+          (skipEv
+            ? skipEv.detail || "already available — skipped VLM"
+            : "status " + (person.last_reid_action || person.status || "—")) +
+          "</div></div>";
+        gal.appendChild(card);
+      });
+    }
+
+    function renderReidFeed(events) {
+      const body = $("reidFeedBody");
+      const empty = $("reidFeedEmpty");
+      const count = $("reidFeedCount");
+      if (!body) return;
+      const skips = (events || []).filter((e) => {
+        const st = String(e.status || e.last_reid_action || e.reason || "").toLowerCase();
+        const kind = String(e.kind || e.type || "").toLowerCase();
+        const detail = String(e.detail || e.description || e.message || "").toLowerCase();
+        return (
+          st.includes("already_available") ||
+          st.includes("reuse") ||
+          kind.includes("reid") ||
+          detail.includes("already available") ||
+          detail.includes("same person again")
+        );
+      });
+      body.innerHTML = "";
+      if (count) count.textContent = skips.length + " skip events";
+      renderReidGallery(peopleCache, skips);
+      if (!skips.length) {
+        if (empty) empty.style.display = "block";
+        return;
+      }
+      if (empty) empty.style.display = "none";
+      skips
+        .slice()
+        .reverse()
+        .slice(0, 40)
+        .forEach((e) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" +
+            (e.time || e.ts || "—") +
+            "</td><td>" +
+            (e.person_id || e.who || "—") +
+            "</td><td>" +
+            "not sent: same person again" +
+            "</td><td>" +
+            (e.detail || e.description || e.message || e.reason || "already available — no VLM") +
+            "</td>";
+          body.appendChild(tr);
+        });
+    }
+
+    function isRevisitedPerson(person) {
+      const action = String(person.last_reid_action || person.status || "").toLowerCase();
+      return (
+        action === "reuse_no_vlm" ||
+        action === "already_available" ||
+        action.includes("reuse") ||
+        Number(person.n_reuse_hits || 0) > 0
+      );
+    }
+
+    function formatClock(ts) {
+      if (!ts || ts === "—") return "—";
+      const s = String(ts);
+      // Prefer HH:MM:SS from ISO / local strings; fall back to locale time.
+      const m = s.match(/(\d{2}:\d{2}:\d{2})/);
+      if (m) return m[1];
+      const d = new Date(s);
+      if (!Number.isNaN(d.getTime())) {
+        return d.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        });
+      }
+      return s.slice(0, 8);
+    }
+
+    function formatDescLines(person) {
+      const raw = String(person.description || "").trim();
+      // "P1: upper orange · lower blue · …" → clean attribute lines
+      let body = raw;
+      const colon = raw.indexOf(":");
+      if (colon > 0 && colon < 8) body = raw.slice(colon + 1).trim();
+      const parts = body
+        .split(/[·|]/)
+        .map((x) => x.trim())
+        .filter(Boolean);
+      if (!parts.length) return "—";
+      const labels = {
+        upper: "Upper",
+        lower: "Lower",
+        outerwear: "Outerwear",
+        bag: "Bag",
+        glasses: "Glasses",
+      };
+      return parts
+        .map((p) => {
+          const sp = p.split(/\s+/);
+          const key = (sp[0] || "").toLowerCase();
+          const val = sp.slice(1).join(" ") || "—";
+          const title = labels[key] || sp[0] || "Attr";
+          return title + ": " + val;
+        })
+        .join("\n");
+    }
+
+    function reidBadge(person) {
+      if (isRevisitedPerson(person)) {
+        const n = person.n_reuse_hits || 0;
+        return `<span class="badge revisited-red">RETURN${n ? " ×" + n : ""}</span>`;
+      }
+      const action = person.last_reid_action || person.status || "";
+      if (action === "new" || !person.description) {
+        return `<span class="badge new">NEW / described</span>`;
+      }
+      return `<span class="badge">NEW</span>`;
+    }
+
+    const COLOUR_CSS = {black:"#111", white:"#f2f2f2", grey:"#8a8a8a", brown:"#7a4a26", red:"#d33", orange:"#f08a1c",
+      yellow:"#f2d23a", green:"#3aa655", blue:"#2f6fdb", purple:"#8a4fc4", pink:"#f08ab4"};
+
+    function renderGroupKpi(pipe) {
+      const box = $("groupKpi");
+      if (!box) return;
+      box.hidden = false;
+      const fmt = (v, d = 2, unit = "") => v == null ? "—" : Number(v).toFixed(d) + unit;
+      const tone = v => v == null ? "" : v <= 1 ? "good" : v <= 1.5 ? "warn" : "bad";
+      const lat = pipe.latencies || [];
+      const W = 220, H = 46, top = Math.max(1.5, ...lat);
+      const y = v => (H - 4 - (v / top) * (H - 8)).toFixed(1);
+      const pts = lat.map((v, i) => (lat.length < 2 ? W : (i / (lat.length - 1)) * W).toFixed(1) + "," + y(v)).join(" ");
+      const tiles = [
+        ["", (pipe.tracks || []).length, "in frame now"],
+        ["", pipe.posted || 0, "people logged"],
+        [tone(pipe.lat_median), fmt(pipe.lat_median, 2, "s"), "median latency"],
+        [tone(pipe.lat_p95), fmt(pipe.lat_p95, 2, "s"), "p95 latency"],
+        ["", fmt(pipe.last_detector_ms, 0, " ms"), "detector"],
+        ["", (pipe.merged || 0) + " / " + (pipe.dropped_jobs || 0), "merged / dropped"],
+      ];
+      box.innerHTML = tiles.map(t => '<div class="kpi ' + t[0] + '"><b>' + t[1] + "</b><span>" + t[2] + "</span></div>").join("") +
+        '<div class="kpi spark"><svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none">' +
+        '<line x1="0" x2="' + W + '" y1="' + y(1) + '" y2="' + y(1) + '" stroke="#e4a13a" stroke-dasharray="4 3" stroke-width="1"/>' +
+        (lat.length ? '<polyline fill="none" stroke="#6fbf8a" stroke-width="1.8" points="' + pts + '"/>' : "") +
+        "</svg><span>latency per person · dashed = 1 s goal" + (pipe.process_fps ? " · " + fmt(pipe.process_fps, 1) + " fps" : "") + "</span></div>";
+    }
+
+    function renderGroupCards(pipe) {
+      const list = $("monVlmList");
+      const rows = pipe.recent || [];
+      const fingerprint = "group:" + JSON.stringify(rows);
+      if (fingerprint === monitorCardsFp) return;
+      monitorCardsFp = fingerprint;
+      const opened = new Set([...list.querySelectorAll("details[open]")].map(d => d.dataset.id));
+      list.replaceChildren();
+      function add(parent, tag, cls, value) {
+        const el = document.createElement(tag);
+        el.className = cls;
+        el.textContent = value;
+        parent.appendChild(el);
+        return el;
+      }
+      if (!rows.length) add(list, "div", "mon-vlm-empty", "Waiting for a confirmed track");
+      for (const row of rows) {
+        const card = add(list, "article", "mon-vlm-card", "");
+        if (row.crop) {
+          const img = add(card, "img", "", "");
+          img.src = "/api/frame/" + row.crop;
+          img.alt = "Track " + row.id;
+        } else add(card, "div", "track-id", "#" + row.id);
+        const body = add(card, "div", "", "");
+        const status = ["expired","overflow"].includes(row.status) ? "dropped · " + row.status : row.status;
+        const style = row.posted ? "posted" : ["queued","describing"].includes(status) ? "" : "issue";
+        add(body, "div", "track-status " + style, "Track " + row.id + " · " + status.replaceAll("_"," "));
+        for (const person of row.people || []) {
+          const colourLine = add(body, "div", "desc", "");
+          for (const [label, name] of [["Upper", person.upper_colour], ["Lower", person.lower_colour]]) {
+            const dot = add(colourLine, "span", "colour-dot", "");
+            dot.style.background = COLOUR_CSS[name] || "transparent";
+            dot.title = name;
+            add(colourLine, "span", "", " " + label + " " + String(name).replaceAll("_", " ") + "   ");
+          }
+          const chips = add(body, "div", "chip-row", "");
+          for (const [label, value] of [["Outerwear", person.outerwear], ["Bag", person.bag], ["Glasses", person.glasses]]) {
+            const known = !["unknown", "not_visible"].includes(value);
+            const on = known && !["none", "absent"].includes(value);
+            add(chips, "span", "attr-chip " + (on ? "on" : known ? "off" : ""),
+                label + ": " + String(value).replaceAll("_", " "));
+          }
+        }
+        if (row.wall_s != null) {
+          const sec = value => Number(value).toFixed(2) + "s";
+          add(body, "div", "meta", "Queue " + sec(row.queue_s) + (pipe.fast ? " · Describe " : " · VLM ") + sec(row.wall_s) +
+            (row.e2e_job_s == null ? "" : " · First seen to post " + sec(row.e2e_job_s)));
+        }
+        if (row.raw) {
+          const details = add(body,"details","","");
+          details.dataset.id = String(row.id);
+          details.open = opened.has(details.dataset.id);
+          add(details,"summary","",row.posted ? "Schema valid · raw response" : "Rejected response");
+          add(details,"pre","",row.raw);
+        }
+      }
+    }
+
+    function renderMonitor(live) {
+      const people = live.people || peopleCache || [];
+      const reid = live.reid || (live.pipeline && live.pipeline.reid) || {};
+      const pipe = live.pipeline || {};
+      const nNew = Number(reid.n_new || 0);
+      const nRev = Number(reid.n_reuse_no_vlm || 0);
+      const latest = people[0] || null;
+      const latestRev = latest && isRevisitedPerson(latest);
+
+      const bDet = $("badgeDetected");
+      const bRev = $("badgeRevisited");
+      const bId = $("badgePersonId");
+      if (bDet) {
+        bDet.textContent =
+          "NEW: " + (latest && !latestRev ? latest.person_id || "yes" : nNew ? String(nNew) : "—");
+        bDet.classList.toggle("on", !!(latest && !latestRev) || nNew > 0);
+      }
+      if (bRev) {
+        bRev.textContent =
+          "RETURN: " +
+          (latestRev ? latest.person_id || "yes" : nRev ? String(nRev) : "—");
+        bRev.classList.toggle("on", !!latestRev || nRev > 0);
+      }
+      if (bId) {
+        bId.textContent = "PERSON: " + (latest ? latest.person_id : "—");
+      }
+      const overlay = $("monOverlayId");
+      if (overlay) {
+        if (latest && latest.person_id) {
+          overlay.textContent =
+            (latestRev ? "RETURN " : "PASS ") + latest.person_id;
+          overlay.classList.add("show");
+          overlay.classList.toggle("rev", !!latestRev);
+          overlay.style.background = "";
+          overlay.style.borderColor = "";
+          overlay.style.color = "";
+        } else {
+          overlay.classList.remove("show");
+          overlay.classList.remove("rev");
+        }
+      }
+      if ($("monStats")) {
+        $("monStats").textContent =
+          "frames " +
+          (pipe.n_frames ?? live.n_events ?? "—") +
+          " · described " +
+          (live.frames_to_vlm ?? pipe.frames_to_vlm ?? "—") +
+          " · detector " +
+          (live.detector_name || pipe.detector_name || "—") +
+          " · re-id new " +
+          nNew +
+          " / return " +
+          nRev +
+          " · TTL " +
+          (reid.reuse_ttl_min ?? live.reid_ttl_min ?? "—") +
+          "m";
+      }
+
+      document.body.classList.toggle("group-ui", !!pipe.group_mode);
+      if (pipe.group_mode) {
+        $("previewTitle").textContent = (pipe.replay ? "Replay" : "Camera") +
+          (pipe.mock ? " · Mock VLM" : "") + (pipe.fast ? " · Pixel colours, no VLM" : "") + " · " + pipe.sample_fps + " FPS sampling target";
+        document.querySelector(".monitor-vlm h3 span").textContent = "Latest 20 tracks · " + pipe.failures + " rejected";
+        const tracks = pipe.tracks || [];
+        const last = pipe.last_vlm || {};
+        const seconds = value => value == null ? "—" : Number(value).toFixed(2) + "s";
+        if (overlay) overlay.classList.remove("show");
+        if (bDet) bDet.textContent = pipe.running ? tracks.length + " visible" : "Last frame";
+        if (bRev) bRev.textContent = pipe.dropped_jobs + " dropped";
+        if (bId) bId.textContent = pipe.posted + " posted";
+        $("monStats").textContent = pipe.error ? "Stopped · " + pipe.error :
+          (pipe.running ? "Running" : "Stopped") + " · " + pipe.queue_len + " waiting" +
+          (pipe.active_job ? " · describing #" + pipe.active_job : "") +
+          (last.track_id ? " · #" + last.track_id + " " + last.status +
+           " · queue " + seconds(last.queue_s) + " · VLM " + seconds(last.wall_s) +
+           " · first seen to post " + seconds(last.e2e_job_s) : "");
+      }
+
+      if (pipe.group_mode) { renderGroupKpi(pipe); return renderGroupCards(pipe); }
+      else if ($("groupKpi")) $("groupKpi").hidden = true;
+      const list = $("monVlmList");
+      if (!list) return;
+      // One card per person_id (no duplicate new rows on revisit).
+      const byId = {};
+      people.forEach((p) => {
+        if (p && p.person_id) byId[p.person_id] = p;
+      });
+      const ordered = Object.values(byId).sort((a, b) =>
+        String(b.last_seen || "").localeCompare(String(a.last_seen || ""))
+      );
+      // Skip full DOM rebuild when cards unchanged — prevents right-bar image blink.
+      const cardsFp = JSON.stringify(
+        ordered.map((p) => [
+          p.person_id,
+          p.last_reid_action,
+          p.n_reuse_hits,
+          p.description,
+          (p.vlm_frame_urls || p.frame_urls || []).slice(-1)[0] || "",
+        ])
+      );
+      if (cardsFp === monitorCardsFp) return;
+      monitorCardsFp = cardsFp;
+      list.innerHTML = "";
+      if (!ordered.length) {
+        list.innerHTML =
+          '<div class="mon-vlm-empty" id="monVlmEmpty">Waiting for passages… stream demo will fill this log.</div>';
+        return;
+      }
+      ordered.forEach((person) => {
+        const rev = isRevisitedPerson(person);
+        const urls = person.vlm_frame_urls || person.frame_urls || [];
+        const thumb = urls.length ? urls[urls.length - 1] : "";
+        const card = document.createElement("div");
+        card.className = "mon-vlm-card" + (rev ? " revisited" : "");
+        const desc = formatDescLines(person);
+        const firstT = formatClock(person.first_seen);
+        const lastT = formatClock(person.last_seen);
+        const hits = Number(person.n_reuse_hits || 0);
+        // Stable thumb URL (no Date.now) so the browser does not reload the image every poll.
+        card.innerHTML =
+          (thumb
+            ? '<img src="' + thumb + '" alt="' + person.person_id + '" />'
+            : '<div style="width:72px;height:96px;border-radius:4px;background:#111;border:2px solid #333"></div>') +
+          "<div>" +
+          '<div class="who">' +
+          person.person_id +
+          "</div>" +
+          '<div class="status-line ' +
+          (rev ? "rev" : "new") +
+          '">' +
+          (rev ? "Return visit · same ID · describe skipped" : "New passage · described") +
+          "</div>" +
+          '<div class="desc">' +
+          desc +
+          "</div>" +
+          '<div class="meta">First ' +
+          firstT +
+          " · Last " +
+          lastT +
+          (hits ? " · Returns ×" + hits : "") +
+          "</div>" +
+          "</div>";
+        list.appendChild(card);
+      });
+    }
+
+    function renderPeople(people) {
+      peopleCache = people || [];
+      const panel = $("peoplePanel");
+      const list = $("peopleList");
+      const empty = $("peopleEmpty");
+      panel.hidden = false;
+      list.innerHTML = "";
+      $("peopleCount").textContent = peopleCache.length + " people";
+      if (!peopleCache.length) {
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
+      for (const person of peopleCache) {
+        const isReuse = (person.last_reid_action || "") === "reuse_no_vlm";
+        const card = document.createElement("div");
+        card.className =
+          "person-card" +
+          (openPersonId === person.person_id ? " open" : "") +
+          (isReuse ? " reuse" : "");
+        card.dataset.personId = person.person_id;
+        const urls = person.vlm_frame_urls || person.frame_urls || [];
+        const activeUrl = urls.length ? urls[urls.length - 1] : "";
+        const thumbs = urls
+          .map(
+            (u, i) =>
+              `<img src="${u}?t=${Date.now()}" data-url="${u}" alt="${person.person_id} VLM frame ${i + 1}" class="${i === urls.length - 1 ? "active" : ""}" />`
+          )
+          .join("");
+        const nVlm = person.n_vlm_frames || urls.length || 0;
+        card.innerHTML = `
+          <button type="button" class="person-summary" aria-expanded="${openPersonId === person.person_id}">
+            <span class="who">${person.person_id}</span>
+            ${reidBadge(person)}
+            <span class="desc">${person.description || "No description yet"}</span>
+            <span class="meta">${nVlm} VLM frame${nVlm === 1 ? "" : "s"}</span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          <div class="person-body">
+            <div>
+              <p class="meta" style="margin:0 0 0.35rem;font-size:0.78rem;color:var(--muted);">Frames passed to VLM</p>
+              <div class="person-frames">${thumbs || "<span class='empty'>No VLM frames yet.</span>"}</div>
+            </div>
+            <div class="person-detail">
+              ${activeUrl ? `<img class="big-frame" src="${activeUrl}?t=${Date.now()}" alt="${person.person_id} selected frame" />` : ""}
+              <p><strong>Clothing description</strong><br>${person.description || "—"}</p>
+              <p class="meta" style="color:var(--muted);font-size:0.8rem;">First ${person.first_seen || "—"} · Last ${person.last_seen || "—"} · status ${person.last_reid_action || person.status || "—"}</p>
+              <div class="close-row"><button type="button" class="person-close">Close</button></div>
+            </div>
+          </div>`;
+        const summary = card.querySelector(".person-summary");
+        const closeBtn = card.querySelector(".person-close");
+        summary.addEventListener("click", () => {
+          openPersonId = openPersonId === person.person_id ? null : person.person_id;
+          renderPeople(peopleCache);
+        });
+        closeBtn.addEventListener("click", () => {
+          openPersonId = null;
+          renderPeople(peopleCache);
+        });
+        card.querySelectorAll(".person-frames img").forEach((thumb) => {
+          thumb.addEventListener("click", () => {
+            const big = card.querySelector(".big-frame");
+            if (big) big.src = thumb.dataset.url + "?t=" + Date.now();
+            card.querySelectorAll(".person-frames img").forEach((el) => el.classList.remove("active"));
+            thumb.classList.add("active");
+          });
+        });
+        list.appendChild(card);
+      }
+    }
+
+    async function pullLive() {
+      try {
+        const live = await fetch("/api/live?t=" + Date.now()).then((r) => r.json());
+        const events = live.events || [];
+        showLiveFeed(events);
+        renderTerminal(live.terminal_lines || []);
+        if (typeof live.reid_ttl_min === "number" && $("reidTtlRange") && !reidTtlDirty) {
+          $("reidTtlRange").value = String(live.reid_ttl_min);
+          if ($("reidTtlValue")) $("reidTtlValue").textContent = live.reid_ttl_min + " min";
+        }
+        const nextPeople = live.people || [];
+        const fp = JSON.stringify(
+          nextPeople.map((p) => [
+            p.person_id,
+            p.n_frames,
+            p.description,
+            p.last_seen,
+            p.last_reid_action,
+            p.n_reuse_hits,
+          ])
+        );
+        const nEv = live.n_events || 0;
+        const newestPerson = nextPeople[0] || null;
+        const peopleChanged = fp !== peopleFingerprint;
+        if (peopleChanged) {
+          peopleFingerprint = fp;
+          // Newest person on top — auto-open so description is visible without refresh/click
+          if (newestPerson && newestPerson.person_id) {
+            openPersonId = newestPerson.person_id;
+          }
+          renderPeople(nextPeople);
+        }
+        $("feedCount").textContent = nEv + " live events";
+        const wrap = $("livePreviewWrap");
+        const img = $("liveFrame");
+        if (wrap) {
+          wrap.hidden = false;
+          document.body.classList.add("live-ui");
+        }
+        // Top monitor always uses dashboard MJPEG (/api/stream.mjpg ← frame.jpg).
+        // Bottom live-cam is hidden in live-ui; keep bind for optional camera later.
+        if (uiMode === "live") {
+          const dashStream = live.pipeline?.group_mode && !live.pipeline.running
+            ? "/api/frame.jpg" : "/api/stream.mjpg";
+          const still = live.frame_url || "/api/frame.jpg";
+          const mon = $("monFrame");
+          if (mon) {
+            if (mon.dataset.stream !== dashStream) {
+              mon.dataset.stream = dashStream;
+              mon.onerror = function () {
+                // Fallback: poll still JPEG if MJPEG drops.
+                mon.dataset.stream = "still";
+                mon.src = still + "?t=" + Date.now();
+              };
+              mon.src = dashStream;
+            } else if (mon.dataset.stream === "still") {
+              mon.src = still + "?t=" + Date.now();
+            }
+          }
+          if (img) {
+            const port = live.preview_port || 8091;
+            const streamUrl =
+              "http://" + location.hostname + ":" + port + "/stream.mjpg";
+            if (img.dataset.stream !== streamUrl && img.dataset.stream !== dashStream) {
+              img.dataset.stream = dashStream;
+              img.src = dashStream;
+            }
+          }
+        }
+        renderMonitor(live);
+        const pipe = live.pipeline || {};
+        const reid = live.reid || pipe.reid || {};
+        if ($("pipeDet")) $("pipeDet").textContent = "detector " + (live.detector_name || pipe.detector_name || "—");
+        if ($("pipeFps")) $("pipeFps").textContent = "sample fps " + (live.sample_fps ?? pipe.sample_fps ?? "—");
+        if ($("pipeVlm")) $("pipeVlm").textContent = "frames→VLM " + (live.frames_to_vlm ?? pipe.frames_to_vlm ?? "—");
+        if ($("pipeQ")) $("pipeQ").textContent = "queue " + (live.queue_len ?? pipe.queue_len ?? 0) + " / drops " + (live.dropped_jobs ?? pipe.dropped_jobs ?? 0);
+        const last = pipe.last_vlm || live.last_vlm || {};
+        const detLast = pipe.last_detector_ms ?? (pipe.detector_stats && pipe.detector_stats.last_ms);
+        if ($("pipeLat")) {
+          const wall = last.wall_s != null ? last.wall_s + "s" : "—";
+          const e2e = last.e2e_job_s != null ? last.e2e_job_s + "s" : "—";
+          const dms = detLast != null ? Number(detLast).toFixed(0) + "ms" : "—";
+          $("pipeLat").textContent = "lat wall " + wall + " · e2e " + e2e + " · det " + dms;
+        }
+        if ($("pipeTok")) {
+          const pt = last.prompt_tokens != null ? last.prompt_tokens : "—";
+          const ct = last.completion_tokens != null ? last.completion_tokens : "—";
+          const tt = last.total_tokens != null ? last.total_tokens : "—";
+          const tps = last.tok_s_gen != null ? last.tok_s_gen : "—";
+          $("pipeTok").textContent = "tok p/c/tot " + pt + "/" + ct + "/" + tt + " · " + tps + " tok/s";
+        }
+        if ($("pipeAcc")) {
+          let acc = "—";
+          if (last.error) acc = "error";
+          else if (last.posted === true) acc = "posted";
+          else if (last.n_people_parsed === 0) acc = "empty/miss";
+          else if (last.posted === false) acc = "not posted";
+          $("pipeAcc").textContent = "accuracy " + acc;
+        }
+        if ($("pipeReid")) {
+          $("pipeReid").textContent =
+            "re-id avail " + (reid.n_reuse_no_vlm ?? 0) +
+            " · new " + (reid.n_new ?? 0) +
+            " · TTL " + (reid.reuse_ttl_min ?? "—") + "m";
+        }
+        if ($("reidTtl")) {
+          $("reidTtl").textContent =
+            "TTL " + ((reid.reuse_ttl_min ?? Math.round((reid.reuse_ttl_s || 0) / 60)) || "—") + " min";
+        }
+        if ($("reidReuse")) $("reidReuse").textContent = "already available " + (reid.n_reuse_no_vlm ?? 0);
+        if ($("reidNew")) $("reidNew").textContent = "new " + (reid.n_new ?? 0);
+        if ($("reidDescribed")) $("reidDescribed").textContent = "described " + (reid.n_described ?? 0);
+        if (typeof live.queue_len === "number") $("queue").textContent = String(live.queue_len);
+        if (typeof live.dropped_jobs === "number") $("drops").textContent = String(live.dropped_jobs);
+        // Surface latest description or already-available event in the caption
+        const descEv = [...events].reverse().find(
+          (e) =>
+            e &&
+            ((e.kind === "description" && e.status === "posted") ||
+              (e.kind === "reid" && e.status === "already_available"))
+        );
+        if (descEv && descEv.detail) {
+          $("caption").textContent =
+            "Latest: " + String(descEv.detail).slice(0, 220) +
+            (newestPerson ? "  ·  Person tab " + newestPerson.person_id + " is open on top." : "");
+        } else {
+          $("caption").textContent =
+            "Live mode — newest person is on top and opens automatically when a new description arrives.";
+        }
+        if (pipe.group_mode) {
+          setMode(pipe.running ? (pipe.replay ? "Replay" : "Live") : "Stopped");
+          $("caption").textContent = (pipe.mock ? "Mock responses only. " : "") +
+            "Sampling rate applies to detection. Timings start at first detection, not physical entry. " +
+            "Schema checks do not verify clothing accuracy.";
+        } else setMode("live");
+      } catch (err) {
+        $("caption").textContent = "Live API unavailable. Is the dashboard server running?";
+      }
+    }
+
+    function enterLive() {
+      uiMode = "live";
+      document.body.classList.add("live-ui");
+      stopTimer();
+      $("btnRun").disabled = true;
+      $("btnPause").disabled = true;
+      $("btnStep").disabled = true;
+      $("peoplePanel").hidden = false;
+      const reid = $("reidPanel");
+      if (reid) reid.hidden = false;
+      const wrap = $("livePreviewWrap");
+      if (wrap) wrap.hidden = false;
+      if (liveTimer) clearInterval(liveTimer);
+      pullLive();
+      // Poll people/events; video comes from /api/stream.mjpg (not still reloads).
+      liveTimer = setInterval(pullLive, 800);
+    }
+
+    function enterScript() {
+      uiMode = "script";
+      document.body.classList.remove("live-ui");
+      if (liveTimer) {
+        clearInterval(liveTimer);
+        liveTimer = null;
+      }
+      $("livePreviewWrap").hidden = true;
+      // Keep people + Re-ID panels visible even in script/demo mode.
+      openPersonId = null;
+      $("btnRun").disabled = false;
+      resetDemo(true);
+    }
+
+    async function describeUploadedFrame() {
+      const frameInput = $("framePassInput");
+      const st = $("framePassStatus");
+      const files = frameInput && frameInput.files ? Array.from(frameInput.files) : [];
+      if (!files.length) {
+        if (st) st.textContent = "Choose one or more images first, then press Check frame(s) for description.";
+        return;
+      }
+      if (st) {
+        st.textContent =
+          files.length === 1
+            ? "Uploading " + files[0].name + " for description…"
+            : "Uploading " + files.length + " frames of the same person for one multi-view description…";
+      }
+      try {
+        const fd = new FormData();
+        files.forEach((f) => fd.append("files", f));
+        // Keep legacy single-file field for older servers.
+        if (files[0]) fd.append("file", files[0]);
+        const res = await fetch("/api/describe-frame", { method: "POST", body: fd });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (st) st.textContent = data.detail || ("Upload failed (" + res.status + ")");
+          return;
+        }
+        if (st) st.textContent = data.detail || ("Queued " + files.length + " frame(s) — watch the person tab.");
+        pullLive();
+      } catch (err) {
+        if (st) st.textContent = "Could not reach /api/describe-frame. Is the dashboard + gate monitor running?";
+      }
+    }
+
+    $("btnRun").addEventListener("click", runDemo);
+    $("btnPause").addEventListener("click", pauseDemo);
+    $("btnStep").addEventListener("click", stepOnce);
+    $("btnReset").addEventListener("click", () => resetDemo(true));
+    const btnLive = $("btnLive");
+    if (btnLive) btnLive.addEventListener("click", enterLive);
+    const frameInput = $("framePassInput");
+    if (frameInput) {
+      frameInput.addEventListener("change", () => {
+        const files = frameInput.files ? Array.from(frameInput.files) : [];
+        const prev = $("uploadPreview");
+        const strip = $("uploadPreviewStrip");
+        const st = $("framePassStatus");
+        if (!files.length) return;
+        if (prev) {
+          prev.hidden = false;
+          prev.src = URL.createObjectURL(files[0]);
+        }
+        if (strip) {
+          strip.hidden = files.length < 2;
+          strip.innerHTML = "";
+          files.slice(0, 12).forEach((f) => {
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(f);
+            img.alt = f.name;
+            img.title = f.name;
+            strip.appendChild(img);
+          });
+        }
+        if (st) {
+          st.textContent =
+            files.length === 1
+              ? "Selected " + files[0].name + ". Press Check frame(s) for description."
+              : "Selected " + files.length + " frames. Press Check frame(s) — one multi-view VLM call.";
+        }
+      });
+    }
+    const btnDescribe = $("btnDescribeFrame");
+    if (btnDescribe) {
+      btnDescribe.addEventListener("click", describeUploadedFrame);
+    }
+
+    let stagedVideoFile = null;
+
+    function setVideoStatus(msg) {
+      const st = $("videoPassStatus");
+      const banner = $("videoUploadBanner");
+      if (st) st.textContent = msg;
+      if (banner) banner.textContent = msg || banner.textContent;
+      const runBtn = $("btnRunVideo");
+      if (runBtn) runBtn.disabled = !stagedVideoFile;
+    }
+
+    function stageVideoFile(file) {
+      stagedVideoFile = file || null;
+      const runBtn = $("btnRunVideo");
+      if (runBtn) runBtn.disabled = !stagedVideoFile;
+      if (!file) {
+        setVideoStatus("1) Choose video · 2) Run video pipeline · same video again within TTL → already available (skip VLM)");
+        return;
+      }
+      setVideoStatus("Staged: " + file.name + " (" + Math.round(file.size / 1024) + " KB). Click Run video pipeline.");
+      enterLive();
+    }
+
+    async function runStagedVideoPipeline() {
+      const file = stagedVideoFile;
+      if (!file) {
+        setVideoStatus("Choose a video first, then click Run video pipeline.");
+        return;
+      }
+      const everyN = Math.max(1, parseInt(($("videoEveryN") && $("videoEveryN").value) || "15", 10));
+      const limit = Math.max(1, parseInt(($("videoLimit") && $("videoLimit").value) || "30", 10));
+      const runBtn = $("btnRunVideo");
+      if (runBtn) runBtn.disabled = true;
+      setVideoStatus("Running pipeline on " + file.name + " — extracting frames, detector, VLM/Re-ID…");
+      enterLive();
+      console.log("[edgelog] POST /api/describe-video", file.name, everyN, limit);
+      try {
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("every_n", String(everyN));
+        fd.append("limit", String(limit));
+        fd.append("prefix", "uploadvid");
+        const res = await fetch("/api/describe-video", { method: "POST", body: fd });
+        const data = await res.json().catch(() => ({}));
+        console.log("[edgelog] describe-video response", res.status, data);
+        if (!res.ok) {
+          setVideoStatus(data.detail || ("Video pipeline failed (" + res.status + ")"));
+          if (runBtn) runBtn.disabled = false;
+          return;
+        }
+        setVideoStatus(
+          (data.detail || ("Queued " + (data.n_frames || "?") + " frames.")) +
+            " Watch People cards + Re-ID skip dashboard. Gate log: ~/logs/frame_pass/gate.log"
+        );
+        // Keep file staged so a second Run = return pass (already-available test).
+        if (runBtn) runBtn.disabled = false;
+        pullLive();
+        // Keep polling while VLM works (~40s/frame).
+        let n = 0;
+        const tick = setInterval(() => {
+          pullLive();
+          n += 1;
+          if (n >= 40) clearInterval(tick);
+        }, 3000);
+      } catch (err) {
+        console.error("[edgelog] describe-video error", err);
+        setVideoStatus("Could not reach /api/describe-video. Is dashboard + gate running?");
+        if (runBtn) runBtn.disabled = false;
+      }
+    }
+
+    function wireVideoInput(el) {
+      if (!el) return;
+      el.addEventListener("change", () => {
+        const file = el.files && el.files[0];
+        stageVideoFile(file);
+      });
+    }
+    wireVideoInput($("videoPassInput"));
+    wireVideoInput($("videoPassInputTop"));
+    const btnVideo = $("btnDescribeVideo");
+    if (btnVideo) {
+      btnVideo.addEventListener("click", () => {
+        const inp = $("videoPassInput");
+        if (inp && inp.files && inp.files[0]) stageVideoFile(inp.files[0]);
+        runStagedVideoPipeline();
+      });
+    }
+    const btnRunVideo = $("btnRunVideo");
+    if (btnRunVideo) btnRunVideo.addEventListener("click", runStagedVideoPipeline);
+
+    const btnSnapshot = $("btnSnapshotResults");
+    if (btnSnapshot) {
+      btnSnapshot.addEventListener("click", async () => {
+        const st = $("snapshotStatus");
+        if (st) st.textContent = "Saving results + stats…";
+        btnSnapshot.disabled = true;
+        try {
+          const res = await fetch("/api/snapshot-results", { method: "POST" });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.ok === false) {
+            if (st) st.textContent = data.detail || ("Snapshot failed (" + res.status + ")");
+            return;
+          }
+          const c = data.counts || {};
+          if (st) {
+            st.textContent =
+              "Saved " +
+              (data.run_id || "run") +
+              " · VLM " +
+              (c.vlm_calls ?? "?") +
+              " · posted " +
+              (c.descriptions_posted ?? "?") +
+              " · Re-ID skips " +
+              (c.reid_skip_events ?? "?") +
+              " · " +
+              (data.summary || data.path || "");
+          }
+        } catch (err) {
+          if (st) st.textContent = "Could not reach /api/snapshot-results";
+        } finally {
+          btnSnapshot.disabled = false;
+        }
+      });
+    }
+
+    const ttlRange = $("reidTtlRange");
+    if (ttlRange) {
+      ttlRange.addEventListener("input", () => {
+        reidTtlDirty = true;
+        if ($("reidTtlValue")) $("reidTtlValue").textContent = ttlRange.value + " min";
+      });
+    }
+    const btnTtl = $("btnSetReidTtl");
+    if (btnTtl) {
+      btnTtl.addEventListener("click", async () => {
+        const ttlMin = Math.max(1, Math.min(20, parseInt((ttlRange && ttlRange.value) || "20", 10)));
+        const st = $("reidTtlStatus");
+        if (st) st.textContent = "Applying TTL " + ttlMin + " min…";
+        try {
+          const fd = new FormData();
+          fd.append("ttl_min", String(ttlMin));
+          const res = await fetch("/api/reid-ttl", { method: "POST", body: fd });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            if (st) st.textContent = data.detail || ("TTL update failed (" + res.status + ")");
+            return;
+          }
+          reidTtlDirty = false;
+          if (st) st.textContent = data.detail || ("TTL " + ttlMin + " min applied (live + video).");
+          if ($("reidTtl")) $("reidTtl").textContent = "TTL " + ttlMin + " min";
+        } catch (err) {
+          if (st) st.textContent = "Could not reach /api/reid-ttl";
+        }
+      });
+    }
+
+    renderSteps();
+    renderMetrics();
+    renderFeed();
+    // Default: live camera + image/video upload (no Frame pass / Script buttons).
+    enterLive();
+    pullStatus();
+    setInterval(pullStatus, 5000);
+  </script>
+</body>
+</html>

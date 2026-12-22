@@ -1,0 +1,35 @@
+﻿* File is LITTLE endian, script is running on a LITTLE endian host.
+* Dumping 33 key/value pair(s)
+      1: UINT32     |        1 | GGUF.version = 3
+      2: UINT64     |        1 | GGUF.tensor_count = 298
+      3: UINT64     |        1 | GGUF.kv_count = 30
+      4: STRING     |        1 | general.architecture = 'clip'
+      5: STRING     |        1 | general.type = 'mmproj'
+      6: STRING     |        1 | general.name = 'Qwen3.5 2B'
+      7: STRING     |        1 | general.finetune = '2b'
+      8: STRING     |        1 | general.basename = 'Qwen3.5'
+      9: STRING     |        1 | general.size_label = '331M'
+     10: STRING     |        1 | general.license = 'apache-2.0'
+     11: STRING     |        1 | general.license.link = 'https://huggingface.co/Qwen/Qwen3.5-2B/blob/main/LICENSE'
+     12: UINT32     |        1 | general.base_model.count = 1
+     13: STRING     |        1 | general.base_model.0.name = 'Qwen3.5 2B Base'
+     14: STRING     |        1 | general.base_model.0.organization = 'Qwen'
+     15: STRING     |        1 | general.base_model.0.repo_url = 'https://huggingface.co/Qwen/Qwen3.5-2B-Base'
+     16: [STRING]   |        1 | general.tags = ['image-text-to-text']
+     17: UINT32     |        1 | general.file_type = 1
+     18: BOOL       |        1 | clip.has_vision_encoder = True
+     19: UINT32     |        1 | clip.vision.projection_dim = 2048
+     20: UINT32     |        1 | clip.vision.image_size = 768
+     21: UINT32     |        1 | clip.vision.patch_size = 16
+     22: UINT32     |        1 | clip.vision.embedding_length = 1024
+     23: UINT32     |        1 | clip.vision.feed_forward_length = 4096
+     24: UINT32     |        1 | clip.vision.block_count = 24
+     25: UINT32     |        1 | clip.vision.attention.head_count = 16
+     26: [FLOAT32]  |        3 | clip.vision.image_mean = [0.5, 0.5, 0.5]
+     27: [FLOAT32]  |        3 | clip.vision.image_std = [0.5, 0.5, 0.5]
+     28: STRING     |        1 | clip.projector_type = 'qwen3vl_merger'
+     29: BOOL       |        1 | clip.use_gelu = True
+     30: UINT32     |        1 | clip.vision.spatial_merge_size = 2
+     31: FLOAT32    |        1 | clip.vision.attention.layer_norm_epsilon = 9.999999974752427e-07
+     32: [BOOL]     |       24 | clip.vision.is_deepstack_layers = [False, False, False, False, False, False, ...]
+     33: UINT32     |        1 | general.quantization_version = 2
