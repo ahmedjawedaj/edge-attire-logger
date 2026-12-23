@@ -204,6 +204,10 @@ def evaluate(proc, model, prompt, evs, log):
     return res
 
 
+def step_loss(model, b):
+    return model(**b).loss  # run F replaces this, see kaggle_run_f_cell.py
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/kaggle/working")
@@ -280,7 +284,7 @@ def main():
             b = {k: v.to("cuda") for k, v in b.items()}
             b["pixel_values"] = b["pixel_values"].to(dtype)
             with torch.autocast("cuda", dtype=dtype):
-                loss = model(**b).loss
+                loss = step_loss(model, b)
             if not torch.isfinite(loss):
                 log("non-finite loss at step", step, "dtype", args.dtype)
                 if step < 10 and args.dtype != "float32":
