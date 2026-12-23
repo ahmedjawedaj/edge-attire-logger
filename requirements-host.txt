@@ -1,6 +1,6 @@
 # Versions used for the verified host-only import checks
 PyYAML==6.0.3
-Pillow==11.1.0
+Pillow==13.0.0
 # Needed by the tracker, merge and colour tests. Also used by the live gate.
 numpy>=1.26,<2.3
 opencv-python-headless>=4.9,<4.12
