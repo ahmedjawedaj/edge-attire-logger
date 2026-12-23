@@ -1,0 +1,53 @@
+# Models
+
+Every model EdgeLog uses, what it is, and how it was measured. Weights are not stored in Git. Rebuild them with
+[REPRODUCE.md](REPRODUCE.md), or open an issue to request the exact files. Verify any file you obtain against the
+SHA-256 values below.
+
+## Trained models
+
+| Model | Role | Base | How it was made | Format and size | Result |
+|---|---|---|---|---|---|
+| `edgelog-vlm08f-h4.gguf` | **Final VLM, run B** | Qwen3.5-0.8B | LoRA r16 alpha 32, six one-word answers, foveated 96x192 body plus 96x64 head strip, trained on Market-1501, 20,000 PA-100K crops and crops of 11 development people | GGUF Q4_K_M, tied output head re-quantised to Q4_K, 463.7 MB | 80.0 overall, 0.99 s mean call on a Pi 5 |
+| `edgelog-vlm08e-h4.gguf` | VLM, run A | Qwen3.5-0.8B | Same recipe, crops of 8 development people | GGUF Q4_K_M (h4), 463.7 MB | 75.6 overall, 0.98 s mean call |
+| `edgelog-vlm08d-h4.gguf` | Original VLM | Qwen3.5-0.8B | LoRA r16 alpha 32, 96x192 crop, Market-1501 train plus 20,000 PA-100K crops, no development people | GGUF Q4_K_M (h4), 463.7 MB | 64.1 overall, 0.85 s per call alone |
+| `mmproj08-q8_0.gguf` | Vision projector for the three models above | Qwen3.5-0.8B | Base projector, not trained, quantised to Q8_0 | GGUF Q8_0, 115.9 MB | shared by all runs |
+| `adapter08{d,e,f}` | LoRA adapters behind the three GGUF files | Qwen3.5-0.8B | PEFT LoRA r16 alpha 32 on `q,k,v,o,gate,up,down,in_proj_qkv,in_proj_z,out_proj` | safetensors, 40.9 MB each | merge with `notebooks/02_merge_lora_to_gguf_colab.ipynb` |
+| `adapter` (2B) | First fine-tune, superseded | Qwen3.5-2B | PEFT LoRA r16 alpha 32, 128x256 crop | safetensors, 62.6 MB | too slow for one second per person |
+| `attrs2_fp32.onnx` | Fast path attribute network | none (trained from ImageNet weights) | MobileNetV3-small distilled from a ResNet-50 teacher, 128x64 input, 12 colour classes and four yes/no heads (glasses, bag, long coat, hat) | ONNX FP32, 8.7 MB | colour 80.3 upper and 74.6 lower on Market-1501, 0.47 s median per person |
+
+Test: eight held-out people in an 11 minute video, first record per visit, thresholds fixed at 0.5 on development
+people. Eight outfits give a 95 percent interval of about plus or minus 12 points. See [RESULTS.md](RESULTS.md).
+
+## SHA-256
+
+| File | SHA-256 |
+|---|---|
+| `edgelog-vlm08f-h4.gguf` | `95f574485fc1b7226d8a5d72297085896fbf220e4e54770342813855167e0f98` |
+| `edgelog-vlm08e-h4.gguf` | `fe80f60ac016be8b2205e5c4dcb3f3a7a13c901974509c5fcf639868fe4d8d64` |
+| `edgelog-vlm08d-h4.gguf` | `208cfbd12e522a72e7492b863daf51ccce6a62e5312e50038e0c6be023917657` |
+| `mmproj08-q8_0.gguf` | `55d4dac732c2d07c526e15454af57a2f1cd71eb7e1963c224bbfe7875a55c5a6` |
+| `adapter08f/adapter_model.safetensors` | `11726d51b675573a9a918bea90d0985653c28cfae343b419ed7438f2d8d6ca69` |
+| `adapter08e/adapter_model.safetensors` | `3081c1d54e303557ff52d4a6590af76b3fb146b7b28c2bf8d267facb0ddaa9c4` |
+| `adapter08d/adapter_model.safetensors` | `def08bba5c124d4d156fa1a3c1e6bd1e4710803ee65cb3056c81c03cdb38b126` |
+| `adapter` (2B) `adapter_model.safetensors` | `af9636ee810d7327a94b4f82159e1c13b70397e6c4d6073c8689eb6fb2922d4e` |
+| `attrs2_fp32.onnx` | `37e1b9bf6dd117362940848528b338fc2ea32dcb300f457b8129935c9c2623b3` |
+
+## Third-party models used unchanged
+
+| Model | Use | Licence |
+|---|---|---|
+| Qwen3.5-0.8B and Qwen3.5-2B | Base models for the LoRA runs | Apache-2.0 |
+| YOLOv8n, exported to ONNX and quantised to INT8 at 320 px | Person detector | AGPL-3.0 (Ultralytics). Not distributed here, `scripts/fetch_yolo_onnx.py` exports it on your machine |
+| ResNet-50 (ImageNet weights) | Distillation teacher only, not shipped | See torchvision |
+
+## Licence notes
+
+The trained weights are derived from Market-1501 and PA-100K, which are released for research use. Treat the
+fine-tuned models as research-only. The code in this repository is MIT licensed, see [DATASETS.md](DATASETS.md) for
+the dataset terms and required citations.
+
+## Reproducibility limits
+
+The original model (`08d`) can be rebuilt from public data. Runs A and B (`08e`, `08f`) also used crops of
+development people that are not redistributed, so their exact weights cannot be rebuilt from this repository alone.

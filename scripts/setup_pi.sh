@@ -33,7 +33,7 @@ for patch in "$REPO_DIR"/patches/llama.cpp/*.patch; do
     fi
 done
 
-# CPU backend only (spec §4.2). GGML_NATIVE (default ON) tunes for the Pi's Cortex-A76.
+# CPU backend only. GGML_NATIVE (default ON) tunes for the Pi's Cortex-A76.
 cmake -S "$LLAMA_DIR" -B "$BUILD_DIR" \
     -DCMAKE_BUILD_TYPE=Release \
     -DLLAMA_BUILD_TESTS=OFF \

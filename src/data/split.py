@@ -1,4 +1,4 @@
-"""Subject-disjoint dev/test split (spec section 6.1: split by subject, freeze the held-out test split).
+"""Subject-disjoint dev/test split (split by subject, freeze the held-out test split).
 
 Every subject is in exactly one side, across all portals, days and cameras. dev may be used for tuning,
 detector calibration and fine-tuning; test is held out for B0 and every later comparison.

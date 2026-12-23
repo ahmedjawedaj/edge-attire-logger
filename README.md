@@ -50,6 +50,8 @@ plus or minus 12 points. Development labels were produced by the author and not 
 Glasses and hat are unreliable for people shorter than about 70 pixels. Read [docs/RESULTS.md](docs/RESULTS.md)
 before quoting any number.
 
+![Accuracy per model and latency per path on a Raspberry Pi 5](docs/images/results.png)
+
 ## How it works
 
 ```mermaid
@@ -93,8 +95,39 @@ VLM_PROMPT=v3 VLM_FOVEA=1 python -m scripts.video_run clip.mp4 detector.onnx out
 ```
 
 `-cram 256 -ctxcp 4` is required. Without it the server grew to 6 GB and was killed after about 120 images.
-Model weights are not in this repository. See [docs/REPRODUCE.md](docs/REPRODUCE.md) for the training and
+Model weights are not in this repository, see [docs/MODELS.md](docs/MODELS.md) for the list and hashes and [docs/REPRODUCE.md](docs/REPRODUCE.md) for the training and
 GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for Pi, Mac, Linux and Windows setup.
+
+## Models
+
+| Model | What it is | Size | Result |
+|---|---|---|---|
+| **VLM, run B** | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector | 464 MB and 116 MB | 80.0 overall, 0.99 s per call on a Pi 5 |
+| VLM, run A | Same recipe, fewer development people | 464 MB | 75.6 overall |
+| Original VLM | Same recipe, public data only | 464 MB | 64.1 overall |
+| Attribute network | MobileNetV3-small distilled from ResNet-50, no VLM | 8.7 MB | 0.47 s median per person |
+
+Weights are not stored in Git. Hashes, training details and licence notes for every model are in
+[docs/MODELS.md](docs/MODELS.md).
+
+## Notebooks and training
+
+| Notebook | Opens in | What it does |
+|---|---|---|
+| [`01_lora_qwen35_2b_vision_colab`](notebooks/01_lora_qwen35_2b_vision_colab.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ahmedjawedaj/edge-attire-logger/blob/main/notebooks/01_lora_qwen35_2b_vision_colab.ipynb) | First vision LoRA fine-tune on Qwen3.5-2B (T4) |
+| [`02_merge_lora_to_gguf_colab`](notebooks/02_merge_lora_to_gguf_colab.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ahmedjawedaj/edge-attire-logger/blob/main/notebooks/02_merge_lora_to_gguf_colab.ipynb) | Merge an adapter and write a quantised GGUF |
+| [`03_merge_lora_project_llamacpp_gguf_colab`](notebooks/03_merge_lora_project_llamacpp_gguf_colab.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ahmedjawedaj/edge-attire-logger/blob/main/notebooks/03_merge_lora_project_llamacpp_gguf_colab.ipynb) | Same, using the pinned llama.cpp commit |
+
+The 0.8B fine-tune and the distilled attribute network were trained on a Kaggle T4 pair (about 55 minutes) with
+[`training/kaggle_vlm_lora.py`](training/kaggle_vlm_lora.py) and [`training/kaggle_kd.py`](training/kaggle_kd.py).
+`training/build_vlm_script.py` turns them into a single-paste Kaggle notebook. Steps are in
+[docs/REPRODUCE.md](docs/REPRODUCE.md).
+
+## Hardware
+
+Raspberry Pi 5 (8 GB) with the official active cooler and 27 W supply, and a USB camera (a Logitech C930e was
+used). CPU only, no accelerator. The model server runs on four threads, and `-cram 256 -ctxcp 4` keeps its memory
+bounded.
 
 ## Repository layout
 
@@ -103,7 +136,7 @@ GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for P
 | `src/` | Pipeline: gate, tracker, re-id, VLM clients, parser, scheduler, evaluation, dataset tooling |
 | `scripts/` | Entry points: video runs, live monitor, dashboard demo, benchmarks, model preparation |
 | `training/` | LoRA and distillation training scripts, label builders, the chat template used for serving |
-| `notebooks/` | Colab notebooks for LoRA training and GGUF conversion |
+| `notebooks/` | Colab notebooks for LoRA fine-tuning and GGUF conversion |
 | `configs/` | Frozen baseline config, optimised experiment configs, deliberately invalid configs used as tests |
 | `experiments/` | Experiment ledger: every change is measured against the previous accepted version |
 | `manifests/` | Pinned model hashes and the llama.cpp commit and patch the runtime must match |

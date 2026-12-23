@@ -5,7 +5,7 @@ files onto it, and run the harness with the right platform, backend and evidence
 below was run (or is marked as not run) on the machine stated next to it.
 
 **Evidence rule first.** Only the Raspberry Pi 5 produces official latency, memory, power and thermal
-evidence (spec section 2.1). A macOS, Linux or Windows run is a host diagnostic: `run.py` labels it
+evidence. A macOS, Linux or Windows run is a host diagnostic: `run.py` labels it
 `host_diagnostic_not_pi_evidence` (smoke) or `host_quality_only` (baseline) and collects no telemetry.
 Do not quote a host number as a Pi number, and do not present a truncated diagnostic answer as baseline
 quality.
@@ -46,7 +46,7 @@ Refused combinations give the reason and the alternative instead of failing late
 * `--backend cuda` on `mac`: macOS has no CUDA; llama.cpp uses its CPU or Metal backend there (it never
  uses PyTorch MPS). Use `--backend cpu` or `--backend metal`.
 * `--backend metal` on `linux`/`pc`/`pi`: Metal is macOS only.
-* `--backend metal|cuda` on `pi`: the Pi baseline runtime is the CPU backend (spec section 4.2).
+* `--backend metal|cuda` on `pi`: the Pi baseline runtime is the CPU backend.
 * `--platform pi` on a machine without `vcgencmd`: a host cannot produce Pi telemetry/power evidence, so
  the Pi evidence scope is not available there.
 
@@ -323,7 +323,7 @@ Workflows live in `.github/workflows/`. None of them downloads model weights or 
 | `codeql.yml` | pushes, pull requests, weekly | static security analysis of the Python code |
 | `secret-scan.yml` | pushes and pull requests | gitleaks over the full history |
 | `dependency-review.yml` | pull requests | no new dependency with a high severity advisory |
-| `commit-attribution.yml` | pull requests | new commits carry no AI assistant credit, see `AGENTS.md` |
+| `commit-attribution.yml` | pull requests | new commits carry no AI assistant credit, see `tools/attribution_policy.py` |
 
 The decoder hash issue from section 3 is not a CI job. A fresh native conversion that fails the frozen hash is a
 failed check, and the hashes in `manifests/models.json` are never relaxed to make it pass.

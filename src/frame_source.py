@@ -1,4 +1,4 @@
-"""Frame sources with one interface for replay and camera (spec section 6.2).
+"""Frame sources with one interface for replay and camera.
 
 Every frame carries: frame_id, source_id, source_ts (stream time, s), capture_mono (when it was produced
 on this machine), wall_time, width, height, and either a file path (replay, read lazily) or JPEG bytes

@@ -5,7 +5,7 @@ __pycache__/
 .DS_Store
 *.tmp
 
-# Model weights and converted artifacts live outside Git (spec §3, §12)
+# Model weights and converted artifacts live outside Git
 *.gguf
 *.safetensors
 models/

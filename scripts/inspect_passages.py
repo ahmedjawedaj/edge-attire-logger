@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Passage inspection page (spec section 6.1: "inspect every selected passage manually").
+"""Passage inspection page ("inspect every selected passage manually").
 
 Shows one filmstrip per candidate passage (ground-truth face span plus 2 s before and after),
 plus full-frame navigation across the recording, and records:

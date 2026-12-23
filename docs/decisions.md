@@ -1,6 +1,6 @@
 # Decisions, pins and open questions
 
-Labels follow the project specification §1: T-REQ (teacher requirement), T-REC (teacher recommendation), TEAM (our choice).
+Labels follow the T-REQ (benchmark requirement), T-REC (benchmark recommendation), TEAM (our choice).
 
 ## Pins
 
@@ -20,16 +20,16 @@ vision mmproj `conversion/qwen3vl.py`; runtime `src/models/qwen35.cpp`.
 | # | Decision | Why | Label |
 |---|---|---|---|
 | D1 | Pi boots to console (`multi-user.target`), not the desktop | The desktop image was flashed instead of Lite. A running desktop uses RAM/CPU and would distort memory and power measurements. Reversible: `sudo systemctl set-default graphical.target`. | TEAM |
-| D2 | Model conversion on the PC, runtime build on the Pi | Conversion needs PyTorch and ~10 GB scratch space; spec §2.1 allows host-side conversion. Binaries are built natively on the Pi. | TEAM |
-| D3 | Prompt cache disabled with `--no-cache-prompt --cache-ram 0 --ctx-checkpoints 0` plus per-request `cache_prompt: false` | Spec §4.2 requires cache off with runtime evidence. Qwen3.5 uses hybrid attention, so context checkpoints (a reuse path) are also disabled. Evidence: identical requests must re-process the same `timings.prompt_n`. | T-REQ |
+| D2 | Model conversion on the PC, runtime build on the Pi | Conversion needs PyTorch and ~10 GB scratch space; the benchmark allows host-side conversion. Binaries are built natively on the Pi. | TEAM |
+| D3 | Prompt cache disabled with `--no-cache-prompt --cache-ram 0 --ctx-checkpoints 0` plus per-request `cache_prompt: false` | The benchmark requires cache off with runtime evidence. Qwen3.5 uses hybrid attention, so context checkpoints (a reuse path) are also disabled. Evidence: identical requests must re-process the same `timings.prompt_n`. | T-REQ |
 | D4 | `--reasoning-format none` | Keeps the raw thinking text inside `message.content` exactly as generated, so nothing is parsed away before it is saved. | TEAM |
-| D5 | Sampling left at runtime/model defaults; effective values saved from `/props` | Spec §4.1(6), B0 template. | T-REQ |
+| D5 | Sampling left at runtime/model defaults; effective values saved from `/props` | The benchmark, B0 template. | T-REQ |
 | D6 | Context `-c 8192`, one slot `-np 1`, 4 threads | The model's native context is far larger than needed; 8192 bounds KV memory on an 8 GB board. Recorded as a generation limit. | TEAM |
 | D7 | S0 smoke output cap `max_tokens` 1536 | S0 is a diagnostic, not B0. Truncation is recorded as `finish_reason=length`, never as success. B0 output limits are decided separately. | TEAM |
 | D8c | Persistent system journal: `/etc/systemd/journald.conf.d/90-a2-persistent.conf` (`Storage=persistent`, `SystemMaxUse=200M`), overriding the OS default `Storage=volatile` | The 2026-10-15 power-loss crash left no system log because the journal lived in RAM. Kept on disk so future crashes (power, OOM, thermal) leave evidence. Small, capped SD write load. Added 2026-10-16. | TEAM |
-| D8d | Power supply replaced with the official 27 W unit (2026-10-16) | Firmware now reports `max_current=5000`, `usb_max_current_enable=1`, PD profiles 5 V/5 A, 9 V/3 A, 12 V/2.25 A, 15 V/1.8 A; EXT5V 5.10–5.12 V. Fixes the 2026-10-15 under-voltage power loss. | TEAM (spec §3 proposal) |
+| D8d | Power supply replaced with the official 27 W unit (2026-10-16) | Firmware now reports `max_current=5000`, `usb_max_current_enable=1`, PD profiles 5 V/5 A, 9 V/3 A, 12 V/2.25 A, 15 V/1.8 A; EXT5V 5.10–5.12 V. Fixes the 2026-10-15 under-voltage power loss. | TEAM |
 | D8e | **Final cooling setup (2026-10-19): official Active Cooler with thermal pads re-seated, case lid OFF, board upright with free air on the fan side.** Supersedes D8b. | The pad on the cooler underside was folded/doubled, holding the cooler off the chips (another pad showed no chip imprint). Pads re-seated as single flat layers on SoC, RAM and RP1. Same request (volunteer frame, people prompt) in three setups: lid on/pads bad max 86.7 °C, 98 % throttled, 2.12 GHz; lid off/pads bad max 86.2 °C, 57 % throttled, 2.30 GHz; **lid off/pads fixed max 71.4 °C, avg 65.5 °C, 0 % throttled, 2.40 GHz, fan avg ~6,800 RPM** (`s0_20261016_150903`, `s0_20261016_160835`, `s0_20261019_124805`). All future comparable runs use this setup. | TEAM |
-| D8b | Cooling fixed as: **closed case**, fan on the PWM header, thermal pad fitted, room temperature | Spec §3 requires identical cooling across compared runs. During the 4-core llama.cpp build the Pi held 79.6 °C with the fan at full speed (~9,400 RPM) and logged `throttled=0x80000` (soft temperature limit reached since boot; clock still 2.4 GHz). Long inference runs may throttle; telemetry flags it per sample. Any change to cooling is a documented, project-wide change. | TEAM |
+| D8b | Cooling fixed as: **closed case**, fan on the PWM header, thermal pad fitted, room temperature | The benchmark requires identical cooling across compared runs. During the 4-core llama.cpp build the Pi held 79.6 °C with the fan at full speed (~9,400 RPM) and logged `throttled=0x80000` (soft temperature limit reached since boot; clock still 2.4 GHz). Long inference runs may throttle; telemetry flags it per sample. Any change to cooling is a documented, project-wide change. | TEAM |
 | D8 | S0 images: newspaper front page + fjord landscape from the llama.cpp repo | Two unrelated images make image-conditioning obvious. No webcam is connected yet; a person image follows. | TEAM |
 
 ## Model notes
@@ -50,9 +50,9 @@ vision mmproj `conversion/qwen3vl.py`; runtime `src/models/qwen35.cpp`.
 
 | # | Decision | Why | Label |
 |---|---|---|---|
-| D9 | llama.cpp patch `patches/llama.cpp/0001-mtmd-stage-timing.patch`: adds `n_img_tokens`, `t_img_encode_ms` (vision encoder + projector) and `t_img_decode_ms` (LLM prefill over the image tokens) to each response's `timings`, plus an `A2 timing` log line. Timing only; `prompt_ms` and all computation unchanged. Applied by `scripts/setup_pi.sh`; hash recorded in `manifests/build/llama_cpp_patches_sha256.txt`. Text prefill = `prompt_ms − encode − image decode`. | Spec §7 requires encoder/prefill/decode separately and explicitly allows a small versioned instrumentation patch; the server's encode path had no timing. Qwen3.5 uses the `process_mtmd_chunk` path, where both stages are separable. CPU backend: timings are synchronous. | T-REQ |
+| D9 | llama.cpp patch `patches/llama.cpp/0001-mtmd-stage-timing.patch`: adds `n_img_tokens`, `t_img_encode_ms` (vision encoder + projector) and `t_img_decode_ms` (LLM prefill over the image tokens) to each response's `timings`, plus an `A2 timing` log line. Timing only; `prompt_ms` and all computation unchanged. Applied by `scripts/setup_pi.sh`; hash recorded in `manifests/build/llama_cpp_patches_sha256.txt`. Text prefill = `prompt_ms − encode − image decode`. | The benchmark requires encoder/prefill/decode separately and explicitly allows a small versioned instrumentation patch; the server's encode path had no timing. Qwen3.5 uses the `process_mtmd_chunk` path, where both stages are separable. CPU backend: timings are synchronous. | T-REQ |
 | D10 | B0 sampling = Qwen3.5-2B model card "thinking mode for VL tasks": temperature 0.6, top_k 20, top_p 0.95, min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, set on the server command line and verified from `/props` every run (`sampling_verified`). Output cap `max_tokens` 4096. | The model ships no `generation_config.json`; "default sampling" is therefore taken from the author's recommendation rather than llama.cpp's generic defaults (0.8/40/0.95/0.05, used in Gate A). The model card suggests `max_tokens` 32768; 4096 is a documented deviation (observed outputs 54–898 tokens; 32k ≈ 9 h per job on the Pi). Truncation = failed job, rate reported. | TEAM (decided with the user) |
-| D11 | No pause/hold health guard. A fault stop instead (sustained ≥85 °C >60 s, under-voltage bit now, or fan 0 RPM at ≥60 °C → run stopped and marked `terminated` with the reason), for all run types including B0. | Firmware already protects the SoC; pausing lowers throughput; with cooling D8e it would never trigger. A fault stop never acts on a healthy Pi, so it changes no measurement (spec §5 resource-limit handling). | TEAM (decided with the user) |
+| D11 | No pause/hold health guard. A fault stop instead (sustained ≥85 °C >60 s, under-voltage bit now, or fan 0 RPM at ≥60 °C → run stopped and marked `terminated` with the reason), for all run types including B0. | Firmware already protects the SoC; pausing lowers throughput; with cooling D8e it would never trigger. A fault stop never acts on a healthy Pi, so it changes no measurement. | TEAM (decided with the user) |
 
 PC check of D9 + D10 (`pc_s0_20261019_162905`, host only): 475 image tokens; encoder 2.7–4.0 s, image-token prefill
 2.4–3.5 s, text prefill 0.9–1.3 s; sampling verified; all six cache-off checks PASS.
@@ -89,9 +89,9 @@ the nearest face), confirming the need for the manual passage inspection (spec 6
 | Rule | **Door kept closed during runs**; it opens only when someone passes |
 | Known leakage (recorded, not hidden) | Outside room visible through the clear upper glass (heads of standing people) and the clear strip at floor level (legs, chair legs). Door open → desks and a seated person visible in the centre (`door_open_worst_case_800x600.jpg`). B0 may log these as false/duplicate records |
 | Reference frames | `results/camera_setup_reference_20261016/` (3 × door closed, 1 × door open, camera controls) |
-| Consent | **To confirm:** people in the room informed and agreeing before any recorded run (spec §2.2) |
+| Consent | **To confirm:** people in the room informed and agreeing before any recorded run |
 
-## Image preprocessing (checked 2026-10-16, teacher PDF p. 9 asks for this)
+## Image preprocessing (checked 2026-10-16)
 
 - Qwen3.5 vision runs at the input's native resolution: 16 px patches merged 2×2, so **1 image token = 32×32 px**,
  and sizes are rounded to multiples of 32. No tiling or upscaling into a fixed grid.
@@ -126,7 +126,7 @@ Run `pc_s0_20261015_204537` (i9-13900, 16 threads, same GGUFs, same server flags
 ## Power supply (measured 2026-10-15)
 
 Firmware reports `chosen/power/max_current = 3000` mA, no USB-PD power data objects and
-`usb_max_current_enable = 0`: a **5 V / 3 A non-PD supply, not the official 27 W (5 A) unit** proposed in spec §3.
+`usb_max_current_enable = 0`: a **5 V / 3 A non-PD supply, not the official 27 W (5 A) unit** proposed in the benchmark
 EXT5V reads 5.00–5.01 V, and no undervoltage was flagged (`throttled=0x80000`, bits 0/16 clear) during a
 ~30-minute 4-core build. USB peripherals are limited to 600 mA total. Accepted for now. Telemetry records the
 throttle register every sample; any undervoltage → replace with the official 27 W supply as a documented change.
@@ -142,13 +142,13 @@ runs until the supply is fixed** (official 27 W, or a tested alternative that ho
 Default sampling (temperature 0.8, kept in B0) makes answers vary between identical requests. The volunteer frame
 gave black/black/none/absent/absent in two runs and black/black/other/not_visible/not_visible in a third
 (ground truth brown/brown/none/absent/absent). Generated length also varied (158, 376, 262 tokens), so total
-latency varies too. Gate B must report attribute quality and latency over repeated runs with spread (spec §8),
+latency varies too. Gate B must report attribute quality and latency over repeated runs with spread,
 and compare speed by prefill time and tok/s rather than single-run totals.
 
 ## Open questions / blockers
 
 - **Encoder timing (needed for Gate B):** llama-server `timings` report `prompt_ms` for image encoding + text
- prefill together; neither the response nor `server.log` separates the vision-encoder time. Spec §7–8 requires
+ prefill together; neither the response nor `server.log` separates the vision-encoder time. The benchmark requires
  encoder / prefill / decode separately: add a small versioned instrumentation patch or another documented
  method. Do not relabel `prompt_ms` as encoder time.
 - **Camera:** no USB webcam is attached to the Pi yet (`lsusb` shows only keyboard and mouse).

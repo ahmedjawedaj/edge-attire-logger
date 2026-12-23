@@ -155,7 +155,7 @@ diagnostic reference colours (0016 and 0019), the 2B version also missed
 the colour pairs. These observations do not establish a test-set accuracy
 rate. The smaller model was not promoted.
 
-The same three passages with the Task8 LoRA 2B Q4_K_M decoder and Q8
+The same three passages with the 2B LoRA Q4_K_M decoder and Q8
 projector took 15.753, 9.713 and 9.618 seconds per VLM call. First detection
 to post took 15.962, 23.840 and 30.791 seconds. Predictions were pink/blue,
 blue/blue and white/grey. The lower colours improved on passages 1 and 3
