@@ -17,12 +17,15 @@ if not os.path.exists(DEV_ROOT + "/labels.json"):
     tg = sorted(glob.glob("/kaggle/input/**/bundle2_*.tgz", recursive=True))
     print("bundles", tg)
     if tg:
-        for t in tg: tarfile.open(t).extractall(DEV_ROOT)
+        for t in tg:
+            with tarfile.open(t) as archive:
+                archive.extractall(DEV_ROOT, filter="data")
     else:  # Kaggle unpacks archives by itself
         import shutil
         for p in glob.glob("/kaggle/input/**/*.jpg", recursive=True): shutil.copy(p, DEV_ROOT + "/crops/")
         shutil.copy(glob.glob("/kaggle/input/**/labels.json", recursive=True)[0], DEV_ROOT + "/labels.json")
-DEV = json.load(open(DEV_ROOT + "/labels.json"))
+with open(DEV_ROOT + "/labels.json") as fh:
+    DEV = json.load(fh)
 BENCH = {"0010", "0012", "0014", "0015", "0016"} | {f"{i:04d}" for i in range(19, 30)}
 assert not {v["o"][:4] for v in DEV["files"].values()} & BENCH, "benchmark person in the training set"
 CAP = {"multicolour": "multi", "gray": "grey"}
@@ -84,7 +87,8 @@ def build_items2(root, attr, pa, blob, args):
         extra += [it] * min(r, 4)
     assert q + 1 == len(lab["pa"]), (q, len(lab["pa"]))
     for f, m in DEV["files"].items():
-        img = open(f"{DEV_ROOT}/crops/{f}", "rb").read()
+        with open(f"{DEV_ROOT}/crops/{f}", "rb") as fh:
+            img = fh.read()
         code, mask = dev_code(DEV["outfits"][m["o"]])
         for k in range(REPS):   # two thirds of the camera crops wear blue trousers, so half of those do not teach lower colour
             mk = list(mask)
