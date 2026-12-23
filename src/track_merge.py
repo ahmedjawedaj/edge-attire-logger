@@ -38,7 +38,7 @@ class MergingGate(PersonGate):
     def __init__(self, *args, window=8.0, min_similarity=0.80, max_move=1.2, **kwargs):
         super().__init__(*args, **kwargs)
         self.window, self.min_similarity, self.max_move = window, min_similarity, max_move
-        self._seen = {}      # id -> dict(app, box, last)
+        self._seen = {}      # id -> dict(app, latest, box, last)
         self.alias = {}      # new track id -> id it was merged into
         self.merged = 0
 
@@ -55,7 +55,7 @@ class MergingGate(PersonGate):
                 kept.append(ev)
                 app = appearance(ev.detection.crop)
                 if app is not None:
-                    self._seen[ev.track_id] = dict(app=app, box=ev.detection.box, last=now)
+                    self._seen[ev.track_id] = dict(app=app, latest=app, box=ev.detection.box, last=now)
             else:
                 self.alias[ev.track_id] = target
                 self.merged += 1
@@ -64,6 +64,13 @@ class MergingGate(PersonGate):
                         self._queue.remove(ev)
                     except ValueError:
                         pass
+        # The first crop is often only a head and shoulders, so remember the latest look as well. This runs after
+        # matching and includes the frame a person is confirmed in, because a pause may follow straight away.
+        crops = {d.box: d.crop for d in detections}
+        for k, box in self.visible.items():
+            k = self.alias.get(k, k)
+            if k in self._seen:
+                self._seen[k]["latest"] = appearance(crops[box]) or self._seen[k]["latest"]
         self._seen = {k: v for k, v in self._seen.items() if now - v["last"] <= self.window + 5}
         return kept, drops, pending - (len(events) - len(kept))
 
@@ -73,15 +80,16 @@ class MergingGate(PersonGate):
             return None
         cx, cy = _centre(ev.detection.box)
         best, best_s = None, self.min_similarity
+        visible = {self.alias.get(k, k) for k in self.visible if k != ev.track_id}  # ids already on screen
         for k, seen in self._seen.items():
-            if k == ev.track_id or k in self.visible or now - seen["last"] > self.window:
+            if k == ev.track_id or k in visible or now - seen["last"] > self.window:
                 continue
             ox, oy = _centre(seen["box"])
             height = seen["box"][3] - seen["box"][1]
             reach = self.max_move * height * (1 + (now - seen["last"]))
             if ((cx - ox) ** 2 + (cy - oy) ** 2) ** .5 > reach:
                 continue
-            s = similarity(app, seen["app"])
+            s = max(similarity(app, seen["app"]), similarity(app, seen["latest"]))
             if s > best_s:
                 best, best_s = k, s
         return best

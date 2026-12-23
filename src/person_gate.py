@@ -67,15 +67,17 @@ def _iou(a, b):
 
 class PersonGate:
     def __init__(self, *, capacity=8, max_wait=1., ttl=1., min_iou=.2,
-                 threshold=.65, continuation=.35, hits=2, best_crop=False):
+                 threshold=.65, continuation=.35, hits=2, best_crop=False, max_blind=0.):
         if not (type(capacity) is int and capacity > 0 and type(hits) is int and hits > 0
                 and 0 < max_wait < float('inf') and 0 < ttl < float('inf')
-                and 0 < min_iou <= 1 and 0 <= continuation <= threshold <= 1):
+                and 0 < min_iou <= 1 and 0 <= continuation <= threshold <= 1
+                and 0 <= max_blind < float('inf')):
             raise ValueError("invalid gate configuration")
         self.capacity, self.max_wait, self.ttl = capacity, max_wait, ttl
         self.min_iou, self.threshold, self.continuation = min_iou, threshold, continuation
         self.hits = hits
         self.best_crop = best_crop
+        self.max_blind = max_blind  # longest pause between frames that a visible person's track survives
         self._tracks = {}
         self.visible = {}
         self._serial = 0
@@ -91,8 +93,11 @@ class PersonGate:
         """
         if not isfinite(now) or now <= self._last:
             raise ValueError("frame timestamps must increase")
-        self._last = now
-        tracks = self._tracks = {k:t for k,t in self._tracks.items() if now-t.last <= self.ttl}
+        previous, self._last = self._last, now
+        # Detection can pause while a model call runs. Someone seen in the latest frame was not missed during the
+        # pause, nobody looked, so keep that track for up to max_blind seconds instead of ttl.
+        tracks = self._tracks = {k:t for k,t in self._tracks.items() if now-t.last <= self.ttl
+                                 or (t.last == previous and now-t.last <= self.max_blind)}
         dets = [d for d in detections if d.confidence >= self.continuation]
         edges = []
         for k, t in tracks.items():
