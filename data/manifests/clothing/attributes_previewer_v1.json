@@ -1,0 +1,72 @@
+{
+ "labels_version": "previewer_20261118",
+ "purpose": "Labels added (4) or replaced (2) by the team previewer on top of attributes_suite_agreed41_v1.json. Used for the 11 minute test video.",
+ "keys": [
+  {
+   "subject_id": "0020",
+   "view": "P1E_C1",
+   "attributes": {
+    "upper_colour": "grey",
+    "lower_colour": "white",
+    "outerwear": "none",
+    "bag": "absent",
+    "glasses": "present"
+   }
+  },
+  {
+   "subject_id": "0026",
+   "view": "P1E_C1",
+   "attributes": {
+    "upper_colour": "pink",
+    "lower_colour": "blue",
+    "outerwear": "jacket",
+    "bag": "absent",
+    "glasses": "present"
+   }
+  },
+  {
+   "subject_id": "0021",
+   "view": "P1E_C1",
+   "attributes": {
+    "upper_colour": "blue",
+    "lower_colour": "grey",
+    "outerwear": "none",
+    "bag": "absent",
+    "glasses": "absent"
+   }
+  },
+  {
+   "subject_id": "0022",
+   "view": "P1E_C1",
+   "attributes": {
+    "upper_colour": "black",
+    "lower_colour": "grey",
+    "outerwear": "coat",
+    "bag": "absent",
+    "glasses": "absent"
+   }
+  },
+  {
+   "subject_id": "0023",
+   "view": "P1E_C1",
+   "attributes": {
+    "upper_colour": "grey",
+    "lower_colour": "grey",
+    "outerwear": "none",
+    "bag": "absent",
+    "glasses": "absent"
+   }
+  },
+  {
+   "subject_id": "0027",
+   "view": "P1E_C1",
+   "attributes": {
+    "upper_colour": "grey",
+    "lower_colour": "blue",
+    "outerwear": "none",
+    "bag": "absent",
+    "glasses": "present"
+   }
+  }
+ ]
+}
