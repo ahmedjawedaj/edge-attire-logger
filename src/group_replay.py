@@ -93,6 +93,8 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                     job = pending.pop(event.track_id)
                     log("dispatch", job_id=job["job_id"], depth=depth)
                 log("result", **describe(client, sink, job, event.detection.crop))
+                if serial:
+                    return  # look at a fresh frame before the next person, or a queue would blind the tracker
 
         def dispatch():
             nonlocal future
@@ -107,10 +109,8 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                 future = worker.submit(work)
 
         for frame in source:
-            if serial and future is not None and not future.done():
-                future.result()  # do not detect while the describe worker runs, they share the same cores
-                future = None
-            dispatch()
+            if not serial:
+                dispatch()
             start = time.monotonic()
             jpeg = frame.read()
             detections = detector(jpeg)
@@ -135,6 +135,11 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
             dispatch()
             if dashboard is not None:
                 dashboard.preview(jpeg, gate.visible, getattr(gate, "merged", 0))
+            if serial and future is not None:
+                # Do not detect while the describe worker runs, they share the same cores. Waiting here and not
+                # after the next frame is read means that frame is fresh.
+                future.result()
+                future = None
         while True:
             if future is not None:
                 future.result()

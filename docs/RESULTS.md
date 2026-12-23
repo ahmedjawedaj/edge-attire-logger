@@ -6,27 +6,55 @@ test passage described below. Read the limits at the end before quoting anything
 ## VLM path, fine-tuned (llama.cpp, Qwen3.5-0.8B LoRA, Q4_K_M, foveated 96x256 input)
 
 Test video: 667.6 s, 32 visits by eight people not used for training or tuning. Scoring takes the first record
-per visit and compares it with the official clothing labels. Thresholds are fixed at 0.5.
+per visit and compares it with the official clothing labels. Thresholds are fixed at 0.5 for runs A and B.
+The original LoRA used 0.25 for glasses, hat and coat. An earlier version of this page gave it 64.1, which counted
+all 34 of its records and not the first record of each of the 32 visits.
 
 | Model | Upper | Lower | Outerwear | Bag | Glasses | Overall |
 |---|---|---|---|---|---|---|
-| Original LoRA | 41.2 | 32.4 | 88.2 | 91.2 | 67.6 | 64.1 |
+| Original LoRA | 43.8 | 34.4 | 90.6 | 90.6 | 68.8 | 65.6 |
 | Run A (8 development people) | 50.0 | 56.2 | 96.9 | 100 | 75.0 | 75.6 |
 | Run B (11 development people) | 53.1 | 56.2 | 100 | 100 | 90.6 | 80.0 |
 
 | Latency and logging | Run A | Run B |
 |---|---|---|
 | Visits logged | 32 of 32 | 32 of 32 |
-| Duplicate records | 1 | 1 |
+| Duplicate records | 0 | 0 |
+| Extra records (a real second man, not in the labels) | 1 | 1 |
 | False records | 0 | 0 |
 | Model call, mean | 0.979 s | 0.987 s |
-| Model call, p95 | about 1.02 s | about 1.02 s |
-| First seen to posted, mean | 1.33 s | 1.33 s |
+| Model call, p95 | 1.017 s | 1.028 s |
+| First seen to posted, mean | 1.33 s | 1.34 s |
 | First seen to posted, max | 2.24 s | 2.24 s |
+
+Run B draws 2.9 W on average over the video, about 59 J per record. Most of that is the board waiting for people.
+
+### How far to trust the 80.0
+
+- **Expect about 74 on a new recording.** With every box edge moved by up to 5 percent, run B scores 71.9 to 76.9,
+  74.3 on average ([EVIDENCE.md](EVIDENCE.md)).
+- **76.9 with strict outerwear.** In 5 of the 8 visits with a coat or jacket the model said unknown, which the
+  scoring rule accepts.
+- **Bags are not really tested.** Nobody in the video has a labelled bag.
+
+### Groups, on the Pi
+
+Run B with `--serial`, first 60 s of each clip. "Before" describes the whole queue in one pause, "after" describes one
+person per pause.
+
+| Clip | People | Records before / after | Median before / after | Max before / after |
+|---|---|---|---|---|
+| 11 minute test video, whole | 32 visits | 33 / 33 | 1.28 / 1.27 s | 2.22 / 2.35 s |
+| Classroom | 4 | 4 / 4 | 3.21 / 1.98 s | 4.15 / 2.64 s |
+| Store aisle | 6 | 11 / 10 | 1.24 / 1.24 s | 1.83 / 1.25 s |
+
+The test video scores 80.0 both ways, with the same 33 answers. Times are first seen to posted.
 
 ## Fast path, no VLM
 
-| Clip | Median | p95 | Max | Logged |
+Counts are records, not people. One person in a group can have several.
+
+| Clip | Median | p95 | Max | Records |
 |---|---|---|---|---|
 | Test clip, up to 8 people in frame | 0.47 s | 0.55 s | 0.67 s | 27 |
 | Store aisle | 0.56 s | 0.61 s | 0.61 s | 11 |
@@ -41,11 +69,13 @@ people, bag present 81 percent on 25 percent. Outerwear is always unknown.
 - **Sample size.** The test set has eight distinct outfits. The 95 percent interval on any single accuracy is
   about plus or minus 12 points. Runs A and B are not distinguishable beyond that.
 - **Labels.** Development labels were produced by the author, not by independent annotators.
-- **Target.** The goal was 90 percent. It was not reached. Remaining errors are colour: grey for white, black or
-  blue, and pink for red.
+- **Target.** The goal was 90 percent. It was not reached. Most errors are colour. In 20 of the 29
+  colour mistakes the clothes are grey and the model says white, black or blue. Pink is called red.
 - **Distance.** Glasses and hat are unreliable for people shorter than about 70 pixels.
 - **Another published figure.** A different internal model line reports 86.3 percent on the same task. Its
-  training data script was not available, so it could be partly in-sample and is not verified here.
+  training script stops if a test person is in the labels, and the label file has none, so there is no sign of
+  training on them. Its crop size and quantisation were chosen on crops of the same eight people, so the figure may
+  be optimistic. It has not been reproduced here.
 - **Fast path on other clips.** The store aisle logged 11 people against 7 on a cloud run because a different
   detector splits tracks differently. Whether the extra records are repeats was not checked by eye.
 - **Hardware.** No result here was produced with a live camera in a deployed setting.

@@ -10,7 +10,7 @@ SHA-256 values below.
 |---|---|---|---|---|---|
 | `edgelog-vlm08f-h4.gguf` | **Final VLM, run B** | Qwen3.5-0.8B | LoRA r16 alpha 32, six one-word answers, foveated 96x192 body plus 96x64 head strip, trained on Market-1501, 20,000 PA-100K crops and crops of 11 development people | GGUF Q4_K_M, tied output head re-quantised to Q4_K, 463.7 MB | 80.0 overall, 0.99 s mean call on a Pi 5 |
 | `edgelog-vlm08e-h4.gguf` | VLM, run A | Qwen3.5-0.8B | Same recipe, crops of 8 development people | GGUF Q4_K_M (h4), 463.7 MB | 75.6 overall, 0.98 s mean call |
-| `edgelog-vlm08d-h4.gguf` | Original VLM | Qwen3.5-0.8B | LoRA r16 alpha 32, 96x192 crop, Market-1501 train plus 20,000 PA-100K crops, no development people | GGUF Q4_K_M (h4), 463.7 MB | 64.1 overall, 0.85 s per call alone |
+| `edgelog-vlm08d-h4.gguf` | Original VLM | Qwen3.5-0.8B | LoRA r16 alpha 32, 96x192 crop, Market-1501 train plus 20,000 PA-100K crops, no development people | GGUF Q4_K_M (h4), 463.7 MB | 65.6 overall, 0.85 s per call alone |
 | `mmproj08-q8_0.gguf` | Vision projector for the three models above | Qwen3.5-0.8B | Base projector, not trained, quantised to Q8_0 | GGUF Q8_0, 115.9 MB | shared by all runs |
 | `adapter08{d,e,f}` | LoRA adapters behind the three GGUF files | Qwen3.5-0.8B | PEFT LoRA r16 alpha 32 on `q,k,v,o,gate,up,down,in_proj_qkv,in_proj_z,out_proj` | safetensors, 40.9 MB each | merge with `notebooks/02_merge_lora_to_gguf_colab.ipynb` |
 | `adapter` (2B) | First fine-tune, superseded | Qwen3.5-2B | PEFT LoRA r16 alpha 32, 128x256 crop | safetensors, 62.6 MB | too slow for one second per person |

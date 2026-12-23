@@ -37,13 +37,13 @@ only) to answer in six words. About 0.85 to 1.0 s per call on the Pi. SmolVLM wa
 
 ## 5. Fine-tuning the VLM path
 
-The first model scored 64.1 percent overall on the test video, mostly because of colour. Three causes were found
+The first model scored 65.6 percent overall on the test video, mostly because of colour. Three causes were found
 and fixed:
 
 1. A crop augmentation cut crops to the upper body but kept the lower colour label, teaching the model to say
    "not visible". The loss is now masked per field.
 2. Training crops were cleaner than camera crops. Strong augmentation on development crops was added.
-3. Head detail was lost at 96x192. Foveated input stacks a 96x64 head strip under the body crop (24 image
+3. Head detail was lost at 96x192. Foveated input stacks a 96x64 head strip above the body crop (24 image
    tokens, 96x256 total).
 
 Training ran on a Kaggle T4 pair in about 55 minutes. Result: 75.6 percent with 8 development people and 80.0

@@ -9,7 +9,7 @@ What was run, on which machine, and what came out. Pictures and videos have head
 | `demo_door`, `demo_store`, `demo_own` videos | cloud CPU, 2 threads | ChokePoint, Intel sample videos, our own recording |
 | Box shift test, group clips, `duplicate_fix.png` | cloud CPU, 2 threads | as named |
 
-The videos were recorded with the duplicate fix, which is still being tested on the Pi and is not in `main` yet. Times shown inside the videos are from the cloud CPU. The Pi numbers are in the visit list.
+The videos were recorded with the duplicate fix. Times shown inside the videos are from the cloud CPU. The Pi numbers are in the visit list.
 
 ## Every visit of the 11 minute test, on the Pi
 
@@ -82,7 +82,9 @@ These have no ground truth labels, so they show behaviour and not accuracy.
 
 In our own recording the first man is logged as black, black, glasses present, which is right. The second gets unknown for both colours. The third wears a cream striped shirt and blue jeans and is logged as white and blue.
 
-In the shop aisle two people are logged twice, with the fix. On the first minute of the same clip the code in `main` gives 22 records and the fixed code 9.
+In the shop aisle two people are logged twice, with the fix. On the first minute of the same clip the old code gives 22 records and the fixed code 9 on the cloud CPU.
+
+**The Pi shows a much smaller gain.** It uses a smaller INT8 detector and logs 11 records before the fix and 10 after, for 6 people. What the fix does improve on the Pi is waiting: in the classroom clip the last of four people is posted after 2.64 s and not 4.15 s. The 11 minute test video gives the same 33 answers and 80.0 percent with both.
 
 ## Reproduce
 

@@ -102,6 +102,27 @@ Pipeline with v3 (`--short --merge --serial --hits 2 --fps 4 --max-seconds 40 --
 
 Known weakness: on the eight-person clip people are only about 70 px tall and the model says glasses for 28 of 44 of them (v2 said 18 of 38). That is not believable, glasses cannot be seen at that size. The threshold step is therefore skipped on crops under 100 px tall (`VLM_THR_MIN_H`), but the model's own answer is still unreliable there. Treat glasses and hat as valid only for people close enough to the camera.
 
+## Tried and rejected: colours from the fast path
+Sending the fast path's two colour words as the start of the VLM's answer cuts a call from six generated words to four (747 to 667 ms on a cloud CPU) and leaves glasses, bag, hat and coat level on 1112 PA-100K crops. Replayed on the 32 test visits it scored 69.4 against 80.6 for run B alone, with lower colour 28.1 against 59.4. The fast path reads dark blue as black and light trousers as grey under this corridor's light. It is not in the code.
+
+## Pauses and people logged twice
+With `--serial`, detection stops while a VLM call runs. Before this change the whole queue was described in one pause, tracks expired after 1 s without a frame, and everybody was logged again. A store clip with about 5 people produced 18 cards.
+
+* One person is described per pause, then a fresh frame is read.
+* `PersonGate(max_blind=3)`: someone seen in the latest frame keeps the track through a pause of up to 3 s.
+* `MergingGate` compares a new track with the latest look of an old one as well as the first.
+
+Simulated on 8 clips (first 60 s) with calls of 0.75, 0.85 and 1.0 s, against the tracker without pauses. "Missed" counts people seen in at least 6 frames who got no card.
+
+| | Cards | Logged twice | Missed |
+|---|---|---|---|
+| Before | 435 | 258 | 13 |
+| After | 216 | 46 | 22 |
+
+Most of what is left is one crowded street clip (24 logged twice, 17 missed). The matching settings were chosen on these same clips. When several people appear in the same instant the last one waits longer, because a frame is read between people: on the classroom clip in the cloud the longest wait went from 3.5 to 5.9 s in one run and from 3.5 to 2.5 s in another.
+
+On the Pi with run B, the longest classroom wait went from 4.15 to 2.64 s, the store aisle from 11 to 10 records for 6 people, and the 11 minute test video gave the same 33 answers. So the simulated drop in repeats does not carry over fully: the Pi uses the INT8 detector at 320 pixels, which loses people more often. The crowded street clip has not been confirmed on the Pi.
+
 ## Open items
 - Group throughput is bounded by the CPU: a group of N costs about N times 0.85 s, so only the first person is under 1.5 s. Ideas still open: a smaller crop for people far from the camera, and marking glasses and hat as unknown below a minimum crop height.
 - Outerwear has only 579 coat labels. Hoodie and jacket have no labels, so they are never output.

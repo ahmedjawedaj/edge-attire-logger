@@ -50,10 +50,11 @@ to the labels:
 ![Dashboard on our own recording](docs/media/demo_own.gif)
 
 <details>
-<summary>A group in a shop aisle, and a fix in testing for logging the same person many times</summary>
+<summary>A group in a shop aisle, and the fix for logging the same person many times</summary>
 
-When a group arrives, the current code can log the same person several times, because tracking pauses during model calls.
-The fix below is still being tested on the Pi and is not in `main` yet.
+Tracking pauses during a model call, so people in a group could be logged again after every pause. Now only one person is
+described per pause. The picture below is a cloud replay (22 records before, 9 after). On the Pi the gain on this clip is
+small: 11 records before and 10 after, for 6 people. Repeats in groups are not solved yet.
 
 ![Dashboard with five people in a shop aisle](docs/media/demo_store.gif)
 
@@ -81,22 +82,22 @@ the person has left. Edge Attire Logger (EdgeLog in code and docs) makes the mod
 | Path | Time per new person | Notes |
 |---|---|---|
 | Baseline VLM (Qwen3.5-2B, full frame) | 13 to 19 s | the starting point |
-| **VLM path** (0.8B LoRA, 96x192 crop plus head strip) | **0.98 s mean, 1.02 s p95** per call, 1.33 s mean from first seen to posted | 32 of 32 visitors logged, 0 false records, 0 duplicates |
+| **VLM path** (0.8B LoRA, 96x192 crop plus head strip) | **0.99 s mean, 1.03 s p95** per call, 1.34 s mean from first seen to posted | 32 of 32 visits logged, 0 false records, 0 duplicates, 1 extra record for a real person who is not in the labels |
 | Fast path (no VLM, distilled attribute network) | 0.47 s median, 0.67 s max | colour accuracy about 80 percent upper, 75 percent lower on Market-1501 |
 
 Clothing accuracy of the VLM path on an 11 minute test video of eight held-out people, first record per visit:
 
 | Model | Upper | Lower | Outerwear | Bag | Glasses | Overall |
 |---|---|---|---|---|---|---|
-| Original LoRA | 41.2 | 32.4 | 88.2 | 91.2 | 67.6 | 64.1 |
+| Original LoRA | 43.8 | 34.4 | 90.6 | 90.6 | 68.8 | 65.6 |
 | Fine-tuned (run A, 8 dev people) | 50.0 | 56.2 | 96.9 | 100 | 75.0 | 75.6 |
 | **Fine-tuned (run B, 11 dev people)** | 53.1 | 56.2 | 100 | 100 | 90.6 | **80.0** |
 
 **Honest limits.** The target was 90 percent and it was not reached. The score also depends on the exact crop: moving
 the person box by up to 5 percent gives 72 to 77 percent on the same visits, so expect about 74 on a new recording
-([docs/EVIDENCE.md](docs/EVIDENCE.md)). The remaining errors are colour (grey for
-white or blue, pink for red). The test set has eight distinct outfits, so the 95 percent interval is about
-plus or minus 12 points. Development labels were produced by the author and not by independent annotators.
+([docs/EVIDENCE.md](docs/EVIDENCE.md)). Colour causes most errors: grey clothes are
+called white, black or blue in 20 of 29 colour mistakes, and pink is called red. The test set has eight distinct
+outfits, so the 95 percent interval is about plus or minus 12 points. Development labels were produced by the author and not by independent annotators.
 Glasses and hat are unreliable for people shorter than about 70 pixels. Read [docs/RESULTS.md](docs/RESULTS.md)
 before quoting any number.
 
@@ -112,7 +113,7 @@ flowchart LR
     CHEAP --> V1["0.8B LoRA, five words<br/>0.90 s per call"]
     V1 --> V2["Six words, hat and coat<br/>0.97 s"]
     V2 --> V3["Image-only prompt, small head<br/>0.85 s, better recall"]
-    V3 --> TUNE["Camera-style crops,<br/>head strip, recall thresholds<br/>64.1 to 80.0 percent"]
+    V3 --> TUNE["Camera-style crops,<br/>head strip, recall thresholds<br/>65.6 to 80.0 percent"]
 ```
 
 | Stage | What changed | Time per person | What it taught us |
@@ -123,7 +124,7 @@ flowchart LR
 | 4. Fast path | MobileNetV3-small distilled from ResNet-50, no VLM at all | 0.47 s median | Fast, but weak on glasses, no outerwear and colour only about 80 percent. Kept as an alternative. |
 | 5. Small model | Qwen3.5-0.8B with LoRA, five then six one-word answers | 0.90 to 0.97 s per call | A 0.8B model can hold the format and reach one second on four CPU cores. |
 | 6. Recall | Image-only prompt, oversampled rare positives, smaller output head, probability thresholds for glasses, hat and coat | 0.85 s per call | Glasses recall rose from 0.51 to 0.71 at no latency cost. |
-| 7. Real camera crops | Foveated head strip, per-field loss masking, strong augmentation, crops of development people | 0.98 s per call, 1.33 s from first seen to posted | Accuracy on the test video went from 64.1 to 75.6 to 80.0 percent. |
+| 7. Real camera crops | Foveated head strip, per-field loss masking, strong augmentation, crops of development people | 0.99 s per call, 1.34 s from first seen to posted | Accuracy on the test video went from 65.6 to 75.6 to 80.0 percent. |
 
 Problems that cost the most time, and the fixes:
 
@@ -204,7 +205,7 @@ GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for P
 |---|---|---|---|
 | **VLM, run B** | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector | 464 MB and 116 MB | 80.0 overall, 0.99 s per call on a Pi 5 |
 | VLM, run A | Same recipe, fewer development people | 464 MB | 75.6 overall |
-| Original VLM | Same recipe, public data only | 464 MB | 64.1 overall |
+| Original VLM | Same recipe, public data only | 464 MB | 65.6 overall |
 | Attribute network | MobileNetV3-small distilled from ResNet-50, no VLM | 8.7 MB | 0.47 s median per person |
 
 Weights are not stored in Git. Hashes, training details and licence notes for every model are in
