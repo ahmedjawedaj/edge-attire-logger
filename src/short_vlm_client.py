@@ -75,8 +75,46 @@ def parse_answer(text):
     return person, extra
 
 
+# v4 answer: "upper lower X". X is one letter for outerwear, bag, glasses and hat together (5 x 2 x 2 x 2 = 40), so a call
+# decodes three tokens and not six. The order must match training/kaggle_vlm_lora.py run E.
+JOINT_OUTER = ("none", "coat", "hoodie", "jacket", "other")
+JOINT_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZbcdefghijklmno"
+JOINT = {c: (o, b, g, h) for c, (o, b, g, h) in zip(JOINT_LETTERS, (
+    (o, b, g, h) for o in JOINT_OUTER for b in (0, 1) for g in (0, 1) for h in (0, 1)))}
+
+
+def letter_probs(choice):
+    """Probability of each joint letter at the third answer position, normalised over the letters."""
+    content = (choice.get("logprobs") or {}).get("content") or []
+    acc = {}
+    for t in (content[2].get("top_logprobs") or [content[2]]) if len(content) > 2 else []:
+        c = t["token"].strip()
+        if c in JOINT:
+            acc[c] = acc.get(c, 0.0) + math.exp(t["logprob"])
+    total = sum(acc.values())
+    return {c: p / total for c, p in acc.items()} if total else {}
+
+
+def parse_joint(choice, thr=None):
+    """Read the v4 answer. Each attribute is decided on its own probability, summed over all letters that contain it."""
+    words = choice["message"]["content"].split("</think>")[-1].split()
+    if len(words) < 3 or words[2] not in JOINT:
+        return None
+    probs, thr = letter_probs(choice) or {words[2]: 1.0}, thr or {}
+    outer = {o: sum(p for c, p in probs.items() if JOINT[c][0] == o) for o in JOINT_OUTER}
+    worn = max(JOINT_OUTER[1:], key=outer.get)
+    yes = {n: sum(p for c, p in probs.items() if JOINT[c][i]) for i, n in ((1, "bag"), (2, "glasses"), (3, "hat"))}
+    state = lambda n: "present" if yes[n] >= thr.get(n, .5) else "absent"
+    person = {"upper_colour": COLOUR.get(words[0], words[0]), "lower_colour": COLOUR.get(words[1], words[1]),
+              "outerwear": worn if 1 - outer["none"] >= thr.get("coat", .5) else "none",
+              "bag": state("bag"), "glasses": state("glasses")}
+    return person, {"hat": state("hat")}
+
+
 class ShortVLMClient:
-    def __init__(self, server="http://127.0.0.1:8080", size=(128, 256), max_tokens=6, system=SYSTEM, timeout=60, clock=time, thresholds=None, min_thr_height=100, fovea=False):
+    def __init__(self, server="http://127.0.0.1:8080", size=(128, 256), max_tokens=6, system=SYSTEM, timeout=60, clock=time, thresholds=None, min_thr_height=100, fovea=False, joint=False):
+        self.joint = joint
+        max_tokens = 3 if joint else max_tokens
         self.fovea = fovea
         self.url = server.rstrip("/") + "/v1/chat/completions"
         self.size, self.max_tokens, self.timeout, self.clock, self.system = size, max_tokens, timeout, clock, system
@@ -102,19 +140,22 @@ class ShortVLMClient:
                         {"role": "user", "content": [image_part, {"type": "text", "text": "attributes?"}]}]
         body = dict(messages=messages,
                     max_tokens=self.max_tokens, temperature=0, cache_prompt=True,
-                    **({"logprobs": True, "top_logprobs": 6} if self.thr else {}),
+                    **({"logprobs": True, "top_logprobs": 60 if self.joint else 6} if self.thr or self.joint else {}),
                     chat_template_kwargs={"enable_thinking": False})
         try:
             req = urllib.request.Request(self.url, json.dumps(body).encode(), {"Content-Type": "application/json"})
             d = json.loads(urllib.request.urlopen(req, timeout=self.timeout).read())
         except Exception as e:  # network or server error is reported, never raised
             return self._out(jpeg, t0, None, f"request_error: {e}")
-        parsed = parse_answer(d["choices"][0]["message"]["content"].split("</think>")[-1].strip())
+        if self.joint:
+            parsed = parse_joint(d["choices"][0], self.thr if crop_h >= self.min_thr_height else None)
+        else:
+            parsed = parse_answer(d["choices"][0]["message"]["content"].split("</think>")[-1].strip())
         if parsed is None:
             return self._out(jpeg, t0, None, "parse_error: short answer")
         person, extra = parsed
         # Far people (short crops) are too small to see glasses or a hat, so lowering the bar there only adds false positives.
-        if self.thr and crop_h >= self.min_thr_height:
+        if self.thr and not self.joint and crop_h >= self.min_thr_height:
             person, extra = apply_thresholds(person, extra, token_probs(d["choices"][0]), self.thr)
         response = {"choices": [{"message": {"content": json.dumps({"people": [person]})}, "finish_reason": "stop"}],
                     "model": "edgelog-vlm08", "extra": extra}
@@ -143,4 +184,4 @@ def make_short_client(server="http://127.0.0.1:8080"):
     thr = os.environ.get("VLM_THR", "")
     thresholds = None if thr == "off" else parse_thresholds(thr)
     min_h = int(os.environ.get("VLM_THR_MIN_H", "100"))
-    return ShortVLMClient(server, (w, h), system={"v1": SYSTEM_V1, "v3": None}.get(fmt, SYSTEM), thresholds=thresholds, min_thr_height=min_h, fovea=os.environ.get("VLM_FOVEA", "") == "1")
+    return ShortVLMClient(server, (w, h), system={"v1": SYSTEM_V1, "v3": None, "v4": None}.get(fmt, SYSTEM), thresholds=thresholds, min_thr_height=min_h, fovea=os.environ.get("VLM_FOVEA", "") == "1", joint=fmt == "v4")
