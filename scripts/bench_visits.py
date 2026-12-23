@@ -154,6 +154,25 @@ def summarise(rows, draws=10000, seed=0):
                 **{f: pct(np.nanmean(m[:, :, 0, i])) for i, f in enumerate(FIELDS)})
 
 
+def per_value(visits, answers, labels):
+    """{field: {label value: [share of right answers, one per visit]}}. Unknown labels are skipped."""
+    table = {f: defaultdict(list) for f in FIELDS}
+    for v in visits:
+        label, names = labels[(v["person"], v["view"])], [n for n in v["crops"] if n]
+        for f in FIELDS:
+            if names and norm(label[f]) != "unknown":
+                table[f][norm(label[f])].append(np.mean([correct(f, label[f], answers[n][f]) for n in names]))
+    return table
+
+
+def sanity(table):
+    """commonest: score of always giving the commonest label. balanced: every label value counts the same."""
+    share = [max(map(len, t.values())) / sum(map(len, t.values())) for t in table.values()]
+    recall = {f: {k: round(100 * float(np.mean(x))) for k, x in t.items()} for f, t in table.items()}
+    even = [np.mean([np.mean(x) for x in t.values()]) for t in table.values()]
+    return dict(commonest=round(100 * float(np.mean(share)), 1), balanced=round(100 * float(np.mean(even)), 1), recall=recall)
+
+
 def score(args):
     visits = [json.loads(line) for line in (args.out / "visits.jsonl").open()]
     answers = {d["file"]: d["answer"] for d in map(json.loads, (args.out / f"answers_{args.tag}.jsonl").open())}
@@ -163,6 +182,9 @@ def score(args):
     for name, rows in groups.items():
         if rows:
             print(name, json.dumps(summarise(rows)))
+    video = [v for v in visits if v["view"] == "P1E_C1" and v["person"] in VIDEO_PEOPLE]
+    for name, some in (("all new", [v for v in visits if v not in video]), ("all", visits)):
+        print(name, "check", json.dumps(sanity(per_value(some, answers, load_labels()))))
 
 
 def main():
