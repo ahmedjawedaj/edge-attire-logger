@@ -84,7 +84,7 @@ In our own recording the first man is logged as black, black, glasses present, w
 
 In the shop aisle two people are logged twice, with the fix. On the first minute of the same clip the old code gives 22 records and the fixed code 9 on the cloud CPU.
 
-**The Pi shows a much smaller gain.** It uses a smaller INT8 detector and logs 11 records before the fix and 10 after, for 6 people. What the fix does improve on the Pi is waiting: in the classroom clip the last of four people is posted after 2.64 s and not 4.15 s. The 11 minute test video gives the same 33 answers and 80.0 percent with both.
+**The Pi shows a much smaller gain.** It uses a smaller INT8 detector and logs 11 records before the fix and 10 after, for 6 people. It costs time when four people appear at once: the last of them is posted after about 5.0 s and not 4.15 s, see the correction in [RESULTS.md](RESULTS.md). The 11 minute test video gives the same 33 answers and 80.0 percent with both.
 
 ## Reproduce
 
