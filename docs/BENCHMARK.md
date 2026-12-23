@@ -23,6 +23,15 @@ If "unknown" outerwear counts as wrong when something is worn, the last two rows
 The test video scores 80.0 on the Pi and 72.9 here. The model is the same. The crops differ slightly, and
 [EVIDENCE.md](EVIDENCE.md) shows that small box changes move this score between 72 and 77.
 
+## Same crops on the Raspberry Pi 5
+
+Run B answered the same 719 crops on the Pi: **71.1 percent** on all visits and 70.9 on the new ones, so the cloud number
+holds on the board. The two machines gave the same answer in 96 to 100 percent of cases, depending on the attribute.
+
+One call took 0.93 s on average, 95 percent were under 0.94 s and the slowest was 1.07 s. That is one call after the other
+with nothing else running. In the live pipeline the mean is 0.99 s. There was no throttling, the highest temperature read
+at the end was 69.7 C, and the whole system used about 1.3 GB of memory.
+
 ## Where it fails
 
 Counts are crops, four per visit, new visits only.
@@ -43,10 +52,17 @@ Counts are crops, four per visit, new visits only.
 3. Scoring is the same as in [EVALUATION.md](EVALUATION.md). Upper colour is skipped for four labels that say "unknown".
 4. The interval resamples whole outfits, not visits, because four visits in the same clothes are not independent.
 
+## Tried without retraining
+
+- **Calibration.** Shifting the answer probabilities per class, set on other people, gave about 3 points. One outerwear
+  threshold gave +3.6 on outerwear with an interval of -1.3 to +8.1. Not proven, so not in the code.
+- **More looks at the same person.** Averaging the first record with three later crops of the visit, 0.5 to 1.5 s apart,
+  gave +2.5 overall with an interval of -0.3 to +5.0. Not proven either, and it costs three more calls per person.
+
 ## Limits
 
-- **Accuracy only.** It ran on a cloud CPU with the FP32 detector at 640 pixels. The Pi uses the INT8 detector at 320.
-  No speed is reported.
+- **Detector.** The crops were cut on a cloud CPU with the FP32 detector at 640 pixels. The live pipeline on the Pi uses
+  the INT8 detector at 320.
 - **Labels.** `attributes_suite_agreed41_v1.json` (two annotators agree) plus `attributes_previewer_v1.json` (four keys
   added and two replaced by a team member). The two replaced labels matter: with the original ones the Pi result on the
   test video would be 81.9 and not 80.0.

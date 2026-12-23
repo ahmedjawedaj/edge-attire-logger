@@ -1,0 +1,25 @@
+%% Regenerate from the repository root: npx -y -p @mermaid-js/mermaid-cli@11.17.1 mmdc -c docs/diagrams/mermaid.json -b white -s 3 -i docs/diagrams/architecture.mmd -o docs/images/architecture.png
+%%{init: {"flowchart": {"rankSpacing": 62, "subGraphTitleMargin": {"top": 6, "bottom": 14}}, "themeVariables": {"clusterBkg": "#F8FAFC", "clusterBorder": "#94A3B8"}}}%%
+flowchart TB
+    subgraph Capture
+      CAM[Camera / video file] --> FS[frame_source / video_source]
+      FS --> MG[live_motion_gate]
+      MG --> FQ[frame_quality]
+    end
+    subgraph Gate
+      FQ --> DET[gate.onnx_detector<br/>YOLO INT8 320]
+      DET --> PG[person_gate<br/>tracks, hits, best crop]
+      PG --> TM[track_merge<br/>re-found track keeps old id]
+      TM --> RID[gate.reid<br/>appearance store, TTL window]
+    end
+    subgraph Describe
+      RID -- new person --> IC[input_crop<br/>body 96x192 + head strip]
+      IC --> Q[opt_queue<br/>bounded queue]
+      Q --> VC[short_vlm_client]
+      VC --> LS[llama-server<br/>Qwen3.5-0.8B LoRA Q4_K_M]
+    end
+    subgraph Output
+      LS --> RP[record_parser + clothing_schema]
+      RP --> RS[record_sink<br/>records.jsonl]
+      RP --> DB[dashboard]
+    end
