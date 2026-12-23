@@ -121,7 +121,7 @@ Simulated on 8 clips (first 60 s) with calls of 0.75, 0.85 and 1.0 s, against th
 
 Most of what is left is one crowded street clip (24 logged twice, 17 missed). The matching settings were chosen on these same clips. When several people appear in the same instant the last one waits longer, because a frame is read between people: on the classroom clip in the cloud the longest wait went from 3.5 to 5.9 s in one run and from 3.5 to 2.5 s in another.
 
-On the Pi with run B, the longest classroom wait went from 4.15 to 2.64 s, the store aisle from 11 to 10 records for 6 people, and the 11 minute test video gave the same 33 answers. So the simulated drop in repeats does not carry over fully: the Pi uses the INT8 detector at 320 pixels, which loses people more often. The crowded street clip has not been confirmed on the Pi.
+On the Pi with run B, the longest classroom wait went from 4.15 to 2.64 s, the store aisle from 11 to 10 records for 6 people, and the 11 minute test video gave the same 33 answers. So the simulated drop in repeats does not carry over fully: the Pi uses the INT8 detector at 320 pixels, which loses people more often. On the crowded street clip, three runs gave 68 to 79 records before and 57 to 67 after, and the longest wait went from about 5.5 to 4.1 s. Missed people were not counted there.
 
 ## Open items
 - Group throughput is bounded by the CPU: a group of N costs about N times 0.85 s, so only the first person is under 1.5 s. Ideas still open: a smaller crop for people far from the camera, and marking glasses and hat as unknown below a minimum crop height.

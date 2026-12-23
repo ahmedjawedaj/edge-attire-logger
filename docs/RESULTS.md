@@ -49,8 +49,12 @@ person per pause.
 | 11 minute test video, whole | 32 visits | 33 / 33 | 1.28 / 1.27 s | 2.22 / 2.35 s |
 | Classroom | 4 | 4 / 4 | 3.21 / 1.98 s | 4.15 / 2.64 s |
 | Store aisle | 6 | 11 / 10 | 1.24 / 1.24 s | 1.83 / 1.25 s |
+| Busy street, three runs | up to 8 in view | 68 to 79 / 57 to 67 | 1.99 to 2.03 / 1.18 to 1.98 s | 4.85 to 5.84 / 4.04 to 4.14 s |
 
 The test video scores 80.0 both ways, with the same 33 answers. Times are first seen to posted.
+Nothing was dropped in any run. The classroom and store aisle numbers repeated within 0.1 s. On the busy street there are
+still far more records than people, so repeats in crowds are reduced and not solved. That clip has no labels, so missed
+people are not counted.
 
 ## Fast path, no VLM
 
