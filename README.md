@@ -1,13 +1,14 @@
-# EdgeLog
+# Edge Attire Logger
 
-[![CI](https://github.com/ahmedjawedaj/edgelog/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedjawedaj/edgelog/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/ahmedjawedaj/edgelog/actions/workflows/codeql.yml/badge.svg)](https://github.com/ahmedjawedaj/edgelog/actions/workflows/codeql.yml)
-[![Secret scan](https://github.com/ahmedjawedaj/edgelog/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/ahmedjawedaj/edgelog/actions/workflows/secret-scan.yml)
+[![CI](https://github.com/ahmedjawedaj/edge-attire-logger/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedjawedaj/edge-attire-logger/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/ahmedjawedaj/edge-attire-logger/actions/workflows/codeql.yml/badge.svg)](https://github.com/ahmedjawedaj/edge-attire-logger/actions/workflows/codeql.yml)
+[![Secret scan](https://github.com/ahmedjawedaj/edge-attire-logger/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/ahmedjawedaj/edge-attire-logger/actions/workflows/secret-scan.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![Release](https://img.shields.io/github/v/release/ahmedjawedaj/edgelog?include_prereleases)](https://github.com/ahmedjawedaj/edgelog/releases)
+[![Release](https://img.shields.io/github/v/release/ahmedjawedaj/edge-attire-logger?include_prereleases)](https://github.com/ahmedjawedaj/edge-attire-logger/releases)
 
-**Event-triggered person and clothing logging on a Raspberry Pi 5.**
+**Edge AI system that detects people and logs what they wear in about one second on a Raspberry Pi 5.**
+Fine-tuned 0.8B vision-language model, llama.cpp and YOLO, privacy-first with no faces and no cloud.
 A fixed camera watches a doorway. When a new person appears, EdgeLog describes what they are wearing with a
 small vision-language model that runs fully on the device, and posts one structured record. No cloud, no
 faces, no identities.
@@ -20,7 +21,7 @@ faces, no identities.
 
 A camera produces 15 to 30 frames per second. An unmodified 2B parameter vision-language model needs 13 to 19
 seconds per person on a Pi 5. If you send it every frame, the queue grows forever and records arrive long after
-the person has left. EdgeLog makes the model call rare and cheap:
+the person has left. Edge Attire Logger (EdgeLog in code and docs) makes the model call rare and cheap:
 
 1. a **person gate** (INT8 YOLO detector, tracker, re-identification) decides *when* a description is needed,
 2. a **crop** sends only the person to the model, not the full frame,
@@ -71,8 +72,8 @@ second, including what was tried and dropped, is in [docs/PROCESS.md](docs/PROCE
 ## Quick start (any laptop, no GPU, no model download)
 
 ```bash
-git clone https://github.com/ahmedjawedaj/edgelog.git
-cd edgelog
+git clone https://github.com/ahmedjawedaj/edge-attire-logger.git
+cd edge-attire-logger
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-host.txt
 python -m unittest discover -s tests                 # about two minutes

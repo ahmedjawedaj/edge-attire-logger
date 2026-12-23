@@ -1,5 +1,5 @@
 [project]
-name = "edgelog"
+name = "edge-attire-logger"
 version = "1.0.0"
 description = "Event-triggered person clothing logging on a Raspberry Pi 5 with a fine-tuned 0.8B vision-language model"
 readme = "README.md"

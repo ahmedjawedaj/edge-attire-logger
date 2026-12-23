@@ -6,7 +6,7 @@ direction on the right platform, and the evidence is written down.
 ## Set up
 
 ```bash
-git clone https://github.com/ahmedjawedaj/edgelog.git && cd edgelog
+git clone https://github.com/ahmedjawedaj/edge-attire-logger.git && cd edge-attire-logger
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-host.txt ruff==0.9.10
 python tools/install_git_hooks.py        # commit-msg guard, once per clone
