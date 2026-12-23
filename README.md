@@ -31,6 +31,40 @@ There is no JSON generation and no grammar constraint on the Pi. The format is l
 outside the allowed lists is flagged as a schema violation and is never silently repaired
 ([docs/MODEL_OUTPUT.md](docs/MODEL_OUTPUT.md)).
 
+## See it work
+
+![Dashboard while people walk through a doorway](docs/media/demo_door.gif)
+
+The dashboard during the 11 minute test video. Yellow means waiting for the model, green means posted. Each card on
+the right is one record. [MP4](docs/media/demo_door.mp4)
+
+![One person through the system](docs/media/pipeline_steps.png)
+
+**What it gets right and wrong.** The first visit of each test person, model answers from the Raspberry Pi run next
+to the labels:
+
+![Labels against model answers for eight people](docs/media/test_people.png)
+
+**Our own recording**, three people at an office door, never used for training:
+
+![Dashboard on our own recording](docs/media/demo_own.gif)
+
+<details>
+<summary>A group in a shop aisle, and a fix in testing for logging the same person many times</summary>
+
+When a group arrives, the current code can log the same person several times, because tracking pauses during model calls.
+The fix below is still being tested on the Pi and is not in `main` yet.
+
+![Dashboard with five people in a shop aisle](docs/media/demo_store.gif)
+
+![Records before and after the fix](docs/media/duplicate_fix.png)
+
+</details>
+
+Heads are blurred in everything published here. The videos were replayed on a cloud CPU, so the times on screen are not
+Pi times. All 32 test visits, how stable the score is, and what was run where: [docs/EVIDENCE.md](docs/EVIDENCE.md).
+Footage credits: [docs/media/CREDITS.md](docs/media/CREDITS.md).
+
 ## Why this is hard
 
 A camera produces 15 to 30 frames per second. An unmodified 2B parameter vision-language model needs 13 to 19
@@ -47,7 +81,7 @@ the person has left. Edge Attire Logger (EdgeLog in code and docs) makes the mod
 | Path | Time per new person | Notes |
 |---|---|---|
 | Baseline VLM (Qwen3.5-2B, full frame) | 13 to 19 s | the starting point |
-| **VLM path** (0.8B LoRA, 96x192 crop plus head strip) | **0.98 s mean, 1.02 s p95** per call, 1.33 s mean from first seen to posted | 32 of 32 visitors logged, 0 false records, 1 duplicate |
+| **VLM path** (0.8B LoRA, 96x192 crop plus head strip) | **0.98 s mean, 1.02 s p95** per call, 1.33 s mean from first seen to posted | 32 of 32 visitors logged, 0 false records, 0 duplicates |
 | Fast path (no VLM, distilled attribute network) | 0.47 s median, 0.67 s max | colour accuracy about 80 percent upper, 75 percent lower on Market-1501 |
 
 Clothing accuracy of the VLM path on an 11 minute test video of eight held-out people, first record per visit:
@@ -58,7 +92,9 @@ Clothing accuracy of the VLM path on an 11 minute test video of eight held-out p
 | Fine-tuned (run A, 8 dev people) | 50.0 | 56.2 | 96.9 | 100 | 75.0 | 75.6 |
 | **Fine-tuned (run B, 11 dev people)** | 53.1 | 56.2 | 100 | 100 | 90.6 | **80.0** |
 
-**Honest limits.** The target was 90 percent and it was not reached. The remaining errors are colour (grey for
+**Honest limits.** The target was 90 percent and it was not reached. The score also depends on the exact crop: moving
+the person box by up to 5 percent gives 72 to 77 percent on the same visits, so expect about 74 on a new recording
+([docs/EVIDENCE.md](docs/EVIDENCE.md)). The remaining errors are colour (grey for
 white or blue, pink for red). The test set has eight distinct outfits, so the 95 percent interval is about
 plus or minus 12 points. Development labels were produced by the author and not by independent annotators.
 Glasses and hat are unreliable for people shorter than about 70 pixels. Read [docs/RESULTS.md](docs/RESULTS.md)

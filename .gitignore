@@ -40,3 +40,6 @@ __pycache__/
 tools/start_demo/config.env
 tools/start_demo/logs/
 artifacts/task8_lora_colab/outputs/
+
+# Published demo videos
+!docs/media/*.mp4

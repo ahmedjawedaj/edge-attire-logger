@@ -1,6 +1,6 @@
 # Datasets, licences and privacy
 
-No dataset images are stored in this repository. Training and evaluation scripts download from the original
+The only dataset images in this repository are the demo pictures and videos in `docs/media`, with heads blurred and credited in [media/CREDITS.md](media/CREDITS.md). Training and evaluation scripts download from the original
 sources, and the manifests record only paths and hashes.
 
 | Dataset | Used for | Licence | Citation |
