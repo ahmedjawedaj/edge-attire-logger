@@ -1,0 +1,21 @@
+{
+  "theme": "base",
+  "themeCSS": ".edgeLabel rect, .edgeLabel .background { opacity: 1 !important; fill: #ffffff !important; }",
+  "htmlLabels": false,
+  "themeVariables": {
+    "fontFamily": "Arial, Liberation Sans, sans-serif",
+    "fontSize": "18px",
+    "primaryColor": "#eef5ff",
+    "primaryBorderColor": "#7a9ac2",
+    "primaryTextColor": "#1f2933",
+    "lineColor": "#52667e",
+    "edgeLabelBackground": "#ffffff"
+  },
+  "flowchart": {
+    "htmlLabels": false,
+    "nodeSpacing": 30,
+    "rankSpacing": 26,
+    "padding": 8,
+    "wrappingWidth": 420
+  }
+}

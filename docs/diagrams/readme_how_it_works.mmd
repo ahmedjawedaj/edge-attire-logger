@@ -1,0 +1,12 @@
+%% Regenerate from the repository root: npx -y -p @mermaid-js/mermaid-cli@11.17.1 mmdc -c docs/diagrams/mermaid.json -b white -s 3 -i docs/diagrams/readme_how_it_works.mmd -o docs/images/how_it_works.png
+flowchart TB
+    CAM[Camera or video] --> MG[Motion and quality gate]
+    MG --> DET[Person detector<br/>YOLO INT8 320]
+    DET --> TRK[Tracker and merge]
+    TRK --> RID{New person?<br/>re-id store}
+    RID -- already logged --> SKIP[Suppress duplicate]
+    RID -- new --> CROP[Best crop<br/>body plus head strip]
+    CROP --> VLM[llama-server<br/>Qwen3.5-0.8B LoRA Q4_K_M]
+    VLM --> PARSE[Parse and validate]
+    PARSE --> SINK[(records.jsonl)]
+    PARSE --> DASH[Live dashboard]

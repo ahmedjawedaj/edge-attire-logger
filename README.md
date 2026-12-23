@@ -107,16 +107,9 @@ before quoting any number.
 
 ## The journey: from 13 seconds to one
 
-```mermaid
-flowchart LR
-    B0["Baseline<br/>2B model, full frames, free-form JSON<br/>13 to 19 s per person"] --> GATE["Person gate<br/>detector, tracker, re-id<br/>one call per visit"]
-    GATE --> CHEAP["Cheaper call<br/>crop, Q4_K_M, short answers<br/>2B model: 2.5 s per call"]
-    GATE --> FAST["Fast path, no VLM<br/>distilled network<br/>0.47 s, no outerwear"]
-    CHEAP --> V1["0.8B LoRA, five words<br/>0.90 s per call"]
-    V1 --> V2["Six words, hat and coat<br/>0.97 s"]
-    V2 --> V3["Image-only prompt, small head<br/>0.85 s, better recall"]
-    V3 --> TUNE["Camera-style crops,<br/>head strip, recall thresholds<br/>65.6 to 80.0 percent"]
-```
+![Flow chart of the project stages. Baseline 2B model at 13 to 19 s per person, then a person gate with one call per visit, then two branches: a fast path with no VLM at 0.47 s, and a cheaper 2B call at 2.5 s that leads to a 0.8B LoRA model at 0.90 s, six words at 0.97 s, an image-only prompt at 0.85 s, and camera-style crops that raise accuracy from 65.6 to 80.0 percent](docs/images/journey.png)
+
+Diagram source: [docs/diagrams/readme_journey.mmd](docs/diagrams/readme_journey.mmd). The command to regenerate the image is on its first line.
 
 | Stage | What changed | Time per person | What it taught us |
 |---|---|---|---|
@@ -157,19 +150,9 @@ The full engineering log is in [docs/PROCESS.md](docs/PROCESS.md) and the measur
 
 ## How it works
 
-```mermaid
-flowchart LR
-    CAM[Camera or video] --> MG[Motion and quality gate]
-    MG --> DET[Person detector<br/>YOLO INT8 320]
-    DET --> TRK[Tracker and merge]
-    TRK --> RID{New person?<br/>re-id store}
-    RID -- already logged --> SKIP[Suppress duplicate]
-    RID -- new --> CROP[Best crop<br/>body plus head strip]
-    CROP --> VLM[llama-server<br/>Qwen3.5-0.8B LoRA Q4_K_M]
-    VLM --> PARSE[Parse and validate]
-    PARSE --> SINK[(records.jsonl)]
-    PARSE --> DASH[Live dashboard]
-```
+![Flow chart of the pipeline. Camera or video, motion and quality gate, person detector, tracker and merge, then a re-id check. A person already logged is suppressed as a duplicate. A new person goes to best crop, llama-server, parse and validate, then records.jsonl and the live dashboard](docs/images/how_it_works.png)
+
+Diagram source: [docs/diagrams/readme_how_it_works.mmd](docs/diagrams/readme_how_it_works.mmd). The command to regenerate the image is on its first line.
 
 Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The story of how it got from 13 seconds to one
 second, including what was tried and dropped, is in [docs/PROCESS.md](docs/PROCESS.md).
