@@ -93,7 +93,9 @@ Clothing accuracy of the VLM path on an 11 minute test video of eight held-out p
 | Fine-tuned (run A, 8 dev people) | 50.0 | 56.2 | 96.9 | 100 | 75.0 | 75.6 |
 | **Fine-tuned (run B, 11 dev people)** | 53.1 | 56.2 | 100 | 100 | 90.6 | **80.0** |
 
-**Honest limits.** The target was 90 percent and it was not reached. The score also depends on the exact crop: moving
+**Honest limits.** The target was 90 percent and it was not reached. On a larger set of 180 labelled visits, 28 outfits and
+four camera views, the same model scores **71 percent** (95 percent interval 66 to 75), so read the 80.0 as a lucky
+small sample ([docs/BENCHMARK.md](docs/BENCHMARK.md)). The score also depends on the exact crop: moving
 the person box by up to 5 percent gives 72 to 77 percent on the same visits, so expect about 74 on a new recording
 ([docs/EVIDENCE.md](docs/EVIDENCE.md)). Colour causes most errors: grey clothes are
 called white, black or blue in 20 of 29 colour mistakes, and pink is called red. The test set has eight distinct

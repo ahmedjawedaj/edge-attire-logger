@@ -31,7 +31,9 @@ Run B draws 2.9 W on average over the video, about 59 J per record. Most of that
 
 ### How far to trust the 80.0
 
-- **Expect about 74 on a new recording.** With every box edge moved by up to 5 percent, run B scores 71.9 to 76.9,
+- **71.1 on a larger set.** On 180 labelled visits with 28 outfits and four camera views, run B scores 71.1, interval 66
+  to 75. See [BENCHMARK.md](BENCHMARK.md).
+- **Expect about 74 on a new recording of the same people.** With every box edge moved by up to 5 percent, run B scores 71.9 to 76.9,
   74.3 on average ([EVIDENCE.md](EVIDENCE.md)).
 - **76.9 with strict outerwear.** In 5 of the 8 visits with a coat or jacket the model said unknown, which the
   scoring rule accepts.
