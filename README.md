@@ -13,9 +13,23 @@ A fixed camera watches a doorway. When a new person appears, EdgeLog describes w
 small vision-language model that runs fully on the device, and posts one structured record. No cloud, no
 faces, no identities.
 
-```json
-{"person": "P1", "upper": "grey", "lower": "black", "outerwear": "none", "bag": "absent", "glasses": "absent"}
+The model itself answers with six one-word tokens separated by spaces: upper colour, lower colour, outerwear, bag,
+glasses, hat.
+
+```text
+grey black none no no no
 ```
+
+The client turns that into a validated record (simplified here, the sink adds ids and timestamps). The person
+index comes from the tracker, not from the model:
+
+```json
+{"person_index": 0, "attributes": {"upper_colour": "grey", "lower_colour": "black", "outerwear": "none", "bag": "absent", "glasses": "absent"}}
+```
+
+There is no JSON generation and no grammar constraint on the Pi. The format is learned in fine-tuning. Any word
+outside the allowed lists is flagged as a schema violation and is never silently repaired
+([docs/MODEL_OUTPUT.md](docs/MODEL_OUTPUT.md)).
 
 ## Why this is hard
 
@@ -51,6 +65,56 @@ Glasses and hat are unreliable for people shorter than about 70 pixels. Read [do
 before quoting any number.
 
 ![Accuracy per model and latency per path on a Raspberry Pi 5](docs/images/results.png)
+
+## The journey: from 13 seconds to one
+
+```mermaid
+flowchart LR
+    B0["Baseline<br/>2B model, full frames, free-form JSON<br/>13 to 19 s per person"] --> GATE["Person gate<br/>detector, tracker, re-id<br/>one call per visit"]
+    GATE --> CHEAP["Cheaper call<br/>crop, Q4_K_M, short answers<br/>2B model: 2.5 s per call"]
+    GATE --> FAST["Fast path, no VLM<br/>distilled network<br/>0.47 s, no outerwear"]
+    CHEAP --> V1["0.8B LoRA, five words<br/>0.90 s per call"]
+    V1 --> V2["Six words, hat and coat<br/>0.97 s"]
+    V2 --> V3["Image-only prompt, small head<br/>0.85 s, better recall"]
+    V3 --> TUNE["Camera-style crops,<br/>head strip, recall thresholds<br/>64.1 to 80.0 percent"]
+```
+
+| Stage | What changed | Time per person | What it taught us |
+|---|---|---|---|
+| 1. Baseline | Qwen3.5-2B, full frames, free-form JSON, no prompt cache | 13 to 19 s | The queue grows without bound when the model is slower than people arrive. |
+| 2. Person gate | YOLO detector, tracker and re-identification decide when to call the model, one call per visit | calls become rare | Empty scenes cost nothing and overload becomes a counted event, not a backlog. |
+| 3. Cheaper call | Send the person crop, quantise to Q4_K_M with a Q8_0 projector, pin llama.cpp, short answers | 2.5 s per call on the 2B model | Image tokens and decode dominate the cost. |
+| 4. Fast path | MobileNetV3-small distilled from ResNet-50, no VLM at all | 0.47 s median | Fast, but weak on glasses, no outerwear and colour only about 80 percent. Kept as an alternative. |
+| 5. Small model | Qwen3.5-0.8B with LoRA, five then six one-word answers | 0.90 to 0.97 s per call | A 0.8B model can hold the format and reach one second on four CPU cores. |
+| 6. Recall | Image-only prompt, oversampled rare positives, smaller output head, probability thresholds for glasses, hat and coat | 0.85 s per call | Glasses recall rose from 0.51 to 0.71 at no latency cost. |
+| 7. Real camera crops | Foveated head strip, per-field loss masking, strong augmentation, crops of development people | 0.98 s per call, 1.33 s from first seen to posted | Accuracy on the test video went from 64.1 to 75.6 to 80.0 percent. |
+
+Problems that cost the most time, and the fixes:
+
+- **Memory.** The server grew to 6 GB and was killed after about 120 images. Two flags, `-cram 256 -ctxcp 4`,
+  keep it flat at 1.6 GB.
+- **Power and heat.** An under-voltage crash was fixed with the official 27 W supply. Throttling fell from 98 to
+  0 percent after the cooler pads were re-seated and the case lid taken off.
+- **Quantisation.** Dynamic INT8 broke the attribute network, so that model ships in FP32, while the YOLO detector
+  runs INT8 at 320 pixels.
+- **Wrong labels from augmentation.** Cropping to the upper body while keeping the lower colour label taught the
+  model to say "not visible". Loss is now masked per field.
+- **Rejected options.** A zero-shot CLIP teacher, SmolVLM (its fixed 512 pixel input made the vision step slower)
+  and larger crops (0.2 s more with no colour gain).
+
+### Where we are now
+
+- **Working:** one new person is described in about one second on a Raspberry Pi 5, fully on the device. On the
+  11 minute test video 32 of 32 visits were logged with no false records.
+- **Accuracy:** 80.0 percent overall on eight held-out people. The 90 percent target was not reached. Colour is
+  the main gap (upper 53, lower 56 percent) while outerwear and bag reach 100 and glasses 90.6.
+- **Limits:** one person at a time. A group of N people takes about N times 0.9 s because there is one decode
+  slot on four cores. Glasses and hat are unreliable below about 70 pixels of person height.
+- **Not done yet:** more labelled colour data, white balance normalisation, combining the first two or three crops
+  of a visit, and a smaller crop for people far from the camera. None of these has been tried.
+
+The full engineering log is in [docs/PROCESS.md](docs/PROCESS.md) and the measurements are in
+[docs/VLM_PATH.md](docs/VLM_PATH.md), [docs/FAST_PATH.md](docs/FAST_PATH.md) and [docs/RESULTS.md](docs/RESULTS.md).
 
 ## How it works
 
