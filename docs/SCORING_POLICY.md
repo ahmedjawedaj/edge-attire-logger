@@ -298,7 +298,7 @@ P(X <= k | rate * hours) = 0.05 (k = 0 gives rate = -ln(0.05)/hours ~ 2.9957/hou
 ```
 
 with its assumptions (independent errors, uniform exposure over the observed footage) and
-`upper_bound_below_threshold` against the teacher's 2 per footage hour. `acceptance.certified` is **false**
+`upper_bound_below_threshold` against the benchmark's 2 per footage hour. `acceptance.certified` is **false**
 whenever the policy is candidate, the labels are unofficial, the exposure is partial, the run is incomplete
 or censored, ambiguous records make the counts a lower bound, or the stream is unannotated — and the reasons
 are listed. The evaluator never writes "pass" or "accepted". Where no count or no exposure exists, the bound

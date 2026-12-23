@@ -1,4 +1,4 @@
-"""Run-level performance metrics from a results folder (spec section 8).
+"""Run-level performance metrics from a results folder.
 
 summarize(run_dir) reads run_manifest.json, jobs.jsonl, records.jsonl, telemetry.csv and writes:
   metrics_summary.csv   one row in the exact templates/metrics_summary.header.csv format

@@ -2,7 +2,7 @@
 
 Not a scheduler and not a pause: on a healthy Pi it never fires, so it changes no measurement.
 A fired fault makes the caller stop the client and llama-server and mark the run
-`terminated: <reason>` (spec section 5, resource-limit handling).
+`terminated: <reason>`.
 
 Faults (thresholds are recorded in the run manifest):
   thermal_fault  temperature >= THERMAL_C continuously for THERMAL_HOLD_S seconds

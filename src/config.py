@@ -1,4 +1,4 @@
-"""Load and validate run configs; enforce the B0 baseline (spec section 5, Gate B item 5).
+"""Load and validate run configs; enforce the B0 baseline.
 
 load_config() accepts only the keys listed in ALLOWED_KEYS, so a new optimization knob cannot be added
 silently. validate_b0() rejects every pre-applied optimization under a B0 config id. validate_launch()

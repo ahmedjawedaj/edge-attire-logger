@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""S0 image smoke-test client for llama-server (spec §5, Gate A).
+"""S0 image smoke-test client for llama-server.
 
 Sends the --describe-images with a free-description prompt and the --people-images with the B0
 people prompt (either list may be empty), then repeats request 1 twice with a short output cap to

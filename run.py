@@ -8,7 +8,7 @@ It detects the platform (src/platform_runtime.py). On the Pi (vcgencmd present) 
 build of llama-server, ~/models, 4 threads, and runs telemetry alongside. On Windows it uses the
 Windows build, D:\\EdgeLog_models\\gguf and 16 threads; on macOS or Linux it uses that host's own
 llama.cpp build (CPU unless another backend is asked for) and ~/EdgeLog_models/gguf. Every non-Pi run
-is labelled a host diagnostic: host timings are not Pi evidence (spec section 2.1).
+is labelled a host diagnostic: host timings are not Pi evidence.
 Use --platform/--backend/--server-bin/--model-dir to override the detected defaults.
 
 Every run writes results/<run_id>/ with run_manifest.json, the launch command, server log,
@@ -516,7 +516,7 @@ def load_stream_for_run(stream_path):
 
 
 def cmd_baseline(args):
-    """B0 run: replay a stream manifest through the fixed-interval scheduler (spec section 5, Gate B)."""
+    """B0 run: replay a stream manifest through the fixed-interval scheduler."""
     import config
     import runtime
     from baseline_scheduler import BaselineScheduler

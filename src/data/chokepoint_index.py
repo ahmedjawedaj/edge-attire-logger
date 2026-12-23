@@ -1,4 +1,4 @@
-"""Candidate passages from the ChokePoint ground truth (spec section 6.1, step 2).
+"""Candidate passages from the ChokePoint ground truth.
 
 The ground truth labels only the nearest face per frame (subject id + eye positions). A passage is a run
 of labelled frames of one subject in one recording with no gap longer than GAP_FRAMES. These are

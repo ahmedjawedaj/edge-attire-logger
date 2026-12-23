@@ -1,4 +1,4 @@
-"""Write jobs and posted records to disk (spec section 7: raw JSONL; post time = completed, synced write).
+"""Write jobs and posted records to disk (raw JSONL; post time = completed, synced write).
 
 jobs.jsonl     one line per description job (timestamps, stage costs, parse status, error)
 records.jsonl  one line per returned person, every duplicate kept; only from parseable output

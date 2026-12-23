@@ -1,4 +1,4 @@
-"""Extract and check the people JSON in a raw model answer (spec section 5: parsing is not correction).
+"""Extract and check the people JSON in a raw model answer (parsing is not correction).
 
 parse_people() only extracts the JSON payload after the thinking block; check_schema() reports every
 value that breaks templates/description_schema.json. Nothing is ever repaired: "gray", "black, white"

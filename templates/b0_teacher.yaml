@@ -1,6 +1,6 @@
 # INTERFACE TEMPLATE - developer must implement the loader/validator and resolve nulls.
 # Not a launchable implementation or a measured/validated Pi configuration.
-# T-REQ = prescribed teacher baseline; TEAM = selected value/interface choice.
+# T-REQ = required by the benchmark baseline; TEAM = selected value/interface choice.
 config_id: B0_teacher
 status: template_not_validated_on_pi
 assignment: EDGELOG
@@ -12,7 +12,7 @@ platform:
   deployed_inference_location: pi   # T-REQ
 
 model:
-  family: Qwen3.5                   # TEAM adoption of teacher recommendation
+  family: Qwen3.5                   # TEAM adoption of the recommended value
   source_repository: Qwen/Qwen3.5-2B
   source_revision: null             # developer must fill actual immutable revision
   language_size: 2B                 # T-REQ baseline
@@ -48,7 +48,7 @@ source:
   replay_speed: 1.0                 # T-REQ for latency/drop reporting
   source_sampled_fps: null           # document independently from description interval
   frame_mode: full_frame            # T-REQ
-  description_interval_seconds: 30 # TEAM adopts teacher's example; fixed schedule
+  description_interval_seconds: 30 # TEAM adopts the suggested example; fixed schedule
   source_resolution: null           # record actual baseline reference resolution
   preprocessing: model_runtime_defaults
   person_or_doorway_crop: false      # T-REQ B0

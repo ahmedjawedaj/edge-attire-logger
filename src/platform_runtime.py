@@ -1,6 +1,6 @@
 """Which llama-server build, model directory and evidence scope this machine may use (IF-08).
 
-The Pi is the only platform that produces official timing/power evidence (spec section 2.1); every other
+The Pi is the only platform that produces official timing/power evidence; every other
 host is a diagnostic. Four platforms are distinguished instead of assuming "not a Pi" means a Windows
 .exe with CUDA:
 
@@ -76,8 +76,8 @@ BACKEND_REFUSALS = {
                  "Use --backend cpu, or --backend metal with a Metal build.",
     (LINUX, METAL): "Metal is macOS only. Use --backend cpu, or --backend cuda with a CUDA build.",
     (PC, METAL): "Metal is macOS only. Use --backend cpu, or --backend cuda with a CUDA build.",
-    (PI, METAL): "The Pi baseline runtime is the CPU backend (spec section 4.2).",
-    (PI, CUDA): "The Pi baseline runtime is the CPU backend (spec section 4.2).",
+    (PI, METAL): "The Pi baseline runtime is the CPU backend.",
+    (PI, CUDA): "The Pi baseline runtime is the CPU backend.",
 }
 
 

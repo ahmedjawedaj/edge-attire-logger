@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pi telemetry collector, run alongside any smoke/baseline run (spec §8).
+"""Pi telemetry collector, run alongside any smoke/baseline run.
 
 Every interval it records temperature, throttle flags, ARM clock, fan speed, PMIC rail power,
 system memory/swap and the RSS of watched processes. Writes:

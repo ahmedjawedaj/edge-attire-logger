@@ -1,4 +1,4 @@
-"""Compose replay streams from ChokePoint passages (spec section 6.1).
+"""Compose replay streams from ChokePoint passages.
 
 One stream = one portal/direction + one fixed camera, test-split subjects only. Passages are separated by
 empty-doorway gaps (that recording's own background frames, looped forward/backward), so the arrival rate is

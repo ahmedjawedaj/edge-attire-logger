@@ -1,4 +1,4 @@
-"""B0 fixed-interval scheduler (spec sections 5, 6.2): full frame every `interval_s` of stream time,
+"""B0 fixed-interval scheduler: full frame every `interval_s` of stream time,
 unbounded FIFO, one worker, no drops, no gating.
 
 The source loop runs in the caller's thread and never blocks on the model; a single worker thread sends

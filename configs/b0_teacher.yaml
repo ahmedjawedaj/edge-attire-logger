@@ -1,7 +1,7 @@
-# B0 - the specification's prescribed unoptimized baseline (A2_DEV_SPEC.md section 5, teacher PDF p. 9).
+# B0 - the specification's prescribed unoptimized baseline (A2_DEV_SPEC.md section 5).
 # Resolved from templates/b0_teacher.yaml. Validated by `python run.py validate-config configs/b0_teacher.yaml`;
 # any optimization (crop, detector, cache, queue bound, quantization, sampling change, ...) is rejected under a B0 id.
-# T-REQ = prescribed by the teacher; TEAM = our documented choice (docs/decisions.md).
+# T-REQ = required by the benchmark; TEAM = our documented choice (docs/decisions.md).
 config_id: B0_teacher
 status: validated_on_pi            # bridge run results/s0_20261019_181355
 assignment: EDGELOG
@@ -15,7 +15,7 @@ platform:
   power_supply: official_27w        # TEAM D8d
 
 model:
-  family: Qwen3.5                   # TEAM adoption of teacher recommendation
+  family: Qwen3.5                   # TEAM adoption of the recommended value
   source_repository: Qwen/Qwen3.5-2B
   source_revision: 15852e8c16360a2fea060d615a32b45270f8a8fc
   language_size: 2B                 # T-REQ
@@ -63,7 +63,7 @@ source:
   replay_speed: 1.0                 # T-REQ for latency/drop reporting; other speeds are labelled non_1x
   source_sampled_fps: 30
   frame_mode: full_frame            # T-REQ
-  description_interval_seconds: 30  # TEAM adopts teacher's example
+  description_interval_seconds: 30  # TEAM adopts the suggested example
   source_resolution: 800x600        # reference resolution (ChokePoint native, camera 800x600 MJPEG)
   preprocessing: model_runtime_defaults
   person_or_doorway_crop: false     # T-REQ B0

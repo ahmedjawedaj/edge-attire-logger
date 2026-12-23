@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pi environment inventory -> manifests/environment.json (spec §3).
+"""Pi environment inventory -> manifests/environment.json.
 
 Records board, RAM, kernel, OS, CPU governor/clock, storage, swap, boot target,
 camera devices, fan state and the pinned llama.cpp build. Run on the Pi.

@@ -47,7 +47,7 @@ Raw archives and frames stay outside Git (`D:\EdgeLog_data\chokepoint\`, Pi `~/d
 
 ## Consequences
 
-1. **Streams must be composed** (spec §6.1): played straight, a sequence has an arrival every ~3 s, far above any
+1. **Streams must be composed**: played straight, a sequence has an arrival every ~3 s, far above any
    realistic doorway. Composed streams insert empty-doorway stretches (from the background frames) to set the
    arrival rate, and add A→A / A→B→A repeats.
 2. **Expected B0 recall is low**: people are visible for a few seconds and B0 samples every 30 s.

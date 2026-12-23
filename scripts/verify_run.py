@@ -4,7 +4,7 @@
     python scripts/verify_run.py results/<run_id>
 
 Writes <run>/verification.json and prints a short report. Two different claims are reported, because
-they are not the same proof (spec section 7):
+they are not the same proof:
 
 * `cache_off_verified` - the **complete six-control proof**: launch flags, per-request cache_prompt=false,
   cache_n=0, cached_tokens=0, every prompt token reprocessed, **and** identical repeats reprocessing the

@@ -37,8 +37,9 @@ Cropped training images kept the lower label, which taught the model to
 answer "not visible". The loss is now masked per field.
 ```
 
-Commit as yourself. Commits must not credit an AI assistant as author or co-author, see
-[AGENTS.md](AGENTS.md). Using an assistant to write code is fine, you stay responsible for it.
+Commit as yourself. The `commit-attribution` check rejects commits that credit an AI assistant as author or
+co-author (policy in `tools/attribution_policy.py`, local hook via `python tools/install_git_hooks.py`). Using an
+assistant to write code is fine, you stay responsible for it.
 
 ## Standards for changes
 

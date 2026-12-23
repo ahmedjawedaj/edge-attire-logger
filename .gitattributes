@@ -4,7 +4,7 @@
 # Windows-only script keeps CRLF.
 *.ps1 text eol=crlf
 
-# Never touch these bytes (teacher PDFs must stay byte-identical; spec section 1).
+# Never touch these bytes (binary files must stay byte-identical).
 *.pdf binary
 *.jpg binary
 *.jpeg binary
