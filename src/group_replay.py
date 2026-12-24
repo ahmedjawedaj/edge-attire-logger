@@ -65,9 +65,11 @@ def describe(client, sink, job, jpeg, looks=None):
                 first_seen_to_post_s=posted-job["first_seen"] if status == "ok" else None)
 
 
-def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0.):
+def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0., crowd=0):
     """second_look > 0 describes each person once more, that many seconds after the first crop, and logs the combined answer
-    as a "refined" event. It runs only while one or two people are in view and all of them already have a first answer."""
+    as a "refined" event. It runs only while one or two people are in view and all of them already have a first answer.
+    crowd > 0, with serial: from this many people in view, detection goes on while the model runs. Answers get slower, but in
+    a pause people walk behind each other and are missed or logged twice."""
     from contextlib import closing
     if second_look and not (serial and hasattr(client, "combine")):
         raise ValueError("a second look needs serial mode and a client that can combine two answers")
@@ -94,6 +96,9 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
 
         future = None
 
+        def pausing():
+            return serial and not (crowd and len(gate.visible) >= crowd)
+
         def work():
             # Drain the queue back to back. A describe step can take a few ms, waiting for the next frame
             # between people would add a whole frame period for each person who appears in the same frame.
@@ -107,7 +112,7 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                     log("dispatch", job_id=job["job_id"], depth=depth)
                 log("result", **describe(client, sink, job, event.detection.crop, looks))
                 settled.add(event.track_id)
-                if serial:
+                if pausing():
                     return  # look at a fresh frame before the next person, or a queue would blind the tracker
 
         def look_again(frame, detections):
@@ -149,7 +154,7 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                 future = worker.submit(work)
 
         for frame in source:
-            if not serial:
+            if not pausing():
                 dispatch()
             start = time.monotonic()
             jpeg = frame.read()
@@ -175,12 +180,12 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
             dispatch()
             if dashboard is not None:
                 dashboard.preview(jpeg, gate.visible, getattr(gate, "merged", 0))
-            if serial and future is not None:
+            if pausing() and future is not None:
                 # Do not detect while the describe worker runs, they share the same cores. Waiting here and not
                 # after the next frame is read means that frame is fresh.
                 future.result()
                 future = None
-            elif second_look:
+            elif second_look and future is None:
                 look_again(frame, detections)
         while True:
             if future is not None:

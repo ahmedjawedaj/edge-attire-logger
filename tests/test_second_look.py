@@ -68,6 +68,13 @@ class SecondLook(unittest.TestCase):
         events, n = play([crowd] * 9)
         self.assertEqual((n, [e for e in events if e["kind"] == "refined"]), (3, []))
 
+    def test_crowd_mode_logs_everybody_once(self):
+        crowd = [person(x, b"near") for x in (0, 60, 120)]
+        with tempfile.TemporaryDirectory() as td:
+            client = FakeClient(joint=True, thresholds={"glasses": .2})
+            n = run(Source(9), lambda jpeg: crowd, PersonGate(max_wait=1e12), client, Path(td) / "out", {}, serial=True, second_look=.5, crowd=3)
+            self.assertEqual(n, 3)
+
     def test_no_second_look_when_it_is_too_late(self):
         crowd = [person(x, b"near") for x in (0, 60, 120)]
         self.assertFalse([e for e in play([crowd] * 18 + [crowd[:1]] * 4)[0] if e["kind"] == "refined"])

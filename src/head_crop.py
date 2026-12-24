@@ -43,6 +43,7 @@ class HeadLocator:
         import onnxruntime as ort
         o = ort.SessionOptions()
         o.intra_op_num_threads, o.inter_op_num_threads = threads, 1
+        o.add_session_config_entry("session.intra_op.allow_spinning", "0")  # leave the cores to the VLM
         self.model = ort.InferenceSession(str(path), o, providers=["CPUExecutionProvider"])
         self.name, self.size = self.model.get_inputs()[0].name, self.model.get_inputs()[0].shape[-1]
 
