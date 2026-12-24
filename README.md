@@ -40,8 +40,10 @@ the right is one record. [MP4](docs/media/demo_door.mp4)
 
 ![One person through the system](docs/media/pipeline_steps.png)
 
-**What it gets right and wrong.** The first visit of each test person, model answers from the Raspberry Pi run next
-to the labels:
+The demo and this picture were made with run B, which answered in six words. Run H uses the same steps and three tokens.
+
+**What it gets right and wrong.** The first visit of each test person, answers of run H on the Raspberry Pi next to the
+labels. 33 of 40 match, and all 32 visits are listed in [docs/EVIDENCE.md](docs/EVIDENCE.md):
 
 ![Labels against model answers for eight people](docs/media/test_people.png)
 
