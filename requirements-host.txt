@@ -3,7 +3,7 @@ PyYAML==6.0.3
 Pillow==13.0.0
 # Needed by the tracker, merge and colour tests. Also used by the live gate.
 numpy>=2.4.6,<2.5
-opencv-python-headless>=4.9,<4.12
+opencv-python-headless>=5.1.0.95,<5.2
 # Optional on the Pi and for real detection:
 # onnxruntime
 # ultralytics  # only for scripts/fetch_yolo_onnx.py export
