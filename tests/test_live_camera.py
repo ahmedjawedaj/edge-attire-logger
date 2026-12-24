@@ -1,8 +1,7 @@
 """The camera source must always hand out the newest picture, also after the consumer was busy."""
 import threading
 import time
-import unittest
-from unittest import mock
+import unittest.mock
 
 import numpy as np
 
@@ -38,7 +37,7 @@ def value(frame):
 
 class LiveCameraTest(unittest.TestCase):
     def run_source(self, cap, **kw):
-        with mock.patch.object(video_source.cv2, "VideoCapture", return_value=cap):
+        with unittest.mock.patch.object(video_source.cv2, "VideoCapture", return_value=cap):
             yield from video_source.LiveCamera("0", **kw)
 
     def test_after_a_pause_the_picture_is_new(self):
