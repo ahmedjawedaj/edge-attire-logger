@@ -13,6 +13,34 @@ A fixed camera watches a doorway. When a new person appears, EdgeLog describes w
 small vision-language model that runs fully on the device, and posts one structured record. No cloud, no
 faces, no identities.
 
+![Four results of V14 on a Raspberry Pi 5. 32 of 32 visits logged, 81.9 percent of answers match the label, 1.09 s median from first seen to record, 2.7 W board power](docs/images/numbers_v14.png)
+
+[Download the models](https://drive.google.com/drive/folders/1Oihcti42nMce3-lQW1PbLq86K2rKmCFv) ·
+[Models, training and data](#models-training-and-data) ·
+[Every test visit](docs/EVIDENCE.md) ·
+[All results](docs/RESULTS.md) ·
+[Quick start](#quick-start-any-laptop-no-gpu-no-model-download)
+
+**Eight people it was tested on.** The first visit of each one. 33 of 40 answers match the label, and the 7 that do not are
+marked in amber with both words:
+
+![Photo cards of the eight test people with the answers of the model. Two people have all five answers right, five have one mistake and one has two](docs/media/people_v14.jpg)
+
+Four of the seven are trouser colours, two are shades of a top (pink called red, grey called black) and one is a hoodie that is
+not there. The labels were not changed to hide any of them. All 32 visits are in [docs/EVIDENCE.md](docs/EVIDENCE.md).
+
+| Version | Model | Answers right, 32 visits | First seen to record, median | Power |
+|---|---|---|---|---|
+| **V14** (run H, on `main`) | Qwen3.5-0.8B with LoRA | **81.9** | 1.09 s | 2.72 W |
+| V13 (run F) | Qwen3.5-0.8B with LoRA | 72.5 | 1.10 s | 2.76 W |
+| V10 | Qwen3.5-2B, older line, not in this repository | 86.3 | not compared here | not compared here |
+
+V10 scores higher on the same labels. Its crop size and quantisation were chosen on crops of these same eight people, so the figure may be
+optimistic ([docs/RESULTS.md](docs/RESULTS.md)). In four crowded clips with 98 people, the looks check raised the people logged
+from 58 to 72 and cut repeats from 20 to 16.
+
+## What the model writes
+
 The model itself answers with three tokens: upper colour, lower colour, and one letter that stands for outerwear, bag,
 glasses and hat together. There are 40 letters, one per combination.
 
@@ -41,11 +69,6 @@ the right is one record. [MP4](docs/media/demo_door.mp4)
 ![One person through the system](docs/media/pipeline_steps.png)
 
 The demo and this picture were made with run B, which answered in six words. Run H uses the same steps and three tokens.
-
-**What it gets right and wrong.** The first visit of each test person, answers of run H on the Raspberry Pi next to the
-labels. 33 of 40 match, and all 32 visits are listed in [docs/EVIDENCE.md](docs/EVIDENCE.md):
-
-![Labels against model answers for eight people](docs/media/test_people.png)
 
 **Our own recording**, three people at an office door, never used for training:
 
@@ -216,7 +239,14 @@ python -m scripts.video_run clip.mp4 detector.onnx out/run --short --serial --lo
 The model files are in a [public Drive folder](https://drive.google.com/drive/folders/1Oihcti42nMce3-lQW1PbLq86K2rKmCFv), for research use only. See [docs/MODELS.md](docs/MODELS.md) for the list and hashes and [docs/REPRODUCE.md](docs/REPRODUCE.md) for the training and
 GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for Pi, Mac, Linux and Windows setup.
 
-## Models
+## Models, training and data
+
+| What | Where | Who can open it |
+|---|---|---|
+| Models of runs F and H (V13 and V14), vision projector, LoRA adapters, checksums | [Google Drive folder](https://drive.google.com/drive/folders/1Oihcti42nMce3-lQW1PbLq86K2rKmCFv) | Anyone, for research use only |
+| Training notebook on Kaggle | [Kaggle notebook](https://www.kaggle.com/code/ahmedjawed/notebookbda2a2b89e) | Invited people only, because its input data has pictures of people |
+| Training code | [`training/`](training/) and [docs/REPRODUCE.md](docs/REPRODUCE.md) | Anyone |
+| Datasets, licences and citations | [docs/DATASETS.md](docs/DATASETS.md) | Anyone, the datasets are not copied here |
 
 | Model | What it is | Size | Result |
 |---|---|---|---|
@@ -227,9 +257,7 @@ GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for P
 | Original VLM | Same recipe, public data only | 464 MB | 65.6 on the test video |
 | Attribute network | MobileNetV3-small distilled from ResNet-50, no VLM | 8.7 MB | 0.47 s median per person |
 
-Weights are not stored in Git. **Download:** [Google Drive folder](https://drive.google.com/drive/folders/1Oihcti42nMce3-lQW1PbLq86K2rKmCFv) with the models of runs F and H,
-the vision projector, the LoRA adapters, a README and checksums. The training data is for research use only, so the weights are
-too. Hashes, training details and licence notes for every model are in
+Weights are not stored in Git. The training data is for research use only, so the weights are too. Hashes, training details and licence notes for every model are in
 [docs/MODELS.md](docs/MODELS.md).
 
 ## Notebooks and training
