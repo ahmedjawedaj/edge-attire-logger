@@ -31,7 +31,11 @@ python training/build_vlm_labels_v2.py        # builds the short-answer label se
 python training/build_vlm_script.py           # writes the Kaggle training script
 ```
 
-Settings: rank 16, alpha 32, language layers only, six single-word outputs, per-field loss masking, strong
+Run F adds one notebook cell, [`training/kaggle_run_f_cell.py`](../training/kaggle_run_f_cell.py), between the output of
+`build_vlm_script.py` and `main()`. It adds the Fashionpedia crops and the three token answer, and trains in about 48
+minutes. Set `VLM_PROMPT=v4` when serving it.
+
+Settings: rank 16, alpha 32, language layers only, six single-word outputs (runs A and B), per-field loss masking, strong
 crop augmentation, foveated 96x256 input. The notebooks in `notebooks/` convert the adapter and merge it into
 a GGUF.
 

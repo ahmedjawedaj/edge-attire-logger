@@ -8,6 +8,7 @@ sources, and the manifests record only paths and hashes.
 | ChokePoint | Passage video for evaluation | CC BY-NC 4.0, non-commercial research and teaching only | Y. Wong, S. Chen, S. Mau, C. Sanderson, B. C. Lovell, Patch-based Probabilistic Image Quality Assessment for Face Selection and Improved Video-based Face Recognition, IEEE Biometrics Workshop, CVPR Workshops, 2011. Acknowledge NICTA. DOI 10.5281/zenodo.815657 |
 | Market-1501 | Colour and attribute training | Research use, see the dataset page | Zheng et al., Scalable Person Re-identification: A Benchmark, ICCV 2015 |
 | PA-100K | Attribute training | Research use, see the dataset page | Liu et al., HydraPlus-Net, ICCV 2017 |
+| Fashionpedia | Outerwear, bag, glasses and hat training for run F, 9,077 crops. Its validation images are only used for testing | Annotations CC BY 4.0, images under their own licences | Jia et al., Fashionpedia: Ontology, Segmentation, and an Attribute Localization Dataset, ECCV 2020 |
 | Qwen3.5 (0.8B and 2B) | Base models | Apache-2.0 | Qwen team, Hugging Face |
 
 Because ChokePoint is non-commercial, any model trained or scored with it inherits that restriction for

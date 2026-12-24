@@ -13,11 +13,11 @@ A fixed camera watches a doorway. When a new person appears, EdgeLog describes w
 small vision-language model that runs fully on the device, and posts one structured record. No cloud, no
 faces, no identities.
 
-The model itself answers with six one-word tokens separated by spaces: upper colour, lower colour, outerwear, bag,
-glasses, hat.
+The model itself answers with three tokens: upper colour, lower colour, and one letter that stands for outerwear, bag,
+glasses and hat together. There are 40 letters, one per combination.
 
 ```text
-grey black none no no no
+grey black A
 ```
 
 The client turns that into a validated record (simplified here, the sink adds ids and timestamps). The person
@@ -74,7 +74,7 @@ the person has left. Edge Attire Logger (EdgeLog in code and docs) makes the mod
 
 1. a **person gate** (INT8 YOLO detector, tracker, re-identification) decides *when* a description is needed,
 2. a **crop** sends only the person to the model, not the full frame,
-3. a **0.8B model fine-tuned with LoRA** answers in six single-token words instead of free-form JSON,
+3. a **0.8B model fine-tuned with LoRA** answers in three tokens instead of free-form JSON,
 4. a **quantised GGUF build served by llama.cpp** with a pinned prompt cache keeps one call under a second.
 
 ## Results on a Raspberry Pi 5 (8 GB, CPU only)
@@ -82,24 +82,28 @@ the person has left. Edge Attire Logger (EdgeLog in code and docs) makes the mod
 | Path | Time per new person | Notes |
 |---|---|---|
 | Baseline VLM (Qwen3.5-2B, full frame) | 13 to 19 s | the starting point |
-| **VLM path** (0.8B LoRA, 96x192 crop plus head strip) | **0.99 s mean, 1.03 s p95** per call, 1.34 s mean from first seen to posted | 32 of 32 visits logged, 0 false records, 0 duplicates, 1 extra record for a real person who is not in the labels |
+| **VLM path** (0.8B LoRA, 96x192 crop plus head strip) | **0.76 s mean, 0.82 s max** per call, 1.07 s median and 1.94 s max from first seen to posted | 32 of 32 visits logged, 0 false records, 1 repeat, 1 extra record for a real person who is not in the labels |
 | Fast path (no VLM, distilled attribute network) | 0.47 s median, 0.67 s max | colour accuracy about 80 percent upper, 75 percent lower on Market-1501 |
 
-Clothing accuracy of the VLM path on an 11 minute test video of eight held-out people, first record per visit:
+Clothing accuracy on **180 labelled visits, 28 outfits and four camera views**, crops cut with the detector the Pi runs:
 
-| Model | Upper | Lower | Outerwear | Bag | Glasses | Overall |
-|---|---|---|---|---|---|---|
-| Original LoRA | 43.8 | 34.4 | 90.6 | 90.6 | 68.8 | 65.6 |
-| Fine-tuned (run A, 8 dev people) | 50.0 | 56.2 | 96.9 | 100 | 75.0 | 75.6 |
-| **Fine-tuned (run B, 11 dev people)** | 53.1 | 56.2 | 100 | 100 | 90.6 | **80.0** |
+| Model | Upper | Lower | Outerwear | Bag | Glasses | Overall | Every value counted equally | Pi seconds per call |
+|---|---|---|---|---|---|---|---|---|
+| Always the commonest answer | 31.7 | 40.0 | 86.7 | 100 | 71.1 | 65.9 | | |
+| Run B, the previous model | 43.1 | 66.2 | 78.2 | 97.9 | 65.9 | 70.7 | 70.2 | 0.93 |
+| **Run F** | 79.7 | 69.7 | 90.8 | 96.8 | 62.3 | **79.9** | **73.6** | **0.74** |
 
-**Honest limits.** The target was 90 percent and it was not reached. On a larger set of 180 labelled visits, 28 outfits and
-four camera views, the same model scores **71 percent** (95 percent interval 66 to 75), so read the 80.0 as a lucky
-small sample ([docs/BENCHMARK.md](docs/BENCHMARK.md)). The score also depends on the exact crop: moving
-the person box by up to 5 percent gives 72 to 77 percent on the same visits, so expect about 74 on a new recording
-([docs/EVIDENCE.md](docs/EVIDENCE.md)). Colour causes most errors: grey clothes are
-called white, black or blue in 20 of 29 colour mistakes, and pink is called red. The test set has eight distinct
-outfits, so the 95 percent interval is about plus or minus 12 points. Development labels were produced by the author and not by independent annotators.
+**Honest limits.**
+
+- The target was 90 percent and it was not reached. The 95 percent interval for run F is 75 to 84.
+- On one live pass of the 11 minute test video, with eight of these people, run F scores **72.5** and run B 80.0. Eight
+  outfits are too few to rank models, and the 180 visits say the opposite, but the number is real.
+- The errors on these visits guided the training of run F, so 79.9 is probably a little high.
+- Outerwear is worn by three people, and nobody carries a bag. On 450 other people, photos and not camera footage, run F
+  finds 95 percent of outerwear and 75 percent of bags ([docs/BENCHMARK.md](docs/BENCHMARK.md)).
+- Glasses are missed about half of the time, and the score is below always answering "present". Blue shirts are often called purple or black.
+- Development labels were produced by the author and not by independent annotators.
+
 Glasses and hat are unreliable for people shorter than about 70 pixels. Read [docs/RESULTS.md](docs/RESULTS.md)
 before quoting any number.
 
@@ -119,7 +123,8 @@ Diagram source: [docs/diagrams/readme_journey.mmd](docs/diagrams/readme_journey.
 | 4. Fast path | MobileNetV3-small distilled from ResNet-50, no VLM at all | 0.47 s median | Fast, but weak on glasses, no outerwear and colour only about 80 percent. Kept as an alternative. |
 | 5. Small model | Qwen3.5-0.8B with LoRA, five then six one-word answers | 0.90 to 0.97 s per call | A 0.8B model can hold the format and reach one second on four CPU cores. |
 | 6. Recall | Image-only prompt, oversampled rare positives, smaller output head, probability thresholds for glasses, hat and coat | 0.85 s per call | Glasses recall rose from 0.51 to 0.71 at no latency cost. |
-| 7. Real camera crops | Foveated head strip, per-field loss masking, strong augmentation, crops of development people | 0.99 s per call, 1.34 s from first seen to posted | Accuracy on the test video went from 65.6 to 75.6 to 80.0 percent. |
+| 7. Real camera crops (run B) | Foveated head strip, per-field loss masking, strong augmentation, crops of development people | 0.99 s per call, 1.34 s from first seen to posted | Accuracy on the test video went from 65.6 to 75.6 to 80.0 percent. |
+| 8. Three tokens (run F) | One letter for the last four attributes, outerwear and bags learned from 9,000 other people | 0.74 s per call, 1.07 s median from first seen to posted | Crops of 13 people taught the model the people and not the clothes. Many different people fixed it. |
 
 Problems that cost the most time, and the fixes:
 
@@ -176,7 +181,7 @@ python scripts/fetch_yolo_onnx.py                    # exports the detector, nee
 llama-server -m edgelog-vlm.gguf --mmproj mmproj-q8_0.gguf -t 4 -c 4096 -np 1 \
   -cram 256 -ctxcp 4 --jinja --chat-template-file training/v3.jinja \
   --n-gpu-layers 0 --no-mmproj-offload --reasoning-format none --temp 0.0 --port 8082
-VLM_PROMPT=v3 VLM_FOVEA=1 python -m scripts.video_run clip.mp4 detector.onnx out/run \
+VLM_PROMPT=v4 VLM_FOVEA=1 VLM_THR="glasses=0.5,hat=0.5,coat=0.5,bag=0.5" python -m scripts.video_run clip.mp4 detector.onnx out/run \
   --short --merge --serial --hits 2 --fps 4 --max-wait 8 --server http://127.0.0.1:8082
 ```
 
@@ -188,7 +193,8 @@ GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for P
 
 | Model | What it is | Size | Result |
 |---|---|---|---|
-| **VLM, run B** | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector | 464 MB and 116 MB | 80.0 overall, 0.99 s per call on a Pi 5 |
+| **VLM, run F** | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector | 464 MB and 116 MB | 79.9 on 180 visits, 0.74 s per call on a Pi 5 |
+| VLM, run B | Six word answer (`VLM_PROMPT=v3`), no Fashionpedia | 464 MB | 70.7 on 180 visits, 0.93 s per call |
 | VLM, run A | Same recipe, fewer development people | 464 MB | 75.6 overall |
 | Original VLM | Same recipe, public data only | 464 MB | 65.6 overall |
 | Attribute network | MobileNetV3-small distilled from ResNet-50, no VLM | 8.7 MB | 0.47 s median per person |

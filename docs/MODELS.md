@@ -8,10 +8,11 @@ SHA-256 values below.
 
 | Model | Role | Base | How it was made | Format and size | Result |
 |---|---|---|---|---|---|
-| `edgelog-vlm08f-h4.gguf` | **Final VLM, run B** | Qwen3.5-0.8B | LoRA r16 alpha 32, six one-word answers, foveated 96x192 body plus 96x64 head strip, trained on Market-1501, 20,000 PA-100K crops and crops of 11 development people | GGUF Q4_K_M, tied output head re-quantised to Q4_K, 463.7 MB | 80.0 overall, 0.99 s mean call on a Pi 5 |
+| `edgelog-vlm08j-h4.gguf` | **Final VLM, run F** | Qwen3.5-0.8B | LoRA r16 alpha 32, three token answer (`VLM_PROMPT=v4`), same input as run B, trained on Market-1501, 20,000 PA-100K crops, 9,077 Fashionpedia crops and camera crops of 13 development people | GGUF Q4_K_M, tied output head re-quantised to Q4_K, 463.7 MB | 79.9 on 180 visits, 72.5 on the live test video, 0.74 s mean call |
+| `edgelog-vlm08f-h4.gguf` | VLM, run B | Qwen3.5-0.8B | LoRA r16 alpha 32, six one-word answers, foveated 96x192 body plus 96x64 head strip, trained on Market-1501, 20,000 PA-100K crops and crops of 11 development people | GGUF Q4_K_M, tied output head re-quantised to Q4_K, 463.7 MB | 80.0 overall, 0.99 s mean call on a Pi 5 |
 | `edgelog-vlm08e-h4.gguf` | VLM, run A | Qwen3.5-0.8B | Same recipe, crops of 8 development people | GGUF Q4_K_M (h4), 463.7 MB | 75.6 overall, 0.98 s mean call |
 | `edgelog-vlm08d-h4.gguf` | Original VLM | Qwen3.5-0.8B | LoRA r16 alpha 32, 96x192 crop, Market-1501 train plus 20,000 PA-100K crops, no development people | GGUF Q4_K_M (h4), 463.7 MB | 65.6 overall, 0.85 s per call alone |
-| `mmproj08-q8_0.gguf` | Vision projector for the three models above | Qwen3.5-0.8B | Base projector, not trained, quantised to Q8_0 | GGUF Q8_0, 115.9 MB | shared by all runs |
+| `mmproj08-q8_0.gguf` | Vision projector for all models above | Qwen3.5-0.8B | Base projector, not trained, quantised to Q8_0 | GGUF Q8_0, 115.9 MB | shared by all runs |
 | `adapter08{d,e,f}` | LoRA adapters behind the three GGUF files | Qwen3.5-0.8B | PEFT LoRA r16 alpha 32 on `q,k,v,o,gate,up,down,in_proj_qkv,in_proj_z,out_proj` | safetensors, 40.9 MB each | merge with `notebooks/02_merge_lora_to_gguf_colab.ipynb` |
 | `adapter` (2B) | First fine-tune, superseded | Qwen3.5-2B | PEFT LoRA r16 alpha 32, 128x256 crop | safetensors, 62.6 MB | too slow for one second per person |
 | `attrs2_fp32.onnx` | Fast path attribute network | none (trained from ImageNet weights) | MobileNetV3-small distilled from a ResNet-50 teacher, 128x64 input, 12 colour classes and four yes/no heads (glasses, bag, long coat, hat) | ONNX FP32, 8.7 MB | colour 80.3 upper and 74.6 lower on Market-1501, 0.47 s median per person |
@@ -23,6 +24,8 @@ people. Eight outfits give a 95 percent interval of about plus or minus 12 point
 
 | File | SHA-256 |
 |---|---|
+| `edgelog-vlm08j-h4.gguf` | `3f499b23538df0e4e543c9f346e6d4e767b9ba7e770845a1db995211339fa754` |
+| `adapter08j/adapter_model.safetensors` | `757b05886438223a5ddec41ec8245f98104e1bc121c1e7f65c6266039dafb68f` |
 | `edgelog-vlm08f-h4.gguf` | `95f574485fc1b7226d8a5d72297085896fbf220e4e54770342813855167e0f98` |
 | `edgelog-vlm08e-h4.gguf` | `fe80f60ac016be8b2205e5c4dcb3f3a7a13c901974509c5fcf639868fe4d8d64` |
 | `edgelog-vlm08d-h4.gguf` | `208cfbd12e522a72e7492b863daf51ccce6a62e5312e50038e0c6be023917657` |
@@ -49,5 +52,5 @@ the dataset terms and required citations.
 
 ## Reproducibility limits
 
-The original model (`08d`) can be rebuilt from public data. Runs A and B (`08e`, `08f`) also used crops of
+The original model (`08d`) can be rebuilt from public data. Runs A, B and F (`08e`, `08f`, `08j`) also used crops of
 development people that are not redistributed, so their exact weights cannot be rebuilt from this repository alone.

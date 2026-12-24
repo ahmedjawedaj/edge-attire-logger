@@ -4,7 +4,7 @@ The 11 minute test video has 32 visits and eight outfits. That is too few to com
 ChokePoint visit the team has labelled: **180 visits, 28 outfits, four camera views.** Script:
 [`scripts/bench_visits.py`](../scripts/bench_visits.py).
 
-## Result for run B, the final model
+## Result for run B
 
 Percent correct. Nothing was tuned on these visits before this run.
 
@@ -75,26 +75,52 @@ Counts are crops, four per visit, new visits only.
 - **More looks at the same person.** Averaging the first record with three later crops of the visit, 0.5 to 1.5 s apart,
   gave +2.5 overall with an interval of -0.3 to +5.0. Not proven either, and it costs three more calls per person.
 
-## Later training runs, not adopted
+## Later training runs
 
 New visits, percent. Same crops, same scoring.
 
 | Model | Score | Every value counted equally | Upper | Outerwear | Glasses | Pi seconds per call |
 |---|---|---|---|---|---|---|
-| Run B, published | 70.7 | **72.7** | 43.9 | 74.7 | 64.5 | 0.93 |
+| Run B | 70.7 | 72.7 | 43.9 | 74.7 | 64.5 | 0.93 |
 | Run C, adds camera crops of 13 other people | 77.0 | 67.9 | 82.0 | 91.0 | 48.1 | not timed |
 | Run D, glasses not taught on those crops | 80.2 | 66.4 | 79.5 | 89.4 | 68.9 | 0.93 |
-| Run E, one token for the last four attributes | **81.8** | 67.9 | 82.8 | 89.2 | 73.0 | **0.75** |
+| Run E, one token for the last four attributes | **81.8** | 67.9 | 82.8 | 89.2 | 73.0 | 0.75 |
+| **Run F**, outerwear from Fashionpedia | 81.0 | **78.5** | 83.0 | 91.7 | 61.1 | **0.74** |
 
-Runs D and E look about ten points better and are not adopted. Patterned uppers are a real gain, from 0 to about 90
-percent on six people. The outerwear gain is not: both models answer "none" for nearly every hoodie and jacket, which
-scores well because 89 percent of the new visits wear neither. The camera crops contain one hoodie person and two jacket
-people, so the models learned the people and not the clothes. Glasses failed the same way in run C.
+Runs D and E look good and were rejected. Both answer "none" for nearly every hoodie and jacket, which scores well because
+89 percent of the new visits wear neither. The camera crops contain one hoodie person and two jacket people, so the models
+learned the people and not the clothes. Glasses failed the same way in run C.
+
+Run F does not learn outerwear from the camera crops. It uses 9,077 crops from Fashionpedia, where every garment is
+labelled. It notices 97 percent of the jackets and 69 percent of the hoodies, with 7 percent false alarms.
+
+**Against run B with the Pi's own detector** (INT8 at 320 pixels, all crops cut again):
+
+| | Run B | Run F | Difference, interval by person |
+|---|---|---|---|
+| 148 new visits | 70.6 | 80.5 | +9.8 (5.8 to 14.1) |
+| All 180 visits | 70.7 | 79.9 | +9.1 (5.6 to 12.8) |
+| 11 minute video people, four start moments | 71.2 | 77.2 | +6.0 (-3.4 to 16.5) |
+| 11 minute video, one live pass on the Pi | 80.0 | 72.5 | |
+
+On the live pass run F loses on bags (78.1 against 100) and glasses (71.9 against 90.6). Most of the bag errors are one man
+with a white cord printed across his shirt.
+
+**On other people.** 450 Fashionpedia validation images, never used in training. They are photos from the same dataset as
+the training crops, so expect less on a camera.
+
+| Found / false alarms, percent | Outerwear | Bag | Glasses | Hat |
+|---|---|---|---|---|
+| Run B | 81 / 28 | 60 / 20 | 36 / 10 | 38 / 2 |
+| Run F | 95 / 13 | 75 / 7 | 78 / 3 | 87 / 1 |
+
+On 520 pedestrian crops from PA-100K the two are close: bags 69 / 15 against 72 / 15, glasses 73 / 14 against 73 / 11, hats
+41 / 2 against 38 / 0.
 
 ## Limits
 
-- **Detector.** The crops were cut on a cloud CPU with the FP32 detector at 640 pixels. The live pipeline on the Pi uses
-  the INT8 detector at 320.
+- **Detector.** Unless a table says otherwise, the crops were cut with the FP32 detector at 640 pixels. The live pipeline
+  on the Pi uses the INT8 detector at 320, which changes the scores by less than one point.
 - **Labels.** `attributes_suite_agreed41_v1.json` (two annotators agree) plus `attributes_previewer_v1.json` (four keys
   added and two replaced by a team member). The two replaced labels matter: with the original ones the Pi result on the
   test video would be 81.9 and not 80.0.
