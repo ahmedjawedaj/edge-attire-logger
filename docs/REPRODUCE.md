@@ -35,6 +35,10 @@ Run F adds one notebook cell, [`training/kaggle_run_f_cell.py`](../training/kagg
 `build_vlm_script.py` and `main()`. It adds the Fashionpedia crops and the three token answer, and trains in about 48
 minutes. Set `VLM_PROMPT=v4` when serving it.
 
+Run H uses [`training/kaggle_run_g_cell.py`](../training/kaggle_run_g_cell.py) and then
+[`training/kaggle_run_h_cell.py`](../training/kaggle_run_h_cell.py) in the same place. It needs `pose_int8_160.onnx`, CelebA and
+ATR, and trains in about 61 minutes. Set `VLM_PROMPT=v5` and `VLM_HEAD=pose_int8_160.onnx` when serving it.
+
 Settings: rank 16, alpha 32, language layers only, six single-word outputs (runs A and B), per-field loss masking, strong
 crop augmentation, foveated 96x256 input. The notebooks in `notebooks/` convert the adapter and merge it into
 a GGUF.

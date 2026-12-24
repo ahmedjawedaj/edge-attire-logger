@@ -27,8 +27,8 @@ index comes from the tracker, not from the model:
 {"person_index": 0, "attributes": {"upper_colour": "grey", "lower_colour": "black", "outerwear": "none", "bag": "absent", "glasses": "absent"}}
 ```
 
-There is no JSON generation and no grammar constraint on the Pi. The format is learned in fine-tuning. Any word
-outside the allowed lists is flagged as a schema violation and is never silently repaired
+There is no JSON generation. The format is learned in fine-tuning, and a small token grammar makes sure that no part of
+the answer is skipped. Any word outside the allowed lists is flagged as a schema violation and is never silently repaired
 ([docs/MODEL_OUTPUT.md](docs/MODEL_OUTPUT.md)).
 
 ## See it work
@@ -82,7 +82,7 @@ the person has left. Edge Attire Logger (EdgeLog in code and docs) makes the mod
 | Path | Time per new person | Notes |
 |---|---|---|
 | Baseline VLM (Qwen3.5-2B, full frame) | 13 to 19 s | the starting point |
-| **VLM path** (0.8B LoRA, 96x192 crop plus head strip) | **0.76 s mean, 0.82 s max** per call, 1.07 s median and 1.94 s max from first seen to posted | 32 of 32 visits logged, 0 false records, 1 repeat, 1 extra record for a real person who is not in the labels |
+| **VLM path** (0.8B LoRA, run H, 96x192 crop plus head strip) | **0.77 s mean, 0.83 s max** per call, 1.09 s median and 1.97 s max from first seen to posted | 32 of 32 visits logged, 0 false records, 2 extra records for real people who are not in the labels, 2.72 W, 53 J per record |
 | Fast path (no VLM, distilled attribute network) | 0.47 s median, 0.67 s max | colour accuracy about 80 percent upper, 75 percent lower on Market-1501 |
 
 Clothing accuracy on **180 labelled visits, 28 outfits and four camera views**, crops cut with the detector the Pi runs:
@@ -90,19 +90,40 @@ Clothing accuracy on **180 labelled visits, 28 outfits and four camera views**, 
 | Model | Upper | Lower | Outerwear | Bag | Glasses | Overall | Every value counted equally | Pi seconds per call |
 |---|---|---|---|---|---|---|---|---|
 | Always the commonest answer | 31.7 | 40.0 | 86.7 | 100 | 71.1 | 65.9 | | |
-| Run B, the previous model | 43.1 | 66.2 | 78.2 | 97.9 | 65.9 | 70.7 | 70.2 | 0.93 |
-| **Run F** | 79.7 | 69.7 | 90.8 | 96.8 | 62.3 | **79.9** | **73.6** | **0.74** |
+| Run B | 43.1 | 66.2 | 78.2 | 97.9 | 65.9 | 70.7 | 70.2 | 0.93 |
+| Run F | 79.7 | 69.7 | 90.8 | 96.8 | 62.3 | 79.9 | 73.6 | 0.74 |
+| **Run H** | 80.8 | 69.1 | 92.5 | 99.0 | 72.2 | **82.8** | **77.1** | **0.77** |
+
+The row of run H uses two corrected glasses labels
+([`glasses_corrections_v1.json`](data/manifests/clothing/glasses_corrections_v1.json)). With the original labels it scores 82.6,
+and run F scores 80.3 with the corrected ones.
+
+The 11 minute test video, live on the Raspberry Pi 5:
+
+| Model | Overall | Glasses | Upper | Lower | Invented details |
+|---|---|---|---|---|---|
+| Run B | 80.0 | 90.6 | 53.1 | 56.2 | 1 of 72 |
+| Run F | 72.5 | 71.9 | 56.2 | 59.4 | 14 of 72 |
+| **Run H** | **81.9** | 93.8 | 75.0 | 53.1 | 4 of 72 |
+
+Groups, live on the Raspberry Pi 5, four crowded clips with an answer key (98 people, one run each):
+
+| Setting | People logged | Repeats | Median wait |
+|---|---|---|---|
+| Without the looks check | 58 | 20 | 1.7 s |
+| **With the looks check** (`--looks`) | **72** | 16 | 2.0 s |
 
 **Honest limits.**
 
-- The target was 90 percent and it was not reached. The 95 percent interval for run F is 75 to 84.
-- On one live pass of the 11 minute test video, with eight of these people, run F scores **72.5** and run B 80.0. Eight
-  outfits are too few to rank models, and the 180 visits say the opposite, but the number is real.
-- The errors on these visits guided the training of run F, so 79.9 is probably a little high.
-- Outerwear is worn by three people, and nobody carries a bag. On 450 other people, photos and not camera footage, run F
-  finds 95 percent of outerwear and 75 percent of bags ([docs/BENCHMARK.md](docs/BENCHMARK.md)).
-- Glasses are missed about half of the time, and the score is below always answering "present". Blue shirts are often called purple or black.
-- Development labels were produced by the author and not by independent annotators.
+- The target was 90 percent and it was not reached. The lead of run H over run F on the 180 visits is 2.4 points, with a 95
+  percent interval of -0.4 to 5.3, so it is likely and not proven.
+- The errors on these visits guided the training of runs F, G and H, so their scores are probably a little high.
+- The test video has eight people in eight outfits. That is too few to rank models that are close to each other.
+- Outerwear is worn by three people, and nobody carries a bag ([docs/BENCHMARK.md](docs/BENCHMARK.md)).
+- Trouser colour is the weakest attribute, 53 percent on the test video.
+- Groups are better and not solved. 26 of 98 people in the crowded clips got no record.
+- Development labels were produced by the author. The crowd answer key was drafted with an AI assistant. No independent
+  annotator has checked them.
 
 Glasses and hat are unreliable for people shorter than about 70 pixels. Read [docs/RESULTS.md](docs/RESULTS.md)
 before quoting any number.
@@ -111,7 +132,7 @@ before quoting any number.
 
 ## The journey: from 13 seconds to one
 
-![Flow chart of the project stages. Baseline 2B model at 13 to 19 s per person, then a person gate with one call per visit, then two branches: a fast path with no VLM at 0.47 s, and a cheaper 2B call at 2.5 s that leads to a 0.8B LoRA model at 0.90 s, six words at 0.97 s, an image-only prompt at 0.85 s, camera-style crops that raise accuracy from 65.6 to 80.0 percent on 32 visits, and the three token answer at 0.74 s that raises accuracy from 70.7 to 79.9 percent on 180 visits](docs/images/journey.png)
+![Flow chart of the project stages. Baseline 2B model at 13 to 19 s per person, then a person gate with one call per visit, then two branches: a fast path with no VLM at 0.47 s, and a cheaper 2B call at 2.5 s that leads to a 0.8B LoRA model at 0.90 s, six words at 0.97 s, an image-only prompt at 0.85 s, camera-style crops that raise accuracy from 65.6 to 80.0 percent on 32 visits, and the three token answer at 0.74 s that raises accuracy from 70.7 to 79.9 percent on 180 visits, and better labels with a head locator at 0.77 s that reach 82.8 percent](docs/images/journey.png)
 
 Diagram source: [docs/diagrams/readme_journey.mmd](docs/diagrams/readme_journey.mmd). The command to regenerate the image is on its first line.
 
@@ -125,6 +146,7 @@ Diagram source: [docs/diagrams/readme_journey.mmd](docs/diagrams/readme_journey.
 | 6. Recall | Image-only prompt, oversampled rare positives, smaller output head, probability thresholds for glasses, hat and coat | 0.85 s per call | Glasses recall rose from 0.51 to 0.71 at no latency cost. |
 | 7. Real camera crops (run B) | Foveated head strip, per-field loss masking, strong augmentation, crops of development people | 0.99 s per call, 1.34 s from first seen to posted | Accuracy on the test video went from 65.6 to 75.6 to 80.0 percent. |
 | 8. Three tokens (run F) | One letter for the last four attributes, outerwear and bags learned from 9,000 other people | 0.74 s per call, 1.07 s median from first seen to posted | Crops of 13 people taught the model the people and not the clothes. Many different people fixed it. |
+| 9. Better labels and a head locator (run H) | A small pose model places the head strip, more glasses examples, repainted clothes, corrected colour labels, tracks compared by looks | 0.77 s per call, 1.09 s median from first seen to posted | 72.5 to 81.9 percent on the test video at the same speed. In groups the tracker was the problem and not the model. |
 
 Problems that cost the most time, and the fixes:
 
@@ -143,22 +165,14 @@ Problems that cost the most time, and the fixes:
 
 - **Working:** one new person is described in about one second on a Raspberry Pi 5, fully on the device. On the
   11 minute test video 32 of 32 visits were logged with no false records.
-- **Accuracy:** run F scores 79.9 percent on 180 labelled visits and 72.5 on one live pass of the test video. The 90
-  percent target was not reached. Glasses (62) and trouser colour (70) are the weakest.
+- **Accuracy:** run H scores 82.8 percent on 180 labelled visits and 81.9 live on the test video. The 90 percent target
+  was not reached. Trouser colour is the weakest attribute.
 - **Limits:** one person at a time, because there is one decode slot on four cores. When four people appear at once, the
-  last one is posted after about 4.1 s. In busy scenes some people are logged twice and some are missed. Glasses and hat
-  are unreliable below about 70 pixels of person height.
-
-### Next version, in testing
-
-The next version is not on `main`. It has only run on a cloud CPU, and it will not be merged before a
-Raspberry Pi test.
-
-| Change | Cloud result so far |
-|---|---|
-| New training run (run H) with more glasses examples, repainted clothes and corrected colour labels, and a small pose model that places the head strip | 82.8 percent on the 180 visits, run F scores 80.3 with the same two corrected glasses labels. Likely better, not proven yet |
-| Second look at a person when nobody else is waiting | 80.6 percent after the first answer and 83.8 after the second, on the 11 minute test video |
-| Tracks also compare what people look like, so neighbours in a group are not mixed up | 74 to 81 of 98 people logged in four crowded clips, 61 or 68 before. Still 16 to 22 repeats |
+  last one is posted after about 4.5 s. In crowds about a quarter of the people get no record and some are logged twice.
+  Glasses and hat are unreliable below about 70 pixels of person height.
+- **Second look:** `--second-look 0.5` describes a person again when nobody else is waiting. It added 2.4 points on the 180
+  visits and nothing on the live test video, so it is optional and off by default.
+- **Next:** a shorter call for groups, and training pictures of half-hidden people.
 
 The full engineering log is in [docs/PROCESS.md](docs/PROCESS.md) and the measurements are in
 [docs/VLM_PATH.md](docs/VLM_PATH.md), [docs/FAST_PATH.md](docs/FAST_PATH.md) and [docs/RESULTS.md](docs/RESULTS.md).
@@ -188,29 +202,32 @@ Run the dashboard from a video with the real detector and a model server:
 
 ```bash
 python scripts/fetch_yolo_onnx.py                    # exports the detector, needs ultralytics
-llama-server -m edgelog-vlm.gguf --mmproj mmproj-q8_0.gguf -t 4 -c 4096 -np 1 \
+llama-server -m edgelog-vlm08l-h4.gguf --mmproj mmproj08-q8_0.gguf -t 4 -c 4096 -np 1 \
   -cram 256 -ctxcp 4 --jinja --chat-template-file training/v3.jinja \
   --n-gpu-layers 0 --no-mmproj-offload --reasoning-format none --temp 0.0 --port 8082
-VLM_PROMPT=v4 VLM_FOVEA=1 VLM_THR="glasses=0.5,hat=0.5,coat=0.5,bag=0.5" python -m scripts.video_run clip.mp4 detector.onnx out/run \
-  --short --merge --serial --hits 2 --fps 4 --max-wait 8 --server http://127.0.0.1:8082
+export VLM_PROMPT=v5 VLM_FOVEA=1 VLM_HEAD=pose_int8_160.onnx VLM_THR="glasses=0.5,hat=0.5,coat=0.5,bag=0.5"
+python -m scripts.video_run clip.mp4 detector.onnx out/run --short --serial --looks osnet_x0_25_msmt17.onnx \
+  --second-look 0.5 --hits 2 --fps 4 --max-wait 8 --server http://127.0.0.1:8082
 ```
 
 `-cram 256 -ctxcp 4` is required. Without it the server grew to 6 GB and was killed after about 120 images.
-Model weights are not in this repository, see [docs/MODELS.md](docs/MODELS.md) for the list and hashes and [docs/REPRODUCE.md](docs/REPRODUCE.md) for the training and
+The model files are in a [public Drive folder](https://drive.google.com/drive/folders/1Oihcti42nMce3-lQW1PbLq86K2rKmCFv), for research use only. See [docs/MODELS.md](docs/MODELS.md) for the list and hashes and [docs/REPRODUCE.md](docs/REPRODUCE.md) for the training and
 GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for Pi, Mac, Linux and Windows setup.
 
 ## Models
 
 | Model | What it is | Size | Result |
 |---|---|---|---|
-| **VLM, run F** | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector | 464 MB and 116 MB | 79.9 on 180 visits, 72.5 on the test video, 0.74 s per call on a Pi 5 |
+| **VLM, run H** | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector (`VLM_PROMPT=v5`) | 464 MB and 116 MB | 82.8 on 180 visits, 81.9 on the test video, 0.77 s per call on a Pi 5 |
+| VLM, run F | Same size, head strip cut from the top of the box (`VLM_PROMPT=v4`) | 464 MB | 79.9 on 180 visits, 72.5 on the test video, 0.74 s per call |
 | VLM, run B | Six word answer (`VLM_PROMPT=v3`), no Fashionpedia | 464 MB | 70.7 on 180 visits, 80.0 on the test video, 0.93 s per call |
 | VLM, run A | Same recipe, fewer development people | 464 MB | 75.6 on the test video |
 | Original VLM | Same recipe, public data only | 464 MB | 65.6 on the test video |
 | Attribute network | MobileNetV3-small distilled from ResNet-50, no VLM | 8.7 MB | 0.47 s median per person |
 
-Weights are not stored in Git. The training data is for research use only, so the files are shared on request: open an
-issue and say what you need them for. Hashes, training details and licence notes for every model are in
+Weights are not stored in Git. **Download:** [Google Drive folder](https://drive.google.com/drive/folders/1Oihcti42nMce3-lQW1PbLq86K2rKmCFv) with the models of runs F and H,
+the vision projector, the LoRA adapters, a README and checksums. The training data is for research use only, so the weights are
+too. Hashes, training details and licence notes for every model are in
 [docs/MODELS.md](docs/MODELS.md).
 
 ## Notebooks and training
