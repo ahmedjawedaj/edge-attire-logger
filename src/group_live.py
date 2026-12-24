@@ -103,6 +103,7 @@ class GroupDashboard:
             return
         person = f"G{self.run_dir.name[:10]}-{track}"
         people, rel = [], None
+        known = kind == "result" and row["status"] in ("returned", "same_visit")  # recognised: no model call, no model answer on disk
         if kind == "candidate":
             state = "queued"
         elif kind == "dispatch":
@@ -116,9 +117,10 @@ class GroupDashboard:
             stats["queue_len"] = row["depth"]
         else:
             state = "posted" if row["records"] else row["status"]
-            stats["failures"] += int(not row["records"])
+            stats["failures"] += int(not row["records"] and not known)
             stats["active_job"] = None
             stats["posted"] += row["records"]
+            stats["returned"] = stats.get("returned", 0) + int(known)
             stats["last_vlm"] = dict(wall_s=row["vlm_s"], queue_s=row["queue_s"],
                                      e2e_job_s=row["first_seen_to_post_s"], posted=bool(row["records"]),
                                      track_id=track, status=state)
@@ -137,7 +139,8 @@ class GroupDashboard:
         if kind == "result":
             info.update(stats["last_vlm"], people=people, crop=rel)
             info["status"] = state
-            response = json.loads((self.run_dir/"responses"/f"{job}.json").read_text())
+            answer = self.run_dir/"responses"/f"{job}.json"
+            response = json.loads(answer.read_text()) if not known else {}
             try:
                 content = response["choices"][0]["message"]["content"]
                 info["raw"] = str(content)[:2048]
@@ -146,7 +149,8 @@ class GroupDashboard:
         stats["recent"] = [info]+[r for r in stats["recent"] if r["id"] != track][:19]
         detail = f"Track {track} · {state}"
         if kind == "result":
-            detail += f' · queue {row["queue_s"]:.2f}s · VLM {row["vlm_s"]:.2f}s'
+            detail += (f' · back again, answer of {row["returned_from"]} · likeness {row["likeness"]:.2f}' if known
+                       else f' · queue {row["queue_s"]:.2f}s · VLM {row["vlm_s"]:.2f}s')
             if people:
                 detail += f' · first seen to post {row["first_seen_to_post_s"]:.2f}s'
                 detail += " · "+format_people(people).partition(": ")[2]

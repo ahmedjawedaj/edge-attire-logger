@@ -10,8 +10,10 @@ from pathlib import Path
 
 from src.fast_describe import make_fast_client
 from src.short_vlm_client import make_short_client
+from src.group_live import GroupDashboard
 from src.group_replay import YoloCrops, make_client, run
 from src.looks_gate import LooksGate, OsnetLooks
+from src.motion_first import MotionFirst
 from src.person_gate import PersonGate
 from src.returning import Returning
 from src.track_merge import MergingGate
@@ -58,6 +60,8 @@ if __name__ == "__main__":
     ap.add_argument("--merge", action="store_true", help="merge re-found tracks into one id")
     ap.add_argument("--merge-sim", type=float, default=0.80)
     ap.add_argument("--looks", help="OSNet x0.25 ONNX file: keep people in a group apart by their looks, replaces --merge")
+    ap.add_argument("--dashboard", type=Path, help="folder that dashboard/app.py --live-dir shows, the run files go there too")
+    ap.add_argument("--motion", action="store_true", help="run the person detector only when something moved or somebody is in view")
     ap.add_argument("--reid", help="OSNet x0.25 ONNX file: people who come back get their old answer, without a model call")
     ap.add_argument("--reid-same", type=float, default=.80, help="with --reid: how alike two pictures of one person must be")
     ap.add_argument("--second-look", type=float, default=0., help="with --serial --short: look at each person again after this many seconds, 0 is off")
@@ -71,7 +75,14 @@ if __name__ == "__main__":
         gate = LooksGate(OsnetLooks(args.looks), **gate)
     else:
         gate = MergingGate(min_similarity=args.merge_sim, **gate) if args.merge else PersonGate(**gate)
-    run(VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width), YoloCrops(args.detector),
-        gate, client, args.out, dict(detector=args.detector, vlm=args.model_id), serial=args.serial, second_look=args.second_look, crowd=args.crowd,
+    detector, board = YoloCrops(args.detector), None
+    if args.motion:
+        detector = MotionFirst(detector, lambda: bool(gate._tracks), args.fps)
+    if args.dashboard:
+        args.dashboard.mkdir(parents=True, exist_ok=True)
+        board = GroupDashboard(args.dashboard, args.fps, args.detector)
+        args.out = board.run_dir
+    run(VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width), detector,
+        gate, client, args.out, dict(detector=args.detector, vlm=args.model_id), board, serial=args.serial, second_look=args.second_look, crowd=args.crowd,
         returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None)
-    print(json.dumps(summarise(args.out)))
+    print(json.dumps(dict(summarise(args.out), detector_skipped=getattr(detector, "skipped", 0))))
