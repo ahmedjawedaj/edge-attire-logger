@@ -111,7 +111,7 @@ before quoting any number.
 
 ## The journey: from 13 seconds to one
 
-![Flow chart of the project stages. Baseline 2B model at 13 to 19 s per person, then a person gate with one call per visit, then two branches: a fast path with no VLM at 0.47 s, and a cheaper 2B call at 2.5 s that leads to a 0.8B LoRA model at 0.90 s, six words at 0.97 s, an image-only prompt at 0.85 s, and camera-style crops that raise accuracy from 65.6 to 80.0 percent](docs/images/journey.png)
+![Flow chart of the project stages. Baseline 2B model at 13 to 19 s per person, then a person gate with one call per visit, then two branches: a fast path with no VLM at 0.47 s, and a cheaper 2B call at 2.5 s that leads to a 0.8B LoRA model at 0.90 s, six words at 0.97 s, an image-only prompt at 0.85 s, camera-style crops that raise accuracy from 65.6 to 80.0 percent on 32 visits, and the three token answer at 0.74 s that raises accuracy from 70.7 to 79.9 percent on 180 visits](docs/images/journey.png)
 
 Diagram source: [docs/diagrams/readme_journey.mmd](docs/diagrams/readme_journey.mmd). The command to regenerate the image is on its first line.
 
@@ -143,12 +143,22 @@ Problems that cost the most time, and the fixes:
 
 - **Working:** one new person is described in about one second on a Raspberry Pi 5, fully on the device. On the
   11 minute test video 32 of 32 visits were logged with no false records.
-- **Accuracy:** 80.0 percent overall on eight held-out people. The 90 percent target was not reached. Colour is
-  the main gap (upper 53, lower 56 percent) while outerwear and bag reach 100 and glasses 90.6.
-- **Limits:** one person at a time. A group of N people takes about N times 0.9 s because there is one decode
-  slot on four cores. Glasses and hat are unreliable below about 70 pixels of person height.
-- **Not done yet:** more labelled colour data, white balance normalisation, combining the first two or three crops
-  of a visit, and a smaller crop for people far from the camera. None of these has been tried.
+- **Accuracy:** run F scores 79.9 percent on 180 labelled visits and 72.5 on one live pass of the test video. The 90
+  percent target was not reached. Glasses (62) and trouser colour (70) are the weakest.
+- **Limits:** one person at a time, because there is one decode slot on four cores. When four people appear at once, the
+  last one is posted after about 4.1 s. In busy scenes some people are logged twice and some are missed. Glasses and hat
+  are unreliable below about 70 pixels of person height.
+
+### Next version, in testing
+
+The next version is not on `main`. It has only run on a cloud CPU, and it will not be merged before a
+Raspberry Pi test.
+
+| Change | Cloud result so far |
+|---|---|
+| New training run (run H) with more glasses examples, repainted clothes and corrected colour labels, and a small pose model that places the head strip | 82.8 percent on the 180 visits, run F scores 80.3 with the same two corrected glasses labels. Likely better, not proven yet |
+| Second look at a person when nobody else is waiting | 80.6 percent after the first answer and 83.8 after the second, on the 11 minute test video |
+| Tracks also compare what people look like, so neighbours in a group are not mixed up | 74 to 81 of 98 people logged in four crowded clips, 61 or 68 before. Still 16 to 22 repeats |
 
 The full engineering log is in [docs/PROCESS.md](docs/PROCESS.md) and the measurements are in
 [docs/VLM_PATH.md](docs/VLM_PATH.md), [docs/FAST_PATH.md](docs/FAST_PATH.md) and [docs/RESULTS.md](docs/RESULTS.md).
@@ -193,13 +203,14 @@ GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for P
 
 | Model | What it is | Size | Result |
 |---|---|---|---|
-| **VLM, run F** | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector | 464 MB and 116 MB | 79.9 on 180 visits, 0.74 s per call on a Pi 5 |
-| VLM, run B | Six word answer (`VLM_PROMPT=v3`), no Fashionpedia | 464 MB | 70.7 on 180 visits, 0.93 s per call |
-| VLM, run A | Same recipe, fewer development people | 464 MB | 75.6 overall |
-| Original VLM | Same recipe, public data only | 464 MB | 65.6 overall |
+| **VLM, run F** | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector | 464 MB and 116 MB | 79.9 on 180 visits, 72.5 on the test video, 0.74 s per call on a Pi 5 |
+| VLM, run B | Six word answer (`VLM_PROMPT=v3`), no Fashionpedia | 464 MB | 70.7 on 180 visits, 80.0 on the test video, 0.93 s per call |
+| VLM, run A | Same recipe, fewer development people | 464 MB | 75.6 on the test video |
+| Original VLM | Same recipe, public data only | 464 MB | 65.6 on the test video |
 | Attribute network | MobileNetV3-small distilled from ResNet-50, no VLM | 8.7 MB | 0.47 s median per person |
 
-Weights are not stored in Git. Hashes, training details and licence notes for every model are in
+Weights are not stored in Git. The training data is for research use only, so the files are shared on request: open an
+issue and say what you need them for. Hashes, training details and licence notes for every model are in
 [docs/MODELS.md](docs/MODELS.md).
 
 ## Notebooks and training
@@ -233,7 +244,7 @@ bounded.
 | `experiments/` | Experiment ledger: every change is measured against the previous accepted version |
 | `manifests/` | Pinned model hashes and the llama.cpp commit and patch the runtime must match |
 | `dashboard/` | Live view of the camera, the model calls and the re-id decisions |
-| `tests/` | About 850 unit and integration tests, all runnable without a Pi, camera or weights |
+| `tests/` | About 820 unit and integration tests, all runnable without a Pi, camera or weights |
 | `docs/` | Architecture, process, results, evaluation, platform and scoring documentation |
 
 ## Evidence and reproducibility
