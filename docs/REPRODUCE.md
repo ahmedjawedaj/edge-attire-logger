@@ -68,7 +68,8 @@ model call, see [`src/returning.py`](../src/returning.py). The vectors stay in m
 
 `--motion` runs the person detector only when something moved, when somebody is in view, and every two seconds. `--dashboard FOLDER` shows a run
 in the browser. Start `python -m dashboard.app --live-dir FOLDER --port 8090` in a second terminal and open http://127.0.0.1:8090.
-The dashboard was tested with a stand-in model on a PC.
+Both were tested on the Raspberry Pi 5 with run H. To see the page on another computer, forward the port:
+`ssh -L 8090:127.0.0.1:8090 USER@PI`.
 
 ## Known issues
 

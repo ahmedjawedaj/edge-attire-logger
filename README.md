@@ -43,6 +43,9 @@ from 58 to 72 and cut repeats from 20 to 16.
 **Returning people.** With `--reid`, V14 recognises people who come back and reuses their answer: 19 of 24 returns on the test video, 0 wrong,
 a record after 0.33 s instead of about 1.1 s, 27 model calls instead of 63 and 2.58 W ([details](docs/RESULTS.md)). In the crowded clips one of two matches was wrong.
 
+**Motion check.** With `--motion` the person detector runs only when something moves or somebody is in view. On the same video it skips 74 percent of
+the detector runs, the records stay the same and the power falls from 2.58 to 2.27 W. `--dashboard` shows the run live in the browser.
+
 **More tests of V14 on the Pi, 24 December.** Detector thresholds from 0.35 to 0.85 all log 32 of 32 visits, with 81.2 to 81.9 percent
 right at 2.78 to 2.87 W. In a darkened copy of the video all 32 visits are still logged, with 68.1 percent right at first and 72.5 after the second look.
 Looking 8 instead of 4 times per second gives a first record after 0.94 s, but only 76.9 percent right, so it is not used.

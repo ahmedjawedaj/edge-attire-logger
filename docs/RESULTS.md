@@ -124,6 +124,18 @@ A match needs a likeness of 0.80 and a lead of 0.05 over the next person. On 180
 
 The rule was chosen on these 180 visits and on the same video, so a new door can give other numbers.
 
+### Motion check (`--motion`), on the Pi, 24 December
+
+| 11 minute test video | `--looks --reid` | `--looks --reid --motion` |
+|---|---:|---:|
+| Detector runs | 2450 | **625** |
+| Visits logged, records | 32 of 32, 34 | 32 of 32, 34 |
+| Returns recognised / wrong person | 19 / 0 | 19 / 0 |
+| Right details, first answer / after the second look | 82.5 / 83.1 | 82.5 / 83.1 |
+| Board power, energy per record | 2.58 W, 51 J | **2.27 W, 45 J** |
+
+One run each. A person who stands still when the program starts is found by the regular check every two seconds.
+
 Run H on the Pi with other settings, full 11 minute video, `--looks` and second look on, 24 December:
 
 | Setting | Visits | Records | First record, median | Right, first / second look | Power |
