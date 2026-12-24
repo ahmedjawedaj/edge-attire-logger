@@ -1,0 +1,114 @@
+"""People who come back get their old answer. The looks here are simple 2D vectors made from the crop bytes."""
+import json
+import math
+import tempfile
+import unittest
+from pathlib import Path
+
+from src.frame_source import ReplaySource
+from src.group_replay import run
+from src.person_gate import Detection, PersonGate
+from src.returning import Returning
+from src.vlm_client import MockVLM
+
+ATTRS = dict(upper_colour="red", lower_colour="black", outerwear="none", bag="absent", glasses="absent")
+
+
+class Angle:
+    """One byte is an angle in degrees, so two crops are alike when their bytes are close."""
+
+    def __call__(self, crop):
+        import numpy as np
+        a = math.radians(crop[0])
+        return np.array([math.cos(a), math.sin(a)])
+
+
+class ReturningTest(unittest.TestCase):
+    def test_limit_and_best_match(self):
+        r = Returning(Angle(), same=.8)
+        for key, angle in (("a", 0), ("b", 90)):
+            r.add(key, r.find(bytes([angle]))[2], ATTRS)
+        self.assertEqual(r.find(bytes([10]))[0], "a")
+        self.assertEqual(r.find(bytes([80]))[0], "b")
+        self.assertIsNone(r.find(bytes([45]))[0])
+
+    def test_two_people_who_look_nearly_the_same_are_not_guessed(self):
+        r = Returning(Angle(), same=.8)
+        for key, angle in (("a", 0), ("b", 60)):  # cos 60 = 0.5, so two different people
+            r.add(key, r.find(bytes([angle]))[2], ATTRS)
+        self.assertIsNone(r.find(bytes([31]))[0])  # 0.857 like a and 0.875 like b
+        r.margin = 0.
+        self.assertEqual(r.find(bytes([31]))[0], "b")
+
+    def test_a_person_who_was_stored_twice_is_still_found(self):
+        r = Returning(Angle(), same=.8)
+        for key, angle in (("a", 0), ("a again", 20)):  # alike, so not another person
+            r.add(key, r.find(bytes([angle]))[2], ATTRS)
+        self.assertIsNotNone(r.find(bytes([10]))[0])
+
+    def test_same_visit_needs_no_second_record(self):
+        r = Returning(Angle())
+        v = r.find(bytes([0]))[2]
+        r.add("a", v, ATTRS)
+        self.assertFalse(r.seen_again("a", v))
+        r.add("b", r.find(bytes([90]))[2], ATTRS)
+        self.assertTrue(r.seen_again("a", v))
+        self.assertFalse(r.seen_again("a", v))
+
+    def test_better_answer_is_used_later(self):
+        r = Returning(Angle())
+        r.add("a", r.find(bytes([0]))[2], ATTRS)
+        r.improve("a", dict(ATTRS, glasses="present"))
+        self.assertEqual(r.people["a"]["answer"]["glasses"], "present")
+        r.improve("unknown", ATTRS)
+
+    def play(self, angles, returning):
+        """One person after the other, each at another place, so that every one is a new track."""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root/"frame").write_bytes(b"x")
+            source = ReplaySource(dict(stream_id="s", fps=20, frames=[dict(t=i*.05, path="frame") for i in range(len(angles))]), root)
+            n = iter(range(len(angles)))
+
+            def detector(_):
+                i = next(n)
+                return [Detection((i*200, 0, i*200+50, 100), .9, bytes([angles[i]]))]
+
+            client = MockVLM(answer=json.dumps(dict(people=[ATTRS])))
+            count = run(source, detector, PersonGate(hits=1), client, root/"out", {}, serial=True, returning=returning)
+            lines = [json.loads(x) for x in (root/"out/records.jsonl").read_text().splitlines()]
+            return count, client.calls, lines
+
+    def test_pipeline_reuses_the_answer(self):
+        count, calls, lines = self.play([0, 90, 5, 92, 93], Returning(Angle()))
+        self.assertEqual((count, calls), (4, 2))  # the last one is the same visit
+        self.assertEqual([x.get("returned_from") for x in lines], [None, None, "track-000001", "track-000002"])
+        self.assertEqual(lines[2]["attributes"], ATTRS)
+
+    def test_dashboard_shows_people_who_come_back(self):
+        import io
+
+        from PIL import Image
+
+        from src.group_live import GroupDashboard
+        buffer = io.BytesIO()
+        Image.new("RGB", (40, 80), "red").save(buffer, "JPEG")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root/"frame").write_bytes(buffer.getvalue())
+            source = ReplaySource(dict(stream_id="s", fps=20, frames=[dict(t=i*.05, path="frame") for i in range(4)]), root)
+            n, looks = iter(range(4)), iter([0, 90, 5, 6])
+            board = GroupDashboard(root, 20, "detector.onnx")
+            run(source, lambda _: [Detection(((i := next(n))*50, 0, i*50+40, 80), .9, buffer.getvalue())], PersonGate(hits=1),
+                MockVLM(answer=json.dumps(dict(people=[ATTRS]))), board.run_dir, {}, board, serial=True,
+                returning=Returning(lambda _: Angle()(bytes([next(looks)]))))
+            stats = json.loads((root/"pipeline_stats.json").read_text())
+            self.assertEqual((stats["posted"], stats["returned"], stats["failures"]), (3, 2, 0))
+            self.assertIn("back again", (root/"events.jsonl").read_text())
+
+    def test_off_by_default(self):
+        self.assertEqual(self.play([0, 90, 5], None)[:2], (3, 3))
+
+
+if __name__ == "__main__":
+    unittest.main()

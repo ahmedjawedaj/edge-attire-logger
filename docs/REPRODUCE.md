@@ -70,10 +70,23 @@ llama-server -m edgelog-vlm08l-h4.gguf --mmproj mmproj08-q8_0.gguf -t 4 -c 4096 
 
 VLM_PROMPT=v5 VLM_FOVEA=1 VLM_HEAD=models/pose_int8_160.onnx VLM_THR="glasses=0.5,hat=0.5,coat=0.5,bag=0.5" \
 python -m scripts.video_run camera:0 models/detectors/yolov8n_int8_320.onnx out/live --short --serial --second-look 0.5 \
-  --looks models/osnet_x0_25_msmt17.onnx --hits 2 --fps 4 --server http://127.0.0.1:8082 --model-id 08l --consent-confirmed
+  --looks models/osnet_x0_25_msmt17.onnx --reid models/osnet_x0_25_msmt17.onnx --motion --dashboard live \
+  --hits 2 --fps 4 --server http://127.0.0.1:8082 --model-id 08l --consent-confirmed
 ```
 
 Use `scripts/video_run.py` for this model. `scripts/live_gate_monitor.py` sends the older JSON prompt, which run H was not trained for.
+
+## Recognise people who come back
+
+`scripts/video_run.py` takes `--reid models/osnet_x0_25_msmt17.onnx`. Somebody who was described before gets the old answer without a
+model call, see [`src/returning.py`](../src/returning.py). The vectors stay in memory and are gone when the program ends.
+
+## Motion check and live dashboard
+
+`--motion` runs the person detector only when something moved, when somebody is in view, and every two seconds. `--dashboard FOLDER` shows a run
+in the browser. Start `python -m dashboard.app --live-dir FOLDER --port 8090` in a second terminal and open http://127.0.0.1:8090.
+Both were tested on the Raspberry Pi 5 with run H. To see the page on another computer, forward the port:
+`ssh -L 8090:127.0.0.1:8090 USER@PI`.
 
 ## Known issues
 

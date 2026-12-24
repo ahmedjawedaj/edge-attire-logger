@@ -192,6 +192,8 @@ class RecordSink:
                    "frame_id": job["frame_id"], "source_id": job["source_id"], "source_ts": job["source_ts"],
                    "capture_wall": job["capture_wall"], "parse_status": job["parse_status"],
                    "schema_valid": job["parse_status"] == "ok", "person_index": idx, "attributes": person}
+            if job.get("returned_from"):
+                rec["returned_from"] = job["returned_from"]
             lines.append(json.dumps(rec) + "\n")
         self._append("records", job_id, self.out / "records.jsonl", self.records_f, "".join(lines))
         job["post_mono"] = self.clock.monotonic()

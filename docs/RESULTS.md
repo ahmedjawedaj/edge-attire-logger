@@ -95,6 +95,47 @@ call, 1.07 s median).
 `--looks` is the setting for groups. Three joins were made in these clips, two right and one wrong. The hard negative stream (141 s,
 nobody in view, lights, shadows and moving objects) gave 0 records.
 
+### Returning people (`--reid`), on the Pi, 24 December
+
+Eight people walk past four times each. 24 of the 32 visits are returns.
+
+| 11 minute test video | `--looks` | `--looks --reid` |
+|---|---:|---:|
+| Visits logged | 32 of 32 | 32 of 32 |
+| Returns recognised / wrong person / described again | not used | 19 / 0 / 5 |
+| Model calls, first and second looks | 63 | **27** |
+| First seen to record, new person | 1.08 s | 1.11 s |
+| First seen to record, returning person | 1.08 s | **0.33 s** |
+| Right details, first answer / after the second look | 81.9 / 81.9 | 82.5 / 83.1 |
+| Board power, energy per record | 2.80 W, 55 J | 2.58 W, 51 J |
+
+The accuracy gain is one to two answers of 160 and proves nothing. Re-ID saves calls and time.
+
+In the four crowded clips 74 of 98 people were logged with 14 repeats (72 and 16 without `--reid`, within the difference between runs). There
+were two matches. One was right. One was wrong: two men in light shirts, likeness 0.81, and the second man got no record.
+
+A match needs a likeness of 0.80 and a lead of 0.05 over the next person. On 180 labelled visits with 134 returns, replayed one by one:
+
+| Rule | Right | Wrong person | Described again |
+|---|---:|---:|---:|
+| 0.75, the older rule | 107 | 28 | 7 |
+| 0.80 | 118 | 5 | 14 |
+| **0.80 and a lead of 0.05 (used)** | 114 | **1** | 20 |
+
+The rule was chosen on these 180 visits and on the same video, so a new door can give other numbers.
+
+### Motion check (`--motion`), on the Pi, 24 December
+
+| 11 minute test video | `--looks --reid` | `--looks --reid --motion` |
+|---|---:|---:|
+| Detector runs | 2450 | **625** |
+| Visits logged, records | 32 of 32, 34 | 32 of 32, 34 |
+| Returns recognised / wrong person | 19 / 0 | 19 / 0 |
+| Right details, first answer / after the second look | 82.5 / 83.1 | 82.5 / 83.1 |
+| Board power, energy per record | 2.58 W, 51 J | **2.27 W, 45 J** |
+
+One run each. A person who stands still when the program starts is found by the regular check every two seconds.
+
 Run H on the Pi with other settings, full 11 minute video, `--looks` and second look on, 24 December:
 
 | Setting | Visits | Records | First record, median | Right, first / second look | Power |

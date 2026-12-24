@@ -11,9 +11,12 @@ from pathlib import Path
 
 from src.fast_describe import make_fast_client
 from src.short_vlm_client import make_short_client
+from src.group_live import GroupDashboard
 from src.group_replay import YoloCrops, make_client, run
 from src.looks_gate import LooksGate, OsnetLooks
+from src.motion_first import MotionFirst
 from src.person_gate import PersonGate
+from src.returning import Returning
 from src.track_merge import MergingGate
 from src.video_source import LiveCamera, VideoSource
 
@@ -33,6 +36,7 @@ def summarise(out):
                 logged=len(lat), dropped=len(drops), latency_s_median=pq(lat, .5), latency_s_p95=pq(lat, .95),
                 latency_s_max=round(max(lat), 2) if lat else None,
                 joined=sum(e["kind"] == "reid" for e in events),
+                returned=sum(e.get("status") == "returned" for e in results), same_visit=sum(e.get("status") == "same_visit" for e in results),
                 refined=len(refined), refined_s_median=pq(refined, .5), refined_s_p95=pq(refined, .95),
                 colours=[(p["upper_colour"], p["lower_colour"]) for p in people])
 
@@ -70,6 +74,10 @@ if __name__ == "__main__":
     ap.add_argument("--merge", action="store_true", help="merge re-found tracks into one id")
     ap.add_argument("--merge-sim", type=float, default=0.80)
     ap.add_argument("--looks", help="OSNet x0.25 ONNX file: keep people in a group apart by their looks, replaces --merge")
+    ap.add_argument("--dashboard", type=Path, help="folder that dashboard/app.py --live-dir shows, the run files go there too")
+    ap.add_argument("--motion", action="store_true", help="run the person detector only when something moved or somebody is in view")
+    ap.add_argument("--reid", help="OSNet x0.25 ONNX file: people who come back get their old answer, without a model call")
+    ap.add_argument("--reid-same", type=float, default=.80, help="with --reid: how alike two pictures of one person must be")
     ap.add_argument("--second-look", type=float, default=0., help="with --serial --short: look at each person again after this many seconds, 0 is off")
     ap.add_argument("--crowd", type=int, default=0, help="with --serial: keep detecting while the model runs from this many people in view, 0 is off")
     ap.add_argument("--max-blind", type=float, default=3.0, help="with --serial: keep a visible person's track through a pause this long")
@@ -86,10 +94,18 @@ if __name__ == "__main__":
         gate = MergingGate(min_similarity=args.merge_sim, **gate) if args.merge else PersonGate(**gate)
     source = (LiveCamera(args.video.split(":", 1)[1], args.fps, args.max_seconds, args.max_width) if camera
               else VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width))
+    detector, board = YoloCrops(args.detector), None
+    if args.motion:
+        detector = MotionFirst(detector, lambda: bool(gate._tracks), args.fps)
+    if args.dashboard:
+        args.dashboard.mkdir(parents=True, exist_ok=True)
+        board = GroupDashboard(args.dashboard, args.fps, args.detector)
+        args.out = board.run_dir
     try:
-        run(source, YoloCrops(args.detector), gate, client, args.out, dict(detector=args.detector, vlm=args.model_id),
-            dashboard=Console() if camera else None, serial=args.serial, second_look=args.second_look, crowd=args.crowd)
+        run(source, detector, gate, client, args.out, dict(detector=args.detector, vlm=args.model_id),
+            dashboard=board or (Console() if camera else None), serial=args.serial, second_look=args.second_look, crowd=args.crowd,
+            returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None)
     except KeyboardInterrupt:
         if not camera:
             raise
-    print(json.dumps(summarise(args.out)))
+    print(json.dumps(dict(summarise(args.out), detector_skipped=getattr(detector, "skipped", 0))))
