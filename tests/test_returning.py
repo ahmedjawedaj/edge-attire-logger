@@ -67,7 +67,7 @@ class ReturningTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root/"frame").write_bytes(b"x")
-            source = ReplaySource(dict(stream_id="s", fps=20, frames=[dict(t=i*.05, path="frame") for i in range(len(angles))]), root)
+            source = ReplaySource(dict(stream_id="s", fps=2, frames=[dict(t=i*.5, path="frame") for i in range(len(angles))]), root)
             n = iter(range(len(angles)))
 
             def detector(_):
@@ -96,7 +96,7 @@ class ReturningTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root/"frame").write_bytes(buffer.getvalue())
-            source = ReplaySource(dict(stream_id="s", fps=20, frames=[dict(t=i*.05, path="frame") for i in range(4)]), root)
+            source = ReplaySource(dict(stream_id="s", fps=2, frames=[dict(t=i*.5, path="frame") for i in range(4)]), root)
             n, looks = iter(range(4)), iter([0, 90, 5, 6])
             board = GroupDashboard(root, 20, "detector.onnx")
             run(source, lambda _: [Detection(((i := next(n))*50, 0, i*50+40, 80), .9, buffer.getvalue())], PersonGate(hits=1),
