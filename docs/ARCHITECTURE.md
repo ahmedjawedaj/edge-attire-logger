@@ -5,31 +5,9 @@ bounded, predictable time from first seen to posted on an 8 GB Raspberry Pi 5 wi
 
 ## Pipeline
 
-```mermaid
-flowchart TB
-    subgraph Capture
-      CAM[Camera / video file] --> FS[frame_source / video_source]
-      FS --> MG[live_motion_gate]
-      MG --> FQ[frame_quality]
-    end
-    subgraph Gate
-      FQ --> DET[gate.onnx_detector<br/>YOLO INT8 320]
-      DET --> PG[person_gate<br/>tracks, hits, best crop]
-      PG --> TM[track_merge<br/>re-found track keeps old id]
-      TM --> RID[gate.reid<br/>appearance store, TTL window]
-    end
-    subgraph Describe
-      RID -- new person --> IC[input_crop<br/>body 96x192 + head strip]
-      IC --> Q[opt_queue<br/>bounded queue]
-      Q --> VC[short_vlm_client]
-      VC --> LS[llama-server<br/>Qwen3.5-0.8B LoRA Q4_K_M]
-    end
-    subgraph Output
-      LS --> RP[record_parser + clothing_schema]
-      RP --> RS[record_sink<br/>records.jsonl]
-      RP --> DB[dashboard]
-    end
-```
+<img src="images/architecture.png" width="420" alt="Module chart in four groups. Capture: camera or video file, frame source, motion gate, frame quality. Gate: YOLO INT8 320 detector, person gate, track merge, re-id. Describe: input crop, bounded queue, short answer client, llama-server. Output: record parser and schema, record sink, dashboard">
+
+Diagram source: [docs/diagrams/architecture.mmd](diagrams/architecture.mmd).
 
 ## Components
 

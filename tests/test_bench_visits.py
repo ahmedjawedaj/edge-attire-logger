@@ -42,6 +42,13 @@ class BenchVisits(unittest.TestCase):
         s = b.summarise([("x", good)] * 3 + [("y", bad)])
         self.assertEqual((s["overall"], s["outfits"], s["low"], s["high"]), (75.0, 2, 0.0, 100.0))
 
+    def test_constant_answer_gets_the_commonest_score_but_not_a_balanced_one(self):
+        labels = {("1", "V"): dict(self.label, glasses="absent"), ("2", "V"): self.label, ("3", "V"): self.label}
+        visits = [dict(person=p, view="V", crops=[p]) for p in "123"]
+        s = b.sanity(b.per_value(visits, {p: self.right for p in "123"}, labels))
+        self.assertEqual(s["recall"]["glasses"], {"absent": 0, "present": 100})
+        self.assertEqual((s["commonest"], s["balanced"]), (93.3, 90.0))
+
 
 if __name__ == "__main__":
     unittest.main()

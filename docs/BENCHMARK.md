@@ -23,6 +23,31 @@ If "unknown" outerwear counts as wrong when something is worn, the last two rows
 The test video scores 80.0 on the Pi and 72.9 here. The model is the same. The crops differ slightly, and
 [EVIDENCE.md](EVIDENCE.md) shows that small box changes move this score between 72 and 77.
 
+## Same crops on the Raspberry Pi 5
+
+Run B answered the same 719 crops on the Pi: **71.1 percent** on all visits and 70.9 on the new ones, so the cloud number
+holds on the board. The two machines gave the same answer in 96 to 100 percent of cases, depending on the attribute.
+
+One call took 0.93 s on average, 95 percent were under 0.94 s and the slowest was 1.07 s. That is one call after the other
+with nothing else running. In the live pipeline the mean is 0.99 s. There was no throttling, the highest temperature read
+at the end was 69.7 C, and the whole system used about 1.3 GB of memory.
+
+## How much of this is skill
+
+Labels are not evenly spread, so a dummy that always gives the commonest answer already scores well. `score` prints two
+checks for this.
+
+| Run B | New visits | All visits |
+|---|---|---|
+| Score above | 70.7 | 71.1 |
+| Dummy that always gives the commonest answer | 68.9 | 65.9 |
+| Run B, every label value counted equally | 72.7 | 70.9 |
+
+- **Bags are not tested here.** Not one of the 180 visits has a bag. The bag column only shows that false alarms are rare.
+- **Outerwear has three people who wear any.** One coat, one hoodie, one jacket. Run B notices something on nearly every
+  crop of them, but also on 28 percent of the new crops where nothing is worn.
+- On the 11 minute test video the dummy scores 65.0 and run B scores 80.0 on the Pi.
+
 ## Where it fails
 
 Counts are crops, four per visit, new visits only.
@@ -43,10 +68,33 @@ Counts are crops, four per visit, new visits only.
 3. Scoring is the same as in [EVALUATION.md](EVALUATION.md). Upper colour is skipped for four labels that say "unknown".
 4. The interval resamples whole outfits, not visits, because four visits in the same clothes are not independent.
 
+## Tried without retraining
+
+- **Calibration.** Shifting the answer probabilities per class, set on other people, gave about 3 points. One outerwear
+  threshold gave +3.6 on outerwear with an interval of -1.3 to +8.1. Not proven, so not in the code.
+- **More looks at the same person.** Averaging the first record with three later crops of the visit, 0.5 to 1.5 s apart,
+  gave +2.5 overall with an interval of -0.3 to +5.0. Not proven either, and it costs three more calls per person.
+
+## Later training runs, not adopted
+
+New visits, percent. Same crops, same scoring.
+
+| Model | Score | Every value counted equally | Upper | Outerwear | Glasses | Pi seconds per call |
+|---|---|---|---|---|---|---|
+| Run B, published | 70.7 | **72.7** | 43.9 | 74.7 | 64.5 | 0.93 |
+| Run C, adds camera crops of 13 other people | 77.0 | 67.9 | 82.0 | 91.0 | 48.1 | not timed |
+| Run D, glasses not taught on those crops | 80.2 | 66.4 | 79.5 | 89.4 | 68.9 | 0.93 |
+| Run E, one token for the last four attributes | **81.8** | 67.9 | 82.8 | 89.2 | 73.0 | **0.75** |
+
+Runs D and E look about ten points better and are not adopted. Patterned uppers are a real gain, from 0 to about 90
+percent on six people. The outerwear gain is not: both models answer "none" for nearly every hoodie and jacket, which
+scores well because 89 percent of the new visits wear neither. The camera crops contain one hoodie person and two jacket
+people, so the models learned the people and not the clothes. Glasses failed the same way in run C.
+
 ## Limits
 
-- **Accuracy only.** It ran on a cloud CPU with the FP32 detector at 640 pixels. The Pi uses the INT8 detector at 320.
-  No speed is reported.
+- **Detector.** The crops were cut on a cloud CPU with the FP32 detector at 640 pixels. The live pipeline on the Pi uses
+  the INT8 detector at 320.
 - **Labels.** `attributes_suite_agreed41_v1.json` (two annotators agree) plus `attributes_previewer_v1.json` (four keys
   added and two replaced by a team member). The two replaced labels matter: with the original ones the Pi result on the
   test video would be 81.9 and not 80.0.

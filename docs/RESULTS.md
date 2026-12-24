@@ -47,12 +47,19 @@ person per pause.
 | Clip | People | Records before / after | Median before / after | Max before / after |
 |---|---|---|---|---|
 | 11 minute test video, whole | 32 visits | 33 / 33 | 1.28 / 1.27 s | 2.22 / 2.35 s |
-| Classroom | 4 | 4 / 4 | 3.21 / 1.98 s | 4.15 / 2.64 s |
+| Classroom, three runs | 4 | 4 / 4 | 3.19 to 3.37 / 3.75 to 3.77 s | 4.13 to 4.31 / 5.02 to 5.06 s |
 | Store aisle | 6 | 11 / 10 | 1.24 / 1.24 s | 1.83 / 1.25 s |
 | Busy street, three runs | up to 8 in view | 68 to 79 / 57 to 67 | 1.99 to 2.03 / 1.18 to 1.98 s | 4.85 to 5.84 / 4.04 to 4.14 s |
 
 The test video scores 80.0 both ways, with the same 33 answers. Times are first seen to posted.
-Nothing was dropped in any run. The classroom and store aisle numbers repeated within 0.1 s. On the busy street there are
+Nothing was dropped in any run. The store aisle numbers repeated within 0.1 s.
+
+**Correction.** This table used to show the classroom wait falling from 4.15 to 2.64 s. That was wrong. The second run sent
+the same four crops to the same server, so its answers came from the prompt cache in 0.43 s and not 0.94 s. With a fresh
+server for every run the fix makes a group of four wait about 0.8 s longer, because it reads a frame between people. The
+other clips had no cached answers.
+
+On the busy street there are
 still far more records than people, so repeats in crowds are reduced and not solved. That clip has no labels, so missed
 people are not counted.
 
