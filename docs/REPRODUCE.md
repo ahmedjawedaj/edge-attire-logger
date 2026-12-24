@@ -64,6 +64,12 @@ Distils a ResNet-50 teacher into MobileNetV3-small. See [FAST_PATH.md](FAST_PATH
 `scripts/video_run.py` takes `--reid models/osnet_x0_25_msmt17.onnx`. Somebody who was described before gets the old answer without a
 model call, see [`src/returning.py`](../src/returning.py). The vectors stay in memory and are gone when the program ends.
 
+## Motion check and live dashboard
+
+`--motion` runs the person detector only when something moved, when somebody is in view, and every two seconds. `--dashboard FOLDER` shows a run
+in the browser. Start `python -m dashboard.app --live-dir FOLDER --port 8090` in a second terminal and open http://127.0.0.1:8090.
+The dashboard was tested with a stand-in model on a PC.
+
 ## Known issues
 
 Native Linux conversion of the pinned 2B source does not reproduce the frozen decoder hash exactly. The

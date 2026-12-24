@@ -85,6 +85,27 @@ class ReturningTest(unittest.TestCase):
         self.assertEqual([x.get("returned_from") for x in lines], [None, None, "track-000001", "track-000002"])
         self.assertEqual(lines[2]["attributes"], ATTRS)
 
+    def test_dashboard_shows_people_who_come_back(self):
+        import io
+
+        from PIL import Image
+
+        from src.group_live import GroupDashboard
+        buffer = io.BytesIO()
+        Image.new("RGB", (40, 80), "red").save(buffer, "JPEG")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root/"frame").write_bytes(buffer.getvalue())
+            source = ReplaySource(dict(stream_id="s", fps=20, frames=[dict(t=i*.05, path="frame") for i in range(4)]), root)
+            n, looks = iter(range(4)), iter([0, 90, 5, 6])
+            board = GroupDashboard(root, 20, "detector.onnx")
+            run(source, lambda _: [Detection(((i := next(n))*50, 0, i*50+40, 80), .9, buffer.getvalue())], PersonGate(hits=1),
+                MockVLM(answer=json.dumps(dict(people=[ATTRS]))), board.run_dir, {}, board, serial=True,
+                returning=Returning(lambda _: Angle()(bytes([next(looks)]))))
+            stats = json.loads((root/"pipeline_stats.json").read_text())
+            self.assertEqual((stats["posted"], stats["returned"], stats["failures"]), (3, 2, 0))
+            self.assertIn("back again", (root/"events.jsonl").read_text())
+
     def test_off_by_default(self):
         self.assertEqual(self.play([0, 90, 5], None)[:2], (3, 3))
 
