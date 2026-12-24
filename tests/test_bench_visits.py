@@ -49,6 +49,11 @@ class BenchVisits(unittest.TestCase):
         self.assertEqual(s["recall"]["glasses"], {"absent": 0, "present": 100})
         self.assertEqual((s["commonest"], s["balanced"]), (93.3, 90.0))
 
+    def test_corrections_change_two_glasses_labels_and_nothing_else(self):
+        team, fixed = b.load_labels(), b.load_labels(corrected=True)
+        changed = {(k, f) for k in team for f in team[k] if team[k][f] != fixed[k][f]}
+        self.assertEqual(changed, {(("0019", "P2E_C2"), "glasses"), (("0028", "P2L_C1"), "glasses")})
+
 
 if __name__ == "__main__":
     unittest.main()

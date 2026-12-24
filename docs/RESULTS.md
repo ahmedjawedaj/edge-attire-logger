@@ -63,6 +63,38 @@ On the busy street there are
 still far more records than people, so repeats in crowds are reduced and not solved. That clip has no labels, so missed
 people are not counted.
 
+## Run H and the looks check, on the Pi (24 December 2026)
+
+One run per row, real time, never throttled. The accuracy counts the first record of each of the 32 visits.
+
+| 11 minute test video | Run F | Run H | Run H with `--looks` |
+|---|---|---|---|
+| Visits logged | 32 of 32 | 32 of 32 | 32 of 32 |
+| Records | 34 | 34 | 34 |
+| Overall | 72.5 | 81.9 | 81.9 |
+| After the second look | not used | 81.9 | 81.9 |
+| Invented details, first record | 14 of 72 | 4 of 72 | 4 of 72 |
+| First seen to posted, median / max | 1.10 / 2.14 s | 1.09 / 1.97 s | 1.08 / 2.03 s |
+| Model call, mean | 0.78 s | 0.77 s | 0.76 s |
+| Board power / energy per record | 2.76 W / 54 J | 2.72 W / 53 J | 2.80 W / 55 J |
+| Model server memory, peak | 1,455 MB | 1,455 MB | 1,455 MB |
+
+The two extra records are real second men who are not in the labels. Files were being copied to the board during the first 220 s
+of the run F row, so its power is the mean of the last 450 s, and its times are slightly worse than in the earlier run (0.74 s per
+call, 1.07 s median).
+
+| Crowded clip | People | Without: logged / repeats | `--looks`: logged / repeats | `--crowd 3`: logged / repeats |
+|---|---|---|---|---|
+| Door | 24 | 14 / 8 | 20 / 6 | 18 / 6 |
+| Corridor | 25 | 13 / 6 | 16 / 3 | 19 / 4 |
+| Door, second camera | 24 | 15 / 2 | 17 / 5 | not run |
+| Corridor, second camera | 25 | 16 / 4 | 19 / 2 | not run |
+| **All** | **98** | **58 / 20** | **72 / 16** | |
+
+`--crowd 3` keeps detecting while the model runs. On the Pi it makes people wait 5 to 6 s and dropped 11 people from the queue, so
+`--looks` is the setting for groups. Three joins were made in these clips, two right and one wrong. The hard negative stream (141 s,
+nobody in view, lights, shadows and moving objects) gave 0 records.
+
 ## Fast path, no VLM
 
 Counts are records, not people. One person in a group can have several.

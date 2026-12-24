@@ -80,6 +80,8 @@ class OnnxYoloPersonDetector:
         so = ort.SessionOptions()
         so.intra_op_num_threads = 2
         so.inter_op_num_threads = 1
+        # Idle threads must not spin. They would take the cores from the VLM that runs right after, or at the same time.
+        so.add_session_config_entry("session.intra_op.allow_spinning", "0")
         self._session = ort.InferenceSession(
             str(self.model_path), sess_options=so, providers=list(self.providers)
         )

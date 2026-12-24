@@ -8,3 +8,4 @@ flowchart TB
     V2 --> V3["Image-only prompt, small head<br/>0.85 s, better recall"]
     V3 --> TUNE["Camera-style crops,<br/>head strip, recall thresholds<br/>65.6 to 80.0 percent on 32 visits"]
     TUNE --> THREE["Three tokens, clothes learned<br/>from 9,000 more people, 0.74 s<br/>70.7 to 79.9 percent on 180 visits"]
+    THREE --> LOOKS["Better labels, head locator<br/>0.77 s, 82.8 percent on 180 visits<br/>81.9 percent live on the Pi"]
