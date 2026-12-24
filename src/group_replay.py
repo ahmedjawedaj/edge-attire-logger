@@ -65,11 +65,25 @@ def describe(client, sink, job, jpeg, looks=None):
                 first_seen_to_post_s=posted-job["first_seen"] if status == "ok" else None)
 
 
-def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0., crowd=0):
+def reuse(sink, job, returning, key, likeness, vector, start):
+    """Somebody who was described before came back: post the old answer, without a model call. If nobody else was logged in
+    between it is the same visit, and there is no second record."""
+    visit = returning.seen_again(key, vector)
+    answer = returning.people[key]["answer"]
+    job.update(queue_s=start-job["enqueue_mono"], vlm_s=0., start_mono=start, error=None, parse_status="ok", violations=[],
+               returned_from=key, likeness=round(likeness, 3))
+    posted = sink.post(job, {"people": [dict(answer)] if visit else []})
+    return dict(job_id=job["job_id"], status="returned" if visit else "same_visit", vlm_s=0., queue_s=job["queue_s"],
+                records=job["n_records_posted"], people=[dict(answer)] if visit else [], returned_from=key,
+                likeness=round(likeness, 3), reid_s=posted-start, first_seen_to_post_s=posted-job["first_seen"] if visit else None)
+
+
+def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0., crowd=0, returning=None):
     """second_look > 0 describes each person once more, that many seconds after the first crop, and logs the combined answer
     as a "refined" event. It runs only while one or two people are in view and all of them already have a first answer.
     crowd > 0, with serial: from this many people in view, detection goes on while the model runs. Answers get slower, but in
-    a pause people walk behind each other and are missed or logged twice."""
+    a pause people walk behind each other and are missed or logged twice.
+    returning (src/returning.py) recognises people who come back and uses their old answer instead of a model call."""
     from contextlib import closing
     if second_look and not (serial and hasattr(client, "combine")):
         raise ValueError("a second look needs serial mode and a client that can combine two answers")
@@ -110,7 +124,18 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                         return
                     job = pending.pop(event.track_id)
                     log("dispatch", job_id=job["job_id"], depth=depth)
-                log("result", **describe(client, sink, job, event.detection.crop, looks))
+                known = None
+                if returning is not None:
+                    start = time.monotonic()
+                    known, likeness, vector = returning.find(event.detection.crop)
+                if known is not None:
+                    log("result", **reuse(sink, job, returning, known, likeness, vector, start))
+                    settled.add(event.track_id)
+                    continue
+                result = describe(client, sink, job, event.detection.crop, looks)
+                if returning is not None and result["people"]:
+                    returning.add(job["job_id"], vector, result["people"][0])
+                log("result", **result)
                 settled.add(event.track_id)
                 if pausing():
                     return  # look at a fresh frame before the next person, or a queue would blind the tracker
@@ -137,6 +162,8 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
             if not result["error"]:
                 choice = client.combine(first, result["response"])["choices"][0]
                 people = parse_and_check(choice["message"]["content"], choice["finish_reason"])[1]["people"]
+            if returning is not None and people:
+                returning.improve(job["job_id"], people[0])
             done = time.monotonic()
             log("refined", job_id=job["job_id"], error=result["error"], people=people, vlm_s=done-start,
                 look_gap_s=frame.capture_mono-job["capture_mono"], first_seen_to_refined_s=done-job["first_seen"])

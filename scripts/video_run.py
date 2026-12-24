@@ -14,6 +14,7 @@ from src.short_vlm_client import make_short_client
 from src.group_replay import YoloCrops, make_client, run
 from src.looks_gate import LooksGate, OsnetLooks
 from src.person_gate import PersonGate
+from src.returning import Returning
 from src.track_merge import MergingGate
 from src.video_source import LiveCamera, VideoSource
 
@@ -33,6 +34,7 @@ def summarise(out):
                 logged=len(lat), dropped=len(drops), latency_s_median=pq(lat, .5), latency_s_p95=pq(lat, .95),
                 latency_s_max=round(max(lat), 2) if lat else None,
                 joined=sum(e["kind"] == "reid" for e in events),
+                returned=sum(e.get("status") == "returned" for e in results), same_visit=sum(e.get("status") == "same_visit" for e in results),
                 refined=len(refined), refined_s_median=pq(refined, .5), refined_s_p95=pq(refined, .95),
                 colours=[(p["upper_colour"], p["lower_colour"]) for p in people])
 
@@ -70,6 +72,8 @@ if __name__ == "__main__":
     ap.add_argument("--merge", action="store_true", help="merge re-found tracks into one id")
     ap.add_argument("--merge-sim", type=float, default=0.80)
     ap.add_argument("--looks", help="OSNet x0.25 ONNX file: keep people in a group apart by their looks, replaces --merge")
+    ap.add_argument("--reid", help="OSNet x0.25 ONNX file: people who come back get their old answer, without a model call")
+    ap.add_argument("--reid-same", type=float, default=.80, help="with --reid: how alike two pictures of one person must be")
     ap.add_argument("--second-look", type=float, default=0., help="with --serial --short: look at each person again after this many seconds, 0 is off")
     ap.add_argument("--crowd", type=int, default=0, help="with --serial: keep detecting while the model runs from this many people in view, 0 is off")
     ap.add_argument("--max-blind", type=float, default=3.0, help="with --serial: keep a visible person's track through a pause this long")
@@ -88,7 +92,8 @@ if __name__ == "__main__":
               else VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width))
     try:
         run(source, YoloCrops(args.detector), gate, client, args.out, dict(detector=args.detector, vlm=args.model_id),
-            dashboard=Console() if camera else None, serial=args.serial, second_look=args.second_look, crowd=args.crowd)
+            dashboard=Console() if camera else None, serial=args.serial, second_look=args.second_look, crowd=args.crowd,
+            returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None)
     except KeyboardInterrupt:
         if not camera:
             raise

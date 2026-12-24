@@ -73,6 +73,9 @@ python -m scripts.video_run camera:0 models/detectors/yolov8n_int8_320.onnx out/
   --looks models/osnet_x0_25_msmt17.onnx --hits 2 --fps 4 --server http://127.0.0.1:8082 --model-id 08l --consent-confirmed
 ```
 
+Add `--reid models/osnet_x0_25_msmt17.onnx` to recognise people who come back. They get their old answer without a model call, see
+[`src/returning.py`](../src/returning.py).
+
 Use `scripts/video_run.py` for this model. `scripts/live_gate_monitor.py` sends the older JSON prompt, which run H was not trained for.
 
 ## Known issues
