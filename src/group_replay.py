@@ -176,6 +176,12 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                     job["enqueue_mono"] = tracked
                     pending[event.track_id] = job
                     log("candidate", **job)
+                # The same person came back: no new job, but keep a trace and the picture, so that every join can be checked.
+                for join in getattr(gate, "joins", ()):
+                    key = f"reid-{join['new_id']:06d}"
+                    crop_path = sink.save_input_frame(key, join["crop"])
+                    log("reid", job_id=f"track-{join['old_id']:06d}", new_id=join["new_id"], likeness=join["likeness"],
+                        gap_s=join["gap_s"], source_ts=frame.source_ts, bbox=join["box"], crop_path=str(crop_path.relative_to(out)))
                 discard(drops, depth)
             dispatch()
             if dashboard is not None:

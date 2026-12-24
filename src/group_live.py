@@ -84,6 +84,16 @@ class GroupDashboard:
             return
         job = row["job_id"]
         track = int(job.split("-")[-1])
+        if kind == "reid":  # somebody already on the list was lost for a moment, the model is not called again
+            for entry in stats["recent"]:
+                if entry["id"] == track:
+                    entry["seen_again"] = entry.get("seen_again", 0) + 1
+            append_event(ClothingEvent(now_iso(), "track", "re-id",
+                                       f'Track {track} · seen again after {row["gap_s"]:.1f}s · likeness {row["likeness"]:.2f}'
+                                       ' · no new model call', people=[], person_id=f"G{self.run_dir.name[:10]}-{track}",
+                                       frame_rel=None, claim_level="experimental_group"), self.out)
+            self.flush()
+            return
         if kind == "refined":  # a second look at someone already on the list
             if row["people"]:
                 for entry in stats["recent"]:

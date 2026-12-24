@@ -31,6 +31,7 @@ def summarise(out):
                 max_people_in_frame=max((f["detections"] for f in frames), default=0), candidates=len(cands),
                 logged=len(lat), dropped=len(drops), latency_s_median=pq(lat, .5), latency_s_p95=pq(lat, .95),
                 latency_s_max=round(max(lat), 2) if lat else None,
+                joined=sum(e["kind"] == "reid" for e in events),
                 refined=len(refined), refined_s_median=pq(refined, .5), refined_s_p95=pq(refined, .95),
                 colours=[(p["upper_colour"], p["lower_colour"]) for p in people])
 

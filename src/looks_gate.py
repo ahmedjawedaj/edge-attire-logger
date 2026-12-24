@@ -5,7 +5,7 @@ neighbour. The neighbour never gets a record, and the first person is logged aga
 
 * A. A detection continues a track only if its looks fit as well (`veto`).
 * B. A newly confirmed person is compared with people who were logged and lost a moment ago. If place, walking direction and
-  looks fit (`same`), the old id goes on and no second record is made (counted in `merged`).
+  looks fit (`same`), the old id goes on and no second record is made (counted in `merged`, listed in `joins`).
 
 Looks come from a small re-identification network, OSNet x0.25. They are computed only when they are needed: following a single
 person from frame to frame costs nothing.
@@ -61,7 +61,7 @@ class _Look:
 
 
 class LooksGate(PersonGate):
-    def __init__(self, embed, *args, veto=.6, veto_single=.45, weight=.5, same=.66, direction=.2, fade=.02, memory=3.5, reach=1.,
+    def __init__(self, embed, *args, veto=.6, veto_single=.45, weight=.5, same=.8, direction=.1, fade=.02, memory=3.5, reach=1.,
                  clear=.5, covered=.3, n_looks=4, **kwargs):
         super().__init__(*args, **kwargs)
         self.embed, self.veto, self.veto_single, self.weight = embed, veto, veto_single, weight
@@ -73,6 +73,7 @@ class LooksGate(PersonGate):
         self._lost = {}       # confirmed track id -> track, for `memory` seconds after it was last seen
         self.alias = {}       # new track id -> id it was joined with
         self.merged = 0
+        self.joins = []       # what the last update joined
 
     def update(self, now, detections):
         if not now > self._last:
@@ -90,7 +91,7 @@ class LooksGate(PersonGate):
         looks = [_Look(d.crop, self.embed) for d in dets]
         matched = self._match(now, tracks, dets, looks)
 
-        fresh, events, self.visible = [], [], {}
+        fresh, events, self.visible, self.joins = [], [], {}, []
         for i, d in enumerate(dets):
             if i in matched:
                 k = matched[i]
@@ -112,11 +113,14 @@ class LooksGate(PersonGate):
             if tracks[k].hits >= self.hits and k not in self._confirmed:
                 fresh.append((k, d))
         for k, d in fresh:
-            old = self._who(k, now)
+            old, likeness = self._who(k, now)
             if old is None:
                 self._confirmed.add(k)
                 events.append(Event(k, tracks[k].first, now, tracks[k].best if self.best_crop else d))
             else:
+                gone = self._lost.get(old) or tracks[old]
+                self.joins.append(dict(old_id=old, new_id=k, likeness=round(likeness, 3), gap_s=round(tracks[k].first - gone.last, 3),
+                                       box=d.box, crop=d.crop))
                 self._join(k, old)
         keep = tracks.keys() | self._lost.keys()
         self._looks = {k: v for k, v in self._looks.items() if k in keep}
@@ -158,10 +162,14 @@ class LooksGate(PersonGate):
         return matched
 
     def _who(self, k, now):
-        """The lost person this new track continues, or None."""
+        """(id, likeness) of the lost person this new track continues, or (None, 0).
+
+        `same` is strict on purpose. A missed join costs one double record, a wrong join means a person is never logged.
+        In crowds a limit of .66 made more wrong joins than right ones.
+        """
         t = self._tracks[k]
         x, foot, height = _centre(t.box)[0], t.box[3], _height(t.box)
-        best, best_score = None, self.same
+        best, best_score, best_look = None, self.same, 0.
         gone = dict(self._lost)
         gone.update({o: u for o, u in self._tracks.items() if o in self._confirmed and o not in self.visible})
         for old, u in gone.items():
@@ -174,11 +182,11 @@ class LooksGate(PersonGate):
             mx, my = cx - _centre(first)[0], u.box[3] - first[3]
             walked = max(np.hypot(mx, my), .3 * _height(u.box))
             onward = np.clip(((x - cx) * mx + (foot - u.box[3]) * my) / walked / _height(u.box), -1, 1)
-            score = (max(a @ b for a in self._looks[k] for b in self._looks[old])
-                     + self.direction * onward - self.fade * gap)
+            look = max(a @ b for a in self._looks[k] for b in self._looks[old])
+            score = look + self.direction * onward - self.fade * gap
             if score >= best_score:
-                best, best_score = old, score
-        return best
+                best, best_score, best_look = old, score, look
+        return best, best_look
 
     def _join(self, k, old):
         t = self._tracks.pop(k)

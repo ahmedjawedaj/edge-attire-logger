@@ -68,6 +68,10 @@ class LooksGateTests(unittest.TestCase):
         again = self.ids(gate, [(3., [person(200, "red")]), (3.25, [person(210, "red")])])
         self.assertEqual((len(first), again, gate.merged), (1, [], 1))
         self.assertEqual(list(gate.visible), first)
+        (join,) = gate.joins
+        self.assertEqual((join["old_id"], join["likeness"], join["gap_s"], join["crop"]), (first[0], 1., 1.75, "red"))
+        gate.update(3.5, [person(215, "red")])
+        self.assertEqual(gate.joins, [])  # reported once
 
     def test_another_person_in_the_same_place_is_new(self):
         gate, _ = make()
@@ -98,6 +102,12 @@ class LooksGateTests(unittest.TestCase):
             gate.update(1.25 + 10 * i, [person(100, "red")])
         self.assertLess(len(gate._looks), 3)
         self.assertLess(len(gate._confirmed), 3)
+
+    def test_half_likeness_is_not_enough_to_join(self):
+        gate, _ = make()
+        self.ids(gate, [(1., [person(100, "red")]), (1.25, [person(110, "red")]), (1.5, []), (2., []), (2.5, [])])
+        self.assertEqual(len(self.ids(gate, [(3., [person(200, "red turned")]), (3.25, [person(210, "red turned")])])), 1)
+        self.assertEqual(gate.joins, [])
 
     def test_time_must_go_forward(self):
         gate, _ = make()
