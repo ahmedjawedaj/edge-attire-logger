@@ -63,6 +63,16 @@ class SecondLook(unittest.TestCase):
         kinds = [(e["kind"], e["job_id"][-1]) for e in events if e["kind"] in ("result", "refined")]
         self.assertEqual(kinds, [("result", "1"), ("result", "2"), ("refined", "1"), ("refined", "2")])
 
+    def test_no_second_look_in_a_crowd(self):
+        crowd = [person(x, b"near") for x in (0, 60, 120)]
+        events, n = play([crowd] * 9)
+        self.assertEqual((n, [e for e in events if e["kind"] == "refined"]), (3, []))
+
+    def test_no_second_look_when_it_is_too_late(self):
+        crowd = [person(x, b"near") for x in (0, 60, 120)]
+        self.assertFalse([e for e in play([crowd] * 18 + [crowd[:1]] * 4)[0] if e["kind"] == "refined"])
+        self.assertTrue([e for e in play([crowd] * 6 + [crowd[:1]] * 4)[0] if e["kind"] == "refined"])
+
     def test_person_who_left_keeps_the_first_answer(self):
         events, n = play([[person(0, b"far")]] * 2 + [[]] * 4)
         self.assertEqual((n, [e for e in events if e["kind"] == "refined"]), (1, []))

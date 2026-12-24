@@ -14,6 +14,10 @@ from .fast_describe import FastClient
 from .vlm_client import VLMClient
 
 
+LOOK_MAX_PEOPLE = 2  # a second look needs at most this many people in view
+LOOK_WINDOW_S = 3.  # and it is not worth it any more this long after it was due
+
+
 class YoloCrops:
     def __init__(self, path):
         from .gate.onnx_detector import OnnxYoloPersonDetector
@@ -63,7 +67,7 @@ def describe(client, sink, job, jpeg, looks=None):
 
 def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0.):
     """second_look > 0 describes each person once more, that many seconds after the first crop, and logs the combined answer
-    as a "refined" event. It runs only while everybody in view already has a first answer, so nobody waits for it."""
+    as a "refined" event. It runs only while one or two people are in view and all of them already have a first answer."""
     from contextlib import closing
     if second_look and not (serial and hasattr(client, "combine")):
         raise ValueError("a second look needs serial mode and a client that can combine two answers")
@@ -109,9 +113,11 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
         def look_again(frame, detections):
             alias = getattr(gate, "alias", {})
             seen = {alias.get(k, k): box for k, box in gate.visible.items()}
-            if pending or not settled.issuperset(seen):
+            # Every look pauses detection. In a crowd that breaks tracks and logs people twice, so only look when it is quiet.
+            if pending or not settled.issuperset(seen) or len(seen) > LOOK_MAX_PEOPLE:
                 return
-            ready = [k for k in seen if k in looks and frame.capture_mono - looks[k][0]["capture_mono"] >= second_look]
+            ready = [k for k in seen if k in looks
+                     and second_look <= frame.capture_mono - looks[k][0]["capture_mono"] <= second_look + LOOK_WINDOW_S]
             if not ready:
                 return
             k = min(ready, key=lambda k: looks[k][0]["capture_mono"])
