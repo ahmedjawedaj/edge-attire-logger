@@ -11,6 +11,7 @@ from pathlib import Path
 from src.fast_describe import make_fast_client
 from src.short_vlm_client import make_short_client
 from src.group_replay import YoloCrops, make_client, run
+from src.looks_gate import LooksGate, OsnetLooks
 from src.person_gate import PersonGate
 from src.track_merge import MergingGate
 from src.video_source import VideoSource
@@ -53,6 +54,7 @@ if __name__ == "__main__":
     ap.add_argument("--hits", type=int, default=2)
     ap.add_argument("--merge", action="store_true", help="merge re-found tracks into one id")
     ap.add_argument("--merge-sim", type=float, default=0.80)
+    ap.add_argument("--looks", help="OSNet x0.25 ONNX file: keep people in a group apart by their looks, replaces --merge")
     ap.add_argument("--second-look", type=float, default=0., help="with --serial --short: look at each person again after this many seconds, 0 is off")
     ap.add_argument("--crowd", type=int, default=0, help="with --serial: keep detecting while the model runs from this many people in view, 0 is off")
     ap.add_argument("--max-blind", type=float, default=3.0, help="with --serial: keep a visible person's track through a pause this long")
@@ -60,7 +62,10 @@ if __name__ == "__main__":
     client = make_fast_client(args.attrs) if args.fast else (make_short_client(args.server) if args.short else make_client(args.server))
     gate = dict(capacity=8, max_wait=args.max_wait, threshold=args.threshold, hits=args.hits, best_crop=True,
                 max_blind=args.max_blind if args.serial else 0.)
+    if args.looks:
+        gate = LooksGate(OsnetLooks(args.looks), **gate)
+    else:
+        gate = MergingGate(min_similarity=args.merge_sim, **gate) if args.merge else PersonGate(**gate)
     run(VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width), YoloCrops(args.detector),
-        MergingGate(min_similarity=args.merge_sim, **gate) if args.merge else PersonGate(**gate), client, args.out,
-        dict(detector=args.detector, vlm=args.model_id), serial=args.serial, second_look=args.second_look, crowd=args.crowd)
+        gate, client, args.out, dict(detector=args.detector, vlm=args.model_id), serial=args.serial, second_look=args.second_look, crowd=args.crowd)
     print(json.dumps(summarise(args.out)))
