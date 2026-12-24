@@ -36,6 +36,19 @@ class JointAnswer(unittest.TestCase):
         self.assertEqual((c.JOINT[jacket][0], c.JOINT[hoodie][0]), ("jacket", "hoodie"))
         self.assertEqual(c.parse_joint(choice("black blue A", {"A": .45, jacket: .35, hoodie: .2}))[0]["outerwear"], "jacket")
 
+    def test_grammar_forces_colour_colour_letter(self):
+        ids = {}
+        grammar = c.joint_grammar(lambda text: [ids.setdefault(text, len(ids) + 100)])
+        groups = grammar.removeprefix("root ::= ").split(") (")
+        self.assertEqual([g.count("<[") for g in groups], [len(c.COLOUR_WORDS), len(c.COLOUR_WORDS), 40])
+        self.assertIn(f"<[{ids['nv']}]>", groups[0])
+        self.assertIn(f"<[{ids[' nv']}]>", groups[1])  # legs out of view is a valid second word
+        self.assertIn(f"<[{ids[' C']}]>", groups[2])
+        self.assertNotIn(f"<[{ids[' C']}]>", groups[1])  # the letter can no longer take the place of the trouser colour
+
+    def test_no_grammar_when_a_word_is_split_into_pieces(self):
+        self.assertIsNone(c.joint_grammar(lambda text: [1, 2] if text == " purple" else [1]))
+
     def test_bad_answers_are_rejected(self):
         self.assertIsNone(c.parse_joint(choice("grey blue")))
         self.assertIsNone(c.parse_joint(choice("grey blue none")))

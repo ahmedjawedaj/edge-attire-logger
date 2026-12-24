@@ -83,6 +83,22 @@ JOINT = {c: (o, b, g, h) for c, (o, b, g, h) in zip(JOINT_LETTERS, (
     (o, b, g, h) for o in JOINT_OUTER for b in (0, 1) for g in (0, 1) for h in (0, 1)))}
 
 
+COLOUR_WORDS = ("black", "white", "grey", "red", "blue", "green", "yellow", "orange", "pink", "purple", "brown", "multi", "nv", "unk")
+
+
+def joint_grammar(tokenize):
+    """Grammar for colour, colour, letter in whole tokens. With the legs out of view the model may skip the second word.
+
+    tokenize(text) returns the token ids. Returns None if a word is not one token, then the answer stays free."""
+    def ids(words):
+        tokens = [tokenize(w) for w in words]
+        return [t[0] for t in tokens] if all(len(t) == 1 for t in tokens) else None
+    groups = ids(COLOUR_WORDS), ids([" " + w for w in COLOUR_WORDS]), ids([" " + c for c in JOINT_LETTERS])
+    if None in groups:
+        return None
+    return "root ::= " + " ".join("(" + " | ".join(f"<[{i}]>" for i in g) + ")" for g in groups)
+
+
 def letter_probs(choice):
     """Probability of each joint letter at the third answer position, normalised over the letters."""
     content = (choice.get("logprobs") or {}).get("content") or []
@@ -120,6 +136,19 @@ class ShortVLMClient:
         self.size, self.max_tokens, self.timeout, self.clock, self.system = size, max_tokens, timeout, clock, system
         self.thr, self.min_thr_height = thresholds, min_thr_height
         self.cancelled = False
+        self.base, self.grammar = server.rstrip("/"), ""
+
+    def _grammar(self):
+        """Built once from the server's own tokenizer."""
+        if self.grammar == "":
+            def tokenize(text):
+                req = urllib.request.Request(self.base + "/tokenize", json.dumps({"content": text}).encode(), {"Content-Type": "application/json"})
+                return json.loads(urllib.request.urlopen(req, timeout=5).read())["tokens"]
+            try:
+                self.grammar = joint_grammar(tokenize)
+            except Exception:  # not ready yet: the request below reports it, and the next person tries again
+                return None
+        return self.grammar
 
     def cancel(self):
         self.cancelled = True
@@ -141,6 +170,7 @@ class ShortVLMClient:
         body = dict(messages=messages,
                     max_tokens=self.max_tokens, temperature=0, cache_prompt=True,
                     **({"logprobs": True, "top_logprobs": 60 if self.joint else 6} if self.thr or self.joint else {}),
+                    **({"grammar": self._grammar()} if self.joint and self._grammar() else {}),
                     chat_template_kwargs={"enable_thinking": False})
         try:
             req = urllib.request.Request(self.url, json.dumps(body).encode(), {"Content-Type": "application/json"})
