@@ -59,6 +59,22 @@ python training/train_attrs2.py && python training/eval_student.py
 
 Distils a ResNet-50 teacher into MobileNetV3-small. See [FAST_PATH.md](FAST_PATH.md).
 
+## Live camera with run H
+
+Start the model server first (terminal 1), then the camera (terminal 2). Everybody in view must have agreed, because pictures are saved
+in the output folder. Ctrl+C ends the run and prints a summary.
+
+```bash
+llama-server -m edgelog-vlm08l-h4.gguf --mmproj mmproj08-q8_0.gguf -t 4 -c 4096 -np 1 -cram 256 -ctxcp 4 --jinja \
+  --chat-template-file training/v3.jinja --reasoning-format none --temp 0.0 --port 8082
+
+VLM_PROMPT=v5 VLM_FOVEA=1 VLM_HEAD=models/pose_int8_160.onnx VLM_THR="glasses=0.5,hat=0.5,coat=0.5,bag=0.5" \
+python -m scripts.video_run camera:0 models/detectors/yolov8n_int8_320.onnx out/live --short --serial --second-look 0.5 \
+  --looks models/osnet_x0_25_msmt17.onnx --hits 2 --fps 4 --server http://127.0.0.1:8082 --model-id 08l --consent-confirmed
+```
+
+Use `scripts/video_run.py` for this model. `scripts/live_gate_monitor.py` sends the older JSON prompt, which run H was not trained for.
+
 ## Known issues
 
 Native Linux conversion of the pinned 2B source does not reproduce the frozen decoder hash exactly. The

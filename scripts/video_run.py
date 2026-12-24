@@ -2,6 +2,7 @@
 
   python -m scripts.video_run clip.mp4 detector.onnx out/run --fast --fps 4
   python -m scripts.video_run clip.mp4 detector.onnx out/run --server http://127.0.0.1:8080 --model-id x
+  python -m scripts.video_run camera:0 detector.onnx out/live --short --serial --consent-confirmed   (USB camera, Ctrl+C ends it)
 """
 import argparse
 import json
@@ -14,7 +15,7 @@ from src.group_replay import YoloCrops, make_client, run
 from src.looks_gate import LooksGate, OsnetLooks
 from src.person_gate import PersonGate
 from src.track_merge import MergingGate
-from src.video_source import VideoSource
+from src.video_source import LiveCamera, VideoSource
 
 
 def summarise(out):
@@ -36,9 +37,22 @@ def summarise(out):
                 colours=[(p["upper_colour"], p["lower_colour"]) for p in people])
 
 
+class Console:
+    """Prints one line for each answer while a camera runs."""
+
+    def notify(self, kind, fields):
+        if kind in ("result", "refined"):
+            for p in fields.get("people") or []:
+                print(kind, fields.get("job_id"), ", ".join(f"{k}: {v}" for k, v in p.items()), flush=True)
+
+    def preview(self, *_):
+        pass
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("video", type=Path)
+    ap.add_argument("video", help="a video file, or camera:0 for the first USB camera (camera:/dev/video2 for a path)")
+    ap.add_argument("--consent-confirmed", action="store_true", help="needed for a camera: everybody in view has agreed")
     ap.add_argument("detector")
     ap.add_argument("out", type=Path)
     ap.add_argument("--fast", action="store_true")
@@ -60,6 +74,9 @@ if __name__ == "__main__":
     ap.add_argument("--crowd", type=int, default=0, help="with --serial: keep detecting while the model runs from this many people in view, 0 is off")
     ap.add_argument("--max-blind", type=float, default=3.0, help="with --serial: keep a visible person's track through a pause this long")
     args = ap.parse_args()
+    camera = args.video.startswith("camera:")
+    if camera and not args.consent_confirmed:
+        ap.error("a camera needs --consent-confirmed, because pictures of people are saved in the output folder")
     client = make_fast_client(args.attrs) if args.fast else (make_short_client(args.server) if args.short else make_client(args.server))
     gate = dict(capacity=8, max_wait=args.max_wait, threshold=args.threshold, hits=args.hits, best_crop=True,
                 max_blind=args.max_blind if args.serial else 0.)
@@ -67,6 +84,12 @@ if __name__ == "__main__":
         gate = LooksGate(OsnetLooks(args.looks), **gate)
     else:
         gate = MergingGate(min_similarity=args.merge_sim, **gate) if args.merge else PersonGate(**gate)
-    run(VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width), YoloCrops(args.detector),
-        gate, client, args.out, dict(detector=args.detector, vlm=args.model_id), serial=args.serial, second_look=args.second_look, crowd=args.crowd)
+    source = (LiveCamera(args.video.split(":", 1)[1], args.fps, args.max_seconds, args.max_width) if camera
+              else VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width))
+    try:
+        run(source, YoloCrops(args.detector), gate, client, args.out, dict(detector=args.detector, vlm=args.model_id),
+            dashboard=Console() if camera else None, serial=args.serial, second_look=args.second_look, crowd=args.crowd)
+    except KeyboardInterrupt:
+        if not camera:
+            raise
     print(json.dumps(summarise(args.out)))
