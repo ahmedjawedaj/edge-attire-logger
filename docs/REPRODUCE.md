@@ -59,6 +59,11 @@ python training/train_attrs2.py && python training/eval_student.py
 
 Distils a ResNet-50 teacher into MobileNetV3-small. See [FAST_PATH.md](FAST_PATH.md).
 
+## Recognise people who come back
+
+`scripts/video_run.py` takes `--reid models/osnet_x0_25_msmt17.onnx`. Somebody who was described before gets the old answer without a
+model call, see [`src/returning.py`](../src/returning.py). The vectors stay in memory and are gone when the program ends.
+
 ## Known issues
 
 Native Linux conversion of the pinned 2B source does not reproduce the frozen decoder hash exactly. The
