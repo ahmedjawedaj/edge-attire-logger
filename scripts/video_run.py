@@ -24,11 +24,13 @@ def summarise(out):
     drops = [e for e in events if e["kind"] == "drop"]
     lat = [r["first_seen_to_post_s"] for r in results if r.get("first_seen_to_post_s") is not None]
     people = [p for r in results for p in r["people"]]
+    refined = [e["first_seen_to_refined_s"] for e in events if e["kind"] == "refined" and e["people"]]
     pq = lambda v, q: round(sorted(v)[min(len(v) - 1, int(q * len(v)))], 2) if v else None
     return dict(frames=len(frames), detector_ms_median=round(1000 * statistics.median([f["detector_s"] for f in frames]), 1) if frames else None,
                 max_people_in_frame=max((f["detections"] for f in frames), default=0), candidates=len(cands),
                 logged=len(lat), dropped=len(drops), latency_s_median=pq(lat, .5), latency_s_p95=pq(lat, .95),
                 latency_s_max=round(max(lat), 2) if lat else None,
+                refined=len(refined), refined_s_median=pq(refined, .5), refined_s_p95=pq(refined, .95),
                 colours=[(p["upper_colour"], p["lower_colour"]) for p in people])
 
 
@@ -51,6 +53,7 @@ if __name__ == "__main__":
     ap.add_argument("--hits", type=int, default=2)
     ap.add_argument("--merge", action="store_true", help="merge re-found tracks into one id")
     ap.add_argument("--merge-sim", type=float, default=0.80)
+    ap.add_argument("--second-look", type=float, default=0., help="with --serial --short: look at each person again after this many seconds, 0 is off")
     ap.add_argument("--max-blind", type=float, default=3.0, help="with --serial: keep a visible person's track through a pause this long")
     args = ap.parse_args()
     client = make_fast_client(args.attrs) if args.fast else (make_short_client(args.server) if args.short else make_client(args.server))
@@ -58,5 +61,5 @@ if __name__ == "__main__":
                 max_blind=args.max_blind if args.serial else 0.)
     run(VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width), YoloCrops(args.detector),
         MergingGate(min_similarity=args.merge_sim, **gate) if args.merge else PersonGate(**gate), client, args.out,
-        dict(detector=args.detector, vlm=args.model_id), serial=args.serial)
+        dict(detector=args.detector, vlm=args.model_id), serial=args.serial, second_look=args.second_look)
     print(json.dumps(summarise(args.out)))

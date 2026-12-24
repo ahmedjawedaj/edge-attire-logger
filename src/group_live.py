@@ -84,6 +84,13 @@ class GroupDashboard:
             return
         job = row["job_id"]
         track = int(job.split("-")[-1])
+        if kind == "refined":  # a second look at someone already on the list
+            if row["people"]:
+                for entry in stats["recent"]:
+                    if entry["id"] == track:
+                        entry["people"] = row["people"]
+            self.flush()
+            return
         person = f"G{self.run_dir.name[:10]}-{track}"
         people, rel = [], None
         if kind == "candidate":

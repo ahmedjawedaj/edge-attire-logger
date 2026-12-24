@@ -37,7 +37,7 @@ class YoloCrops:
         return result
 
 
-def describe(client, sink, job, jpeg):
+def describe(client, sink, job, jpeg, looks=None):
     start = time.monotonic()
     result = client.describe(jpeg)
     job.update(queue_s=start-job["enqueue_mono"], vlm_s=time.monotonic()-start, start_mono=start, error=result["error"])
@@ -53,17 +53,25 @@ def describe(client, sink, job, jpeg):
             status = "ambiguous_crop"
     job.update(parse_status=status, violations=violations)
     posted = sink.post(job, parsed if status == "ok" else None)
+    if looks is not None and status == "ok":
+        looks[job["track_id"]] = (job, result["response"])
     return dict(job_id=job["job_id"], status=status, vlm_s=job["vlm_s"],
                 queue_s=job["queue_s"], records=job["n_records_posted"],
                 people=parsed["people"] if status == "ok" else [],
                 first_seen_to_post_s=posted-job["first_seen"] if status == "ok" else None)
 
 
-def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False):
+def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0.):
+    """second_look > 0 describes each person once more, that many seconds after the first crop, and logs the combined answer
+    as a "refined" event. It runs only while everybody in view already has a first answer, so nobody waits for it."""
     from contextlib import closing
+    if second_look and not (serial and hasattr(client, "combine")):
+        raise ValueError("a second look needs serial mode and a client that can combine two answers")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=False)
     pending = {}
+    looks = {} if second_look else None  # track id -> (job, first response), until its second look
+    settled = set()  # track ids that have a first answer or were dropped
     with closing(RecordSink(out, out.name, "optimized", model_ids)) as sink, \
             (out/"events.jsonl").open("w", buffering=1) as trace, ThreadPoolExecutor(1) as worker:
         lock = threading.RLock()  # the worker takes events while the frame loop adds them
@@ -77,6 +85,7 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
         def discard(drops, depth):
             for reason, event in drops:
                 job = pending.pop(event.track_id)
+                settled.add(event.track_id)
                 log("drop", reason=reason, job_id=job["job_id"], depth=depth)
 
         future = None
@@ -92,9 +101,34 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                         return
                     job = pending.pop(event.track_id)
                     log("dispatch", job_id=job["job_id"], depth=depth)
-                log("result", **describe(client, sink, job, event.detection.crop))
+                log("result", **describe(client, sink, job, event.detection.crop, looks))
+                settled.add(event.track_id)
                 if serial:
                     return  # look at a fresh frame before the next person, or a queue would blind the tracker
+
+        def look_again(frame, detections):
+            alias = getattr(gate, "alias", {})
+            seen = {alias.get(k, k): box for k, box in gate.visible.items()}
+            if pending or not settled.issuperset(seen):
+                return
+            ready = [k for k in seen if k in looks and frame.capture_mono - looks[k][0]["capture_mono"] >= second_look]
+            if not ready:
+                return
+            k = min(ready, key=lambda k: looks[k][0]["capture_mono"])
+            job, first = looks.pop(k)
+            crop = next(d.crop for d in detections if d.box == seen[k])
+            key = job["job_id"] + "-look2"
+            sink.save_input_frame(key, crop)
+            start = time.monotonic()
+            result = client.describe(crop)
+            sink.save_exchange(key, result["request"], result["response"])
+            people = []
+            if not result["error"]:
+                choice = client.combine(first, result["response"])["choices"][0]
+                people = parse_and_check(choice["message"]["content"], choice["finish_reason"])[1]["people"]
+            done = time.monotonic()
+            log("refined", job_id=job["job_id"], error=result["error"], people=people, vlm_s=done-start,
+                look_gap_s=frame.capture_mono-job["capture_mono"], first_seen_to_refined_s=done-job["first_seen"])
 
         def dispatch():
             nonlocal future
@@ -140,6 +174,8 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                 # after the next frame is read means that frame is fresh.
                 future.result()
                 future = None
+            elif second_look:
+                look_again(frame, detections)
         while True:
             if future is not None:
                 future.result()

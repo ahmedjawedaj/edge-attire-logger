@@ -116,7 +116,12 @@ def parse_joint(choice, thr=None):
     words = choice["message"]["content"].split("</think>")[-1].split()
     if len(words) < 3 or words[2] not in JOINT:
         return None
-    probs, thr = letter_probs(choice) or {words[2]: 1.0}, thr or {}
+    return decide_joint(words[:2], letter_probs(choice) or {words[2]: 1.0}, thr)
+
+
+def decide_joint(words, probs, thr=None):
+    """Turn the two colour words and the letter probabilities into one description."""
+    thr = thr or {}
     outer = {o: sum(p for c, p in probs.items() if JOINT[c][0] == o) for o in JOINT_OUTER}
     worn = max(JOINT_OUTER[1:], key=outer.get)
     yes = {n: sum(p for c, p in probs.items() if JOINT[c][i]) for i, n in ((1, "bag"), (2, "glasses"), (3, "hat"))}
@@ -189,7 +194,19 @@ class ShortVLMClient:
             person, extra = apply_thresholds(person, extra, token_probs(d["choices"][0]), self.thr)
         response = {"choices": [{"message": {"content": json.dumps({"people": [person]})}, "finish_reason": "stop"}],
                     "model": "edgelog-vlm08", "extra": extra}
+        if self.joint:  # kept so that a second look at the same person can be combined with this one
+            raw = d["choices"][0]
+            words = raw["message"]["content"].split("</think>")[-1].split()
+            response["joint"] = {"words": words[:2], "letters": letter_probs(raw) or {words[2]: 1.0}, "tall": crop_h >= self.min_thr_height}
         return self._out(jpeg, t0, response, None)
+
+    def combine(self, first, second):
+        """Two looks at one person. Colours stay with the first look, where the legs are in view. Outerwear, bag, glasses and
+        hat use the mean probability of both looks, because the second one is usually closer to the face."""
+        a, b = first["joint"], second["joint"]
+        letters = {c: (a["letters"].get(c, 0.0) + b["letters"].get(c, 0.0)) / 2 for c in {*a["letters"], *b["letters"]}}
+        person, extra = decide_joint(a["words"], letters, self.thr if a["tall"] or b["tall"] else None)
+        return {**second, "choices": [{"message": {"content": json.dumps({"people": [person]})}, "finish_reason": "stop"}], "extra": extra}
 
     def _out(self, jpeg, t0, response, error):
         t1 = self.clock.monotonic()
