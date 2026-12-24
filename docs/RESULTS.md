@@ -95,6 +95,19 @@ call, 1.07 s median).
 `--looks` is the setting for groups. Three joins were made in these clips, two right and one wrong. The hard negative stream (141 s,
 nobody in view, lights, shadows and moving objects) gave 0 records.
 
+Run H on the Pi with other settings, full 11 minute video, `--looks` and second look on, 24 December:
+
+| Setting | Visits | Records | First record, median | Right, first / second look | Power |
+|---|---|---|---|---|---|
+| Detector threshold 0.35 | 32 of 32 | 34 | 1.08 s | 81.9 / 81.9 | 2.80 W |
+| **Detector threshold 0.50 (used)** | 32 of 32 | 34 | 1.08 s | 81.9 / 81.9 | 2.80 W |
+| Detector threshold 0.70 | 32 of 32 | 33 | 1.08 s | 81.9 / 81.9 | 2.87 W |
+| 8 frames per second instead of 4 | 32 of 32 | 36 | 0.94 s | 76.9 / 80.6 | 3.14 W |
+| Video darkened (gamma 2.2, 55 percent brightness) | 32 of 32 | 34 | 1.09 s | 68.1 / 72.5 | 2.63 W |
+
+In the dark video one of the two extra records is a real repeat of the same man. With 8 frames per second people are described while
+they are still far away or half in the picture.
+
 ## Fast path, no VLM
 
 Counts are records, not people. One person in a group can have several.
@@ -117,7 +130,7 @@ people, bag present 81 percent on 25 percent. Outerwear is always unknown.
 - **Target.** The goal was 90 percent. It was not reached. Most errors are colour. In 20 of the 29
   colour mistakes the clothes are grey and the model says white, black or blue. Pink is called red.
 - **Distance.** Glasses and hat are unreliable for people shorter than about 70 pixels.
-- **Another published figure.** A different internal model line reports 86.3 percent on the same task. Its
+- **The 2B system.** V10, the main system of the project, uses the 2B model and reports 86.3 percent on the same task. Its
   training script stops if a test person is in the labels, and the label file has none, so there is no sign of
   training on them. Its crop size and quantisation were chosen on crops of the same eight people, so the figure may
   be optimistic. It has not been reproduced here.
