@@ -103,6 +103,7 @@ class GroupDashboard:
             return
         person = f"G{self.run_dir.name[:10]}-{track}"
         people, rel = [], None
+        known = kind == "result" and row["status"] in ("returned", "same_visit")  # recognised: no model call, no model answer on disk
         if kind == "candidate":
             state = "queued"
         elif kind == "dispatch":
@@ -116,7 +117,6 @@ class GroupDashboard:
             stats["queue_len"] = row["depth"]
         else:
             state = "posted" if row["records"] else row["status"]
-            known = row["status"] in ("returned", "same_visit")  # recognised, no model call and no model answer on disk
             stats["failures"] += int(not row["records"] and not known)
             stats["active_job"] = None
             stats["posted"] += row["records"]
