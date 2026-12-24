@@ -33,11 +33,16 @@ not there. The labels were not changed to hide any of them. All 32 visits are in
 |---|---|---|---|---|
 | **V14** (run H, on `main`) | Qwen3.5-0.8B with LoRA | **81.9** | 1.09 s | 2.72 W |
 | V13 (run F) | Qwen3.5-0.8B with LoRA | 72.5 | 1.10 s | 2.76 W |
-| V10 | Qwen3.5-2B, older line, not in this repository | 86.3 | not compared here | not compared here |
+| **V10**, main system of the project | Qwen3.5-2B with LoRA, code in a separate repository | **86.3** | 2.25 s over all records, 5.3 s when the model is needed | 2.83 W |
 
-V10 scores higher on the same labels. Its crop size and quantisation were chosen on crops of these same eight people, so the figure may be
-optimistic ([docs/RESULTS.md](docs/RESULTS.md)). In four crowded clips with 98 people, the looks check raised the people logged
+The project has two model sizes. V10 uses the 2B model and is the most accurate. This repository holds the extension with the smaller
+0.8B model, which answers about five times sooner and is 4 points less accurate. V10's crop size and quantisation were chosen on crops of
+these same eight people, so its figure may be optimistic ([docs/RESULTS.md](docs/RESULTS.md)). In four crowded clips with 98 people, the looks check raised the people logged
 from 58 to 72 and cut repeats from 20 to 16.
+
+**More tests of V14 on the Pi, 24 December.** Detector thresholds from 0.35 to 0.85 all log 32 of 32 visits, with 81.2 to 81.9 percent
+right at 2.78 to 2.87 W. In a darkened copy of the video all 32 visits are still logged, with 68.1 percent right at first and 72.5 after the second look.
+Looking 8 instead of 4 times per second gives a first record after 0.94 s, but only 76.9 percent right, so it is not used.
 
 ## What the model writes
 
@@ -93,8 +98,8 @@ Footage credits: [docs/media/CREDITS.md](docs/media/CREDITS.md).
 
 ## Why this is hard
 
-A camera produces 15 to 30 frames per second. An unmodified 2B parameter vision-language model needs 13 to 19
-seconds per person on a Pi 5. If you send it every frame, the queue grows forever and records arrive long after
+A camera produces 15 to 30 frames per second. The unoptimised 2B parameter vision-language model (16 bit, full frame, thinking on)
+needs about 640 seconds for one frame on a Pi 5, and our early quicker version still took 13 to 19 seconds per person. If you send it every frame, the queue grows forever and records arrive long after
 the person has left. Edge Attire Logger (EdgeLog in code and docs) makes the model call rare and cheap:
 
 1. a **person gate** (INT8 YOLO detector, tracker, re-identification) decides *when* a description is needed,
@@ -106,7 +111,8 @@ the person has left. Edge Attire Logger (EdgeLog in code and docs) makes the mod
 
 | Path | Time per new person | Notes |
 |---|---|---|
-| Baseline VLM (Qwen3.5-2B, full frame) | 13 to 19 s | the starting point |
+| Unoptimised baseline (Qwen3.5-2B, 16 bit, full frame) | 640 s per frame | the starting point of the project |
+| First version of this repository (Qwen3.5-2B) | 13 to 19 s | the starting point here |
 | **VLM path** (0.8B LoRA, run H, 96x192 crop plus head strip) | **0.77 s mean, 0.83 s max** per call, 1.09 s median and 1.97 s max from first seen to posted | 32 of 32 visits logged, 0 false records, 2 extra records for real people who are not in the labels, 2.72 W, 53 J per record |
 | Fast path (no VLM, distilled attribute network) | 0.47 s median, 0.67 s max | colour accuracy about 80 percent upper, 75 percent lower on Market-1501 |
 
@@ -163,7 +169,7 @@ Diagram source: [docs/diagrams/readme_journey.mmd](docs/diagrams/readme_journey.
 
 | Stage | What changed | Time per person | What it taught us |
 |---|---|---|---|
-| 1. Baseline | Qwen3.5-2B, full frames, free-form JSON, no prompt cache | 13 to 19 s | The queue grows without bound when the model is slower than people arrive. |
+| 1. First version | Qwen3.5-2B, full frames, free-form JSON, no prompt cache | 13 to 19 s | The queue grows without bound when the model is slower than people arrive. |
 | 2. Person gate | YOLO detector, tracker and re-identification decide when to call the model, one call per visit | calls become rare | Empty scenes cost nothing and overload becomes a counted event, not a backlog. |
 | 3. Cheaper call | Send the person crop, quantise to Q4_K_M with a Q8_0 projector, pin llama.cpp, short answers | 2.5 s per call on the 2B model | Image tokens and decode dominate the cost. |
 | 4. Fast path | MobileNetV3-small distilled from ResNet-50, no VLM at all | 0.47 s median | Fast, but weak on glasses, no outerwear and colour only about 80 percent. Kept as an alternative. |
