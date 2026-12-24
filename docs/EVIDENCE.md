@@ -5,7 +5,7 @@ What was run, on which machine, and what came out. Pictures and videos have head
 | Item | Machine | Source |
 |---|---|---|
 | Accuracy table and visit list below | Raspberry Pi 5, 8 GB, CPU only | 667.6 s ChokePoint test video, 32 visits, 8 people |
-| `people_v14.jpg`, `test_people.png` | same Pi run | same |
+| `test_people.png` | same Pi run | same |
 | `pipeline_steps.png` | Raspberry Pi 5, run B | same video, run of 23 December 2026 |
 | `demo_door`, `demo_store`, `demo_own` videos | cloud CPU, 2 threads | ChokePoint, Intel sample videos, our own recording |
 | Box shift test, group clips, `duplicate_fix.png` | cloud CPU, 2 threads | as named |
