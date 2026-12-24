@@ -102,11 +102,12 @@ Run H on the Pi with other settings, full 11 minute video, `--looks` and second 
 | Detector threshold 0.35 | 32 of 32 | 34 | 1.08 s | 81.9 / 81.9 | 2.80 W |
 | **Detector threshold 0.50 (used)** | 32 of 32 | 34 | 1.08 s | 81.9 / 81.9 | 2.80 W |
 | Detector threshold 0.70 | 32 of 32 | 33 | 1.08 s | 81.9 / 81.9 | 2.87 W |
+| Detector threshold 0.85 | 32 of 32 | 33 | 1.09 s | 81.2 / 80.6 | 2.78 W |
 | 8 frames per second instead of 4 | 32 of 32 | 36 | 0.94 s | 76.9 / 80.6 | 3.14 W |
 | Video darkened (gamma 2.2, 55 percent brightness) | 32 of 32 | 34 | 1.09 s | 68.1 / 72.5 | 2.63 W |
 
-In the dark video one of the two extra records is a real repeat of the same man. With 8 frames per second people are described while
-they are still far away or half in the picture.
+In the dark video one of the two extra records is a real repeat of the same man. With 8 frames per second the picture is taken about
+0.3 s earlier. The boxes are not smaller, so why the score drops is open.
 
 ## Fast path, no VLM
 
