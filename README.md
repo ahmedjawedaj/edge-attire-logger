@@ -22,9 +22,9 @@ faces, no identities.
 [Quick start](#quick-start-any-laptop-no-gpu-no-model-download)
 
 **Eight people it was tested on.** The first visit of each one. 33 of 40 answers match the label, and the 7 that do not are
-marked in amber with both words:
+marked with a red cross. Label is the right answer, Model is what the Pi wrote:
 
-![Photo cards of the eight test people with the answers of the model. Two people have all five answers right, five have one mistake and one has two](docs/media/people_v14.jpg)
+![Table for each of the eight test people with the label and the answer of the model. Two people have all five answers right, five have one mistake and one has two](docs/media/test_people.png)
 
 Four of the seven are trouser colours, two are shades of a top (pink called red, grey called black) and one is a hoodie that is
 not there. The labels were not changed to hide any of them. All 32 visits are in [docs/EVIDENCE.md](docs/EVIDENCE.md).
