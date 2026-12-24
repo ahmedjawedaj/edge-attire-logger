@@ -112,8 +112,8 @@ def parse_joint(choice, thr=None):
 
 
 class ShortVLMClient:
-    def __init__(self, server="http://127.0.0.1:8080", size=(128, 256), max_tokens=6, system=SYSTEM, timeout=60, clock=time, thresholds=None, min_thr_height=100, fovea=False, joint=False):
-        self.joint = joint
+    def __init__(self, server="http://127.0.0.1:8080", size=(128, 256), max_tokens=6, system=SYSTEM, timeout=60, clock=time, thresholds=None, min_thr_height=100, fovea=False, joint=False, locator=None):
+        self.joint, self.locator = joint, locator
         max_tokens = 3 if joint else max_tokens
         self.fovea = fovea
         self.url = server.rstrip("/") + "/v1/chat/completions"
@@ -130,7 +130,7 @@ class ShortVLMClient:
         if image is None:
             return self._out(jpeg, t0, None, "request_error: undecodable crop")
         crop_h = image.shape[0]
-        small = foveated_input(image, self.size) if self.fovea else cv2.resize(image, self.size)
+        small = foveated_input(image, self.size, self.locator) if self.fovea else cv2.resize(image, self.size)
         b64 = base64.b64encode(cv2.imencode(".jpg", small, [cv2.IMWRITE_JPEG_QUALITY, 92])[1].tobytes()).decode()
         image_part = {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}}
         if self.system is None:  # v3 format: image only, the server template adds the rest
@@ -167,14 +167,16 @@ class ShortVLMClient:
                 "preprocess_s": 0.0, "t_send_mono": t0, "t_recv_mono": t1, "n_images": 1}
 
 
-def foveated_input(image, size):
+def foveated_input(image, size, locator=None):
     """Body at the model size plus a head strip stacked on top, so glasses stay visible at 96 px wide. Must match training (make_input)."""
+    head = locator.strip(image, (size[0], 64)) if locator else None  # from the full resolution crop
     h, w = image.shape[:2]
     if h > 256:
         image = cv2.resize(image, (max(8, round(w * 256 / h)), 256), interpolation=cv2.INTER_AREA)
         h, w = image.shape[:2]
     body = cv2.resize(image, size, interpolation=cv2.INTER_CUBIC)
-    head = cv2.resize(image[:max(8, int(h * .2)), int(w * .15):int(w * .85)], (size[0], 64), interpolation=cv2.INTER_CUBIC)
+    if head is None:
+        head = cv2.resize(image[:max(8, int(h * .2)), int(w * .15):int(w * .85)], (size[0], 64), interpolation=cv2.INTER_CUBIC)
     return np.concatenate([head, body], 0)
 
 
@@ -184,4 +186,8 @@ def make_short_client(server="http://127.0.0.1:8080"):
     thr = os.environ.get("VLM_THR", "")
     thresholds = None if thr == "off" else parse_thresholds(thr)
     min_h = int(os.environ.get("VLM_THR_MIN_H", "100"))
-    return ShortVLMClient(server, (w, h), system={"v1": SYSTEM_V1, "v3": None, "v4": None}.get(fmt, SYSTEM), thresholds=thresholds, min_thr_height=min_h, fovea=os.environ.get("VLM_FOVEA", "") == "1", joint=fmt == "v4")
+    locator = None
+    if fmt == "v5":  # run G: the head strip is cut by a head locator
+        from src.head_crop import HeadLocator
+        locator = HeadLocator(os.environ.get("VLM_HEAD", "models/pose_int8_160.onnx"))
+    return ShortVLMClient(server, (w, h), system={"v1": SYSTEM_V1, "v3": None, "v4": None, "v5": None}.get(fmt, SYSTEM), thresholds=thresholds, min_thr_height=min_h, fovea=os.environ.get("VLM_FOVEA", "") == "1", joint=fmt in ("v4", "v5"), locator=locator)
