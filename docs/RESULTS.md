@@ -122,6 +122,9 @@ A match needs a likeness of 0.80 and a lead of 0.05 over the next person. On 180
 | 0.80 | 118 | 5 | 14 |
 | **0.80 and a lead of 0.05 (used)** | 114 | **1** | 20 |
 
+A match with the person of the latest record writes no record at all, so since 25 December it needs 0.85. In one crowd run two people had been lost
+by such matches at 0.81. With the new limit the 180 visits give 114 right, 0 wrong and 21 described again, and the repeated crowd run had no wrong match.
+
 The rule was chosen on these 180 visits and on the same video, so a new door can give other numbers.
 
 ### Motion check (`--motion`), on the Pi, 24 December
@@ -135,6 +138,29 @@ The rule was chosen on these 180 visits and on the same video, so a new door can
 | Board power, energy per record | 2.58 W, 51 J | **2.27 W, 45 J** |
 
 One run each. A person who stands still when the program starts is found by the regular check every two seconds.
+
+### Fast answer, then a check by the 2B (`--check-server`), on the Pi, 25 December
+
+Run J is the recipe of run H with Qwen3.5-2B. It is more accurate and needs 1.74 s per call instead of 0.77 s. Alone it is too slow for
+groups. With `--check-server` run H answers first, and run J describes the same picture again when nobody is in view. Its answer replaces
+the first one, also for people who come back later.
+
+| On the Raspberry Pi 5 | Run H | Run J alone | Run H, checked by run J |
+|---|---:|---:|---:|
+| 180 labelled visits, single pictures, right details | 82.0 | **85.5** (+3.5, interval 1.8 to 5.4) | the check gives the run J answer |
+| 11 minute video, 8 people: first answer / final answer | 82.5 / 83.1 | 82.5 / 82.5 | 81.2 / 82.5 |
+| Four crowded clips: people logged of 98 | 69 to 74 | 36 | 70 and 71 (two runs) |
+| Crowded clips, right details: first answer / final answer | | | 86.5 / **90.9** and 86.4 / **91.1** |
+| First seen to record, new person, video | 1.11 s | 2.08 s | 1.10 s, corrected after 4.7 s |
+| Board power on the video | 2.27 W | 2.29 W | 2.40 W |
+| Peak memory of the model servers | 1.5 GB | 3.0 GB | 4.4 GB |
+
+- The gain in the crowds is above zero in both runs (intervals by person 0.8 to 8.0 and 1.8 to 7.5), mostly in outerwear. The crowd clothing
+  key was drafted with an AI assistant and has not been checked by a second person.
+- The 11 minute video shows no gain. It has eight people, and with `--reid` one wrong colour counts for all visits of a person.
+- In a crowd nobody is corrected until the view is empty, here after 40 s or more.
+- Mixing the probabilities of both models was no better than run J alone (85.1 against 85.5).
+- The rules for these tests were written down before the results were read.
 
 Run H on the Pi with other settings, full 11 minute video, `--looks` and second look on, 24 December:
 
