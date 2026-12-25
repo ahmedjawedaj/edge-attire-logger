@@ -216,19 +216,20 @@ class ShortVLMClient:
 
 def foveated_input(image, size, locator=None):
     """Body at the model size plus a head strip stacked on top, so glasses stay visible at 96 px wide. Must match training (make_input)."""
-    head = locator.strip(image, (size[0], 64)) if locator else None  # from the full resolution crop
+    rows, top = max(64, size[1] // 3 // 32 * 32), max(256, size[1] * 4 // 3)  # 64 and 256 at 96x192, twice that at 192x384
+    head = locator.strip(image, (size[0], rows)) if locator else None  # from the full resolution crop
     h, w = image.shape[:2]
-    if h > 256:
-        image = cv2.resize(image, (max(8, round(w * 256 / h)), 256), interpolation=cv2.INTER_AREA)
+    if h > top:
+        image = cv2.resize(image, (max(8, round(w * top / h)), top), interpolation=cv2.INTER_AREA)
         h, w = image.shape[:2]
     body = cv2.resize(image, size, interpolation=cv2.INTER_CUBIC)
     if head is None:
-        head = cv2.resize(image[:max(8, int(h * .2)), int(w * .15):int(w * .85)], (size[0], 64), interpolation=cv2.INTER_CUBIC)
+        head = cv2.resize(image[:max(8, int(h * .2)), int(w * .15):int(w * .85)], (size[0], rows), interpolation=cv2.INTER_CUBIC)
     return np.concatenate([head, body], 0)
 
 
-def make_short_client(server="http://127.0.0.1:8080"):
-    w, h = (int(x) for x in os.environ.get("VLM_SIZE", "96x192").split("x"))
+def make_short_client(server="http://127.0.0.1:8080", size=None):
+    w, h = (int(x) for x in (size or os.environ.get("VLM_SIZE", "96x192")).split("x"))
     fmt = os.environ.get("VLM_PROMPT", "v2")
     thr = os.environ.get("VLM_THR", "")
     thresholds = None if thr == "off" else parse_thresholds(thr)

@@ -78,6 +78,8 @@ if __name__ == "__main__":
     ap.add_argument("--motion", action="store_true", help="run the person detector only when something moved or somebody is in view")
     ap.add_argument("--reid", help="OSNet x0.25 ONNX file: people who come back get their old answer, without a model call")
     ap.add_argument("--reid-same", type=float, default=.80, help="with --reid: how alike two pictures of one person must be")
+    ap.add_argument("--check-server", help="with --short: a second model server that checks every answer when nobody is in view")
+    ap.add_argument("--check-size", default="96x192", help="picture size of the check model")
     ap.add_argument("--second-look", type=float, default=0., help="with --serial --short: look at each person again after this many seconds, 0 is off")
     ap.add_argument("--crowd", type=int, default=0, help="with --serial: keep detecting while the model runs from this many people in view, 0 is off")
     ap.add_argument("--max-blind", type=float, default=3.0, help="with --serial: keep a visible person's track through a pause this long")
@@ -104,7 +106,8 @@ if __name__ == "__main__":
     try:
         run(source, detector, gate, client, args.out, dict(detector=args.detector, vlm=args.model_id),
             dashboard=board or (Console() if camera else None), serial=args.serial, second_look=args.second_look, crowd=args.crowd,
-            returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None)
+            returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None,
+            check=make_short_client(args.check_server, args.check_size) if args.check_server else None)
     except KeyboardInterrupt:
         if not camera:
             raise

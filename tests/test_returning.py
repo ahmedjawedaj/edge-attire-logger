@@ -23,6 +23,7 @@ class Angle:
         return np.array([math.cos(a), math.sin(a)])
 
 
+# fps=.05 in the replays below: a frame is dropped only when it is more than 20 seconds late, so a slow machine loses none.
 class ReturningTest(unittest.TestCase):
     def test_limit_and_best_match(self):
         r = Returning(Angle(), same=.8)
@@ -46,6 +47,14 @@ class ReturningTest(unittest.TestCase):
             r.add(key, r.find(bytes([angle]))[2], ATTRS)
         self.assertIsNotNone(r.find(bytes([10]))[0])
 
+    def test_the_latest_person_needs_a_closer_match(self):
+        r = Returning(Angle())
+        r.add("a", r.find(bytes([0]))[2], ATTRS)
+        self.assertIsNone(r.find(bytes([35]))[0])  # 0.82, and a wrong match would lose a person
+        self.assertEqual(r.find(bytes([30]))[0], "a")  # 0.87
+        r.add("b", r.find(bytes([120]))[2], ATTRS)
+        self.assertEqual(r.find(bytes([35]))[0], "a")  # somebody else was logged since, a match keeps the record
+
     def test_same_visit_needs_no_second_record(self):
         r = Returning(Angle())
         v = r.find(bytes([0]))[2]
@@ -67,7 +76,7 @@ class ReturningTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root/"frame").write_bytes(b"x")
-            source = ReplaySource(dict(stream_id="s", fps=2, frames=[dict(t=i*.5, path="frame") for i in range(len(angles))]), root)
+            source = ReplaySource(dict(stream_id="s", fps=.05, frames=[dict(t=i*.05, path="frame") for i in range(len(angles))]), root)
             n = iter(range(len(angles)))
 
             def detector(_):
@@ -96,7 +105,7 @@ class ReturningTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root/"frame").write_bytes(buffer.getvalue())
-            source = ReplaySource(dict(stream_id="s", fps=2, frames=[dict(t=i*.5, path="frame") for i in range(4)]), root)
+            source = ReplaySource(dict(stream_id="s", fps=.05, frames=[dict(t=i*.05, path="frame") for i in range(4)]), root)
             n, looks = iter(range(4)), iter([0, 90, 5, 6])
             board = GroupDashboard(root, 20, "detector.onnx")
             run(source, lambda _: [Detection(((i := next(n))*50, 0, i*50+40, 80), .9, buffer.getvalue())], PersonGate(hits=1),
@@ -105,6 +114,29 @@ class ReturningTest(unittest.TestCase):
             stats = json.loads((root/"pipeline_stats.json").read_text())
             self.assertEqual((stats["posted"], stats["returned"], stats["failures"]), (3, 2, 0))
             self.assertIn("back again", (root/"events.jsonl").read_text())
+
+    def test_the_check_model_corrects_the_answer_that_is_reused(self):
+        better = dict(ATTRS, upper_colour="blue")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root/"frame").write_bytes(b"image")
+            source = ReplaySource(dict(stream_id="s", fps=.05, frames=[dict(t=i*.25, path="frame") for i in range(12)]), root)
+            n, looks = iter(range(12)), iter([0, 90, 5])
+            # somebody in frame 0, somebody else in frame 1, then nobody, and the first person again in frame 11
+            boxes = {0: 0, 1: 300, 11: 600}
+
+            def detector(_):
+                i = next(n)
+                return [Detection((boxes[i], 0, boxes[i]+40, 80), .9, b"crop")] if i in boxes else []
+
+            check = MockVLM(answer=json.dumps(dict(people=[better])))
+            run(source, detector, PersonGate(hits=1), MockVLM(answer=json.dumps(dict(people=[ATTRS]))), root/"out", {}, serial=True,
+                returning=Returning(lambda _: Angle()(bytes([next(looks)]))), check=check)
+            events = [json.loads(x) for x in (root/"out"/"events.jsonl").read_text().splitlines()]
+            self.assertEqual(check.calls, 2)
+            back = [e for e in events if e.get("status") == "returned"]
+            self.assertEqual([e["people"][0]["upper_colour"] for e in back], ["blue"])
+            self.assertEqual([e["source"] for e in events if e["kind"] == "refined"], ["check", "check"])
 
     def test_off_by_default(self):
         self.assertEqual(self.play([0, 90, 5], None)[:2], (3, 3))

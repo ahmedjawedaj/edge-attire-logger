@@ -88,6 +88,11 @@ in the browser. Start `python -m dashboard.app --live-dir FOLDER --port 8090` in
 Both were tested on the Raspberry Pi 5 with run H. To see the page on another computer, forward the port:
 `ssh -L 8090:127.0.0.1:8090 USER@PI`.
 
+## Check by a larger model
+
+Start a second `llama-server` with the 2B model on port 8083 and the same template, then add `--check-server http://127.0.0.1:8083`. Both servers
+together need about 4.4 GB of memory. Leave out `--second-look`, the check replaces it.
+
 ## Known issues
 
 Native Linux conversion of the pinned 2B source does not reproduce the frozen decoder hash exactly. The
