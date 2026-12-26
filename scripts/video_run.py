@@ -82,8 +82,10 @@ if __name__ == "__main__":
     if args.group:
         args.crowd, args.max_wait = 2, 120.
     client = make_fast_client(args.attrs) if args.fast else (make_short_client(args.server) if args.short else make_client(args.server))
+    check = make_short_client(args.check_server, args.check_size) if args.check_server else None
     if args.mean_colours:
-        client.mean_colours = True
+        for c in filter(None, (client, check)):
+            c.mean_colours = True
     gate = dict(capacity=64 if args.group else 8, max_wait=args.max_wait, threshold=args.threshold, hits=args.hits, best_crop=True,
                 max_blind=args.max_blind if args.serial else 0.)
     if args.looks:
@@ -100,6 +102,6 @@ if __name__ == "__main__":
     run(VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width), detector,
         gate, client, args.out, dict(detector=args.detector, vlm=args.model_id), board, serial=args.serial, second_look=args.second_look, max_looks=args.max_looks, crowd=args.crowd,
         returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None,
-        check=make_short_client(args.check_server, args.check_size) if args.check_server else None, check_two=args.check_two,
+        check=check, check_two=args.check_two,
         check_gate=CheckGate.load(args.check_gate) if args.check_gate else None)
     print(json.dumps(dict(summarise(args.out), detector_skipped=getattr(detector, "skipped", 0))))
