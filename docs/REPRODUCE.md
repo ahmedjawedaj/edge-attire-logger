@@ -86,7 +86,8 @@ Both were tested on the Raspberry Pi 5 with run H. To see the page on another co
 ## Check by a larger model
 
 Start a second `llama-server` with the 2B model on port 8083 and the same template, then add `--check-server http://127.0.0.1:8083`. Both servers
-together need about 4.4 GB of memory. Leave out `--second-look`, the check replaces it.
+together need about 4.6 GB of memory. The best results came from the average of two 2B adapters with `--check-size 192x384 --second-look 0.5 --check-two`,
+the check model then sees both pictures of a person. The average is made with `training/average_adapters.py`, as for V15.
 
 ## Known issues
 

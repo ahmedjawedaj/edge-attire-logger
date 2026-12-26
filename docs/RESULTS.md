@@ -201,10 +201,42 @@ four clips.
 - The second cameras show the same people as the first ones from another side, so they are not fully independent.
 - In the video one of two men who are not in the labels got no record with `--group`, because he was not seen three times.
 - One of three checkable matches of `--reid` in the crowds was wrong in the `--group` run, one of two in the other run.
-- One run each. The rules for these tests were written down before the results were read.
+- `--group` was run three times on the crowded clips (once without and twice with a check model). It gave 92 people and 12 repeats every time. The other
+  columns are one run each. The rules for these tests were written down before the results were read.
 
 Tried in the same night and not used: a brightened picture (82.6 against 82.5), the best picture of the whole walk in a crowd (86.7 against 86.8), a second
 stored picture in a crowd (87.0 against 86.8), and run N, a model with a shorter prompt (83.4, call 0.08 s shorter, 73 of 98 people logged).
+
+### V15 with a check by a 2B that sees two pictures (`--check-two`), on the Pi, 26 December
+
+The check model is now the average of two 2B trainings, run J (96x192 pictures) and run K (the same with 192x384 pictures), used at 192x384. With
+`--check-two` it also sees the picture of the second look. Colours come from the first picture, outerwear, bag, glasses and hat from both.
+
+| 180 labelled visits, right details | One picture | Two pictures |
+|---|---:|---:|
+| Run J, 1.7 s per picture | 85.5 | **87.9** (+2.5, interval 1.4 to 3.6) |
+| Run K, 5.2 s | 86.9 | not run |
+| Run M, run J with the picture encoder trained, 1.7 s | 85.1 | not run |
+| Average of J and M, 1.7 s | 86.5 | not run |
+| **Average of J and K**, 5.1 s | **87.7** (+2.2 over run J, interval -0.1 to 4.3) | not run |
+
+| Raspberry Pi 5, V15 with `--group` | No check | Check by the average of J and K | Check by run K |
+|---|---:|---:|---:|
+| 11 minute video, right details, final | 86.2 | **90.6 and 90.6** (two runs) | 86.2 |
+| Visits logged, returns recognised / wrong | 32 of 32, 19 / 0 | 32 of 32, 19 / 0 | 32 of 32, 19 / 0 |
+| Crowds, people logged of 98, repeats | 92, 12 | 92, 12 | 92, 12 |
+| Crowds, right details, first answer / after the check | 87.8 | 88.6 / 91.8 (interval of the gain 0.8 to 5.8) | 88.2 / **92.3** (2.0 to 6.4) |
+| First seen to record, new person on the video | 1.10 s | 1.10 s, corrected after 14.8 s | 1.12 s, corrected after 14.8 s |
+| Board power, energy per record on the video | 2.23 W, 45 J | 3.4 to 3.5 W, 70 J | 3.5 W, 70 J |
+| Peak memory of the model servers | 1.5 GB | 4.6 GB | 4.6 GB |
+
+- 90.6 percent is 145 of 160 answers, on eight people. The 15 wrong answers in the records are colours of five people, for example a grey shirt called black
+  in all four visits. With so few people the value for new people can be several points lower. The 180 visits say 88 percent, and they include these eight.
+- Run K got the same test and has 86.2. The difference to 90.6 is the trouser colour of three people, so the lead of the average is not proven on this video.
+- With `--reid` a corrected answer is reused when somebody comes back, so one correction can count up to four times.
+- Before the test 92.7 in the crowds was asked for, the value of an earlier run with 69 people. 91.8 with 92 people misses it. On the 66 people that both runs
+  logged the earlier run has 92.4 and this one 90.6.
+- In a crowd nobody gets a second look, so the check sees one picture there, and it comes 90 s after the person (median).
 
 Run H on the Pi with other settings, full 11 minute video, `--looks` and second look on, 24 December:
 

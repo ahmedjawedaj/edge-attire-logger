@@ -26,6 +26,7 @@ the Raspberry Pi 5, the 180 visits on a PC with the same model files:
 | Crowded clips, people logged of 98 | 69 to 74 | **92** with `--group`, 73 without |
 | Crowded clips, repeats | 14 to 22 | **12** with `--group`, 17 without |
 | Model call, new person from first seen to record | 0.77 s, 1.11 s | 0.77 s, 1.10 s |
+| Right details on the video with a check by a 2B model (`--check-two`) | 82.5 to 83.8 | **90.6** in two runs |
 
 With `--group` the camera is never ignored while the model runs, so people are not missed. In a crowd their records come later, after about 11 s
 and not 2.4 s ([details and limits](docs/RESULTS.md)). The picture below and the per-visit pages show V14.
@@ -64,8 +65,9 @@ a record after 0.33 s instead of about 1.1 s, 27 model calls instead of 63 and 2
 the detector runs, the records stay the same and the power falls from 2.58 to 2.27 W. `--dashboard` shows the run live in the browser.
 
 **Fast answer, then a check.** With `--check-server` a 2B model checks every answer when nobody is in view. The first record still comes after about
-1.1 s. In the four crowded clips the share of right details rises from 86 to 91 percent in two runs, on the 11 minute video it does not change
-([details](docs/RESULTS.md)). The 2B file is not in the download folder yet.
+1.1 s. With V15 and `--check-two` the check sees two pictures of a person, and the 11 minute video reaches 90.6 percent in two runs. Another 2B model gets 86.2
+in the same test, and the difference is the trousers of three people, so expect less for new people. In the crowded clips the check lifts the answers
+from 88.6 to 91.8 percent. It costs 4.6 GB of memory and 3.4 W instead of 2.2 W ([details](docs/RESULTS.md)). The 2B file is not in the download folder yet.
 
 **More tests of V14 on the Pi, 24 December.** Detector thresholds from 0.35 to 0.85 all log 32 of 32 visits, with 81.2 to 81.9 percent
 right at 2.78 to 2.87 W. In a darkened copy of the video all 32 visits are still logged, with 68.1 percent right at first and 72.5 after the second look.
@@ -176,7 +178,7 @@ Groups, live on the Raspberry Pi 5, four crowded clips with an answer key (98 pe
 
 **Honest limits.**
 
-- The target was 90 percent and it was not reached. The lead of run H over run F on the 180 visits is 2.4 points, with a 95
+- The target was 90 percent. The small model alone does not reach it. With the 2B check the video has 90.6 (eight people), the 180 visits about 88. The lead of run H over run F on the 180 visits is 2.4 points, with a 95
   percent interval of -0.4 to 5.3, so it is likely and not proven.
 - The errors on these visits guided the training of runs F, G and H, so their scores are probably a little high.
 - The test video has eight people in eight outfits. That is too few to rank models that are close to each other.
@@ -228,7 +230,7 @@ Problems that cost the most time, and the fixes:
 - **Working:** one new person is described in about one second on a Raspberry Pi 5, fully on the device. On the
   11 minute test video 32 of 32 visits were logged with no false records.
 - **Accuracy:** V15 scores 84.3 percent on 180 labelled visits and 86.9 live on the test video. The 90 percent target
-  was not reached. Trouser colour is the weakest attribute.
+  is reached only on that video and only with the 2B check (90.6), not on the 180 visits. Trouser colour is the weakest attribute.
 - **Limits:** one person at a time, because there is one decode slot on four cores. When four people appear at once, the
   last one is posted after about 4.5 s. In crowds `--group` logs 92 of 98 people, about 11 s after they appear, with 12 repeats.
   Glasses and hat are unreliable below about 70 pixels of person height.
