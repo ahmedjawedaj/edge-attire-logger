@@ -8,6 +8,7 @@ import json
 import statistics
 from pathlib import Path
 
+from src.check_gate import CheckGate
 from src.fast_describe import make_fast_client
 from src.short_vlm_client import make_short_client
 from src.group_live import GroupDashboard
@@ -67,6 +68,7 @@ if __name__ == "__main__":
     ap.add_argument("--check-server", help="with --short: a second model server that checks every answer when nobody is in view")
     ap.add_argument("--check-size", default="96x192", help="picture size of the check model")
     ap.add_argument("--check-two", action="store_true", help="with --check-server and --second-look: the check model sees both pictures of a person")
+    ap.add_argument("--check-gate", help="with --check-server: file from training/fit_check_gate.py, check only the answers that are worth it")
     ap.add_argument("--second-look", type=float, default=0., help="with --serial --short: look at each person again after this many seconds, 0 is off")
     ap.add_argument("--crowd", type=int, default=0, help="with --serial: keep detecting while the model runs from this many people in view, 0 is off")
     ap.add_argument("--group", action="store_true", help="with --serial --looks: from two people in view keep looking while the model runs "
@@ -94,5 +96,6 @@ if __name__ == "__main__":
     run(VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width), detector,
         gate, client, args.out, dict(detector=args.detector, vlm=args.model_id), board, serial=args.serial, second_look=args.second_look, crowd=args.crowd,
         returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None,
-        check=make_short_client(args.check_server, args.check_size) if args.check_server else None, check_two=args.check_two)
+        check=make_short_client(args.check_server, args.check_size) if args.check_server else None, check_two=args.check_two,
+        check_gate=CheckGate.load(args.check_gate) if args.check_gate else None)
     print(json.dumps(dict(summarise(args.out), detector_skipped=getattr(detector, "skipped", 0))))

@@ -111,6 +111,17 @@ def letter_probs(choice):
     return {c: p / total for c, p in acc.items()} if total else {}
 
 
+def colour_probs(choice):
+    """Probability of each colour word at the first two answer positions, normalised over the colour words."""
+    out = {}
+    for name, acc in zip(("upper", "lower"), token_probs(choice, 2)):
+        acc = {w: p for w, p in acc.items() if w in COLOUR_WORDS}
+        total = sum(acc.values())
+        if total:
+            out[name] = {w: p / total for w, p in acc.items()}
+    return out if len(out) == 2 else {}
+
+
 def parse_joint(choice, thr=None):
     """Read the v4 answer. Each attribute is decided on its own probability, summed over all letters that contain it."""
     words = choice["message"]["content"].split("</think>")[-1].split()
@@ -197,7 +208,8 @@ class ShortVLMClient:
         if self.joint:  # kept so that a second look at the same person can be combined with this one
             raw = d["choices"][0]
             words = raw["message"]["content"].split("</think>")[-1].split()
-            response["joint"] = {"words": words[:2], "letters": letter_probs(raw) or {words[2]: 1.0}, "tall": crop_h >= self.min_thr_height}
+            response["joint"] = {"words": words[:2], "letters": letter_probs(raw) or {words[2]: 1.0},
+                                 "colours": colour_probs(raw), "tall": crop_h >= self.min_thr_height}
         return self._out(jpeg, t0, response, None)
 
     def combine(self, first, second):
@@ -206,7 +218,9 @@ class ShortVLMClient:
         a, b = first["joint"], second["joint"]
         letters = {c: (a["letters"].get(c, 0.0) + b["letters"].get(c, 0.0)) / 2 for c in {*a["letters"], *b["letters"]}}
         person, extra = decide_joint(a["words"], letters, self.thr if a["tall"] or b["tall"] else None)
-        return {**second, "choices": [{"message": {"content": json.dumps({"people": [person]})}, "finish_reason": "stop"}], "extra": extra}
+        joint = {"words": a["words"], "letters": letters, "colours": a.get("colours", {}), "tall": a["tall"] or b["tall"]}
+        return {**second, "choices": [{"message": {"content": json.dumps({"people": [person]})}, "finish_reason": "stop"}],
+                "extra": extra, "joint": joint}
 
     def _out(self, jpeg, t0, response, error):
         t1 = self.clock.monotonic()
