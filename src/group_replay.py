@@ -80,20 +80,23 @@ def reuse(sink, job, returning, key, likeness, vector, start):
                 likeness=round(likeness, 3), reid_s=posted-start, first_seen_to_post_s=posted-job["first_seen"] if visit else None)
 
 
-def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0., crowd=0, returning=None, check=None):
+def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0., crowd=0, returning=None, check=None, check_two=False):
     """second_look > 0 describes each person once more, that many seconds after the first crop, and logs the combined answer
     as a "refined" event. It runs only while one or two people are in view and all of them already have a first answer.
     crowd > 0, with serial: from this many people in view, detection goes on while the model runs. Answers get slower, but in
     a pause people walk behind each other and are missed or logged twice.
     returning (src/returning.py) recognises people who come back and uses their old answer instead of a model call.
-    check is a second, larger model. It describes the same picture again when nobody is in view, and its answer replaces the first one."""
+    check is a second, larger model. It describes the same picture again when nobody is in view, and its answer replaces the first one.
+    check_two gives it the picture of the second look as well. Colours come from the first picture, the rest from both."""
     from contextlib import closing
     if second_look and not (serial and hasattr(client, "combine")):
         raise ValueError("a second look needs serial mode and a client that can combine two answers")
+    if check_two and not (second_look and hasattr(check, "combine")):
+        raise ValueError("a check with two pictures needs a second look and a check model that can combine two answers")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=False)
     pending = {}
-    checks, checking, last_seen = deque(), None, None  # pictures that wait for the check model
+    checks, checking, last_seen = deque(), None, None  # (job, its pictures, answers so far) that wait for the check model
     looks = {} if second_look else None  # track id -> (job, first response), until its second look
     settled = set()  # track ids that have a first answer or were dropped
     with closing(RecordSink(out, out.name, "optimized", model_ids)) as sink, \
@@ -138,7 +141,7 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                     continue
                 result = describe(client, sink, job, event.detection.crop, looks)
                 if check is not None and result["people"]:
-                    checks.append((job, event.detection.crop))
+                    checks.append((job, [event.detection.crop], []))
                 if returning is not None and result["people"]:
                     returning.add(job["job_id"], vector, result["people"][0])
                 log("result", **result)
@@ -161,6 +164,10 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
             crop = next(d.crop for d in detections if d.box == seen[k])
             key = job["job_id"] + "-look2"
             sink.save_input_frame(key, crop)
+            if check_two:
+                for other, crops, _ in checks:
+                    if other is job:
+                        crops.append(crop)
             start = time.monotonic()
             result = client.describe(crop)
             sink.save_exchange(key, result["request"], result["response"])
@@ -174,18 +181,23 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
             log("refined", job_id=job["job_id"], error=result["error"], people=people, vlm_s=done-start,
                 look_gap_s=frame.capture_mono-job["capture_mono"], first_seen_to_refined_s=done-job["first_seen"])
 
-        def check_one(job, crop):
-            key, start = job["job_id"] + "-check", time.monotonic()
-            result, people = check.describe(crop), []
+        def check_one(job, crops, answers):
+            """One picture. With a second one left the job goes back to the front, so that a new person waits for one call at most."""
+            key = job["job_id"] + ("-check2" if answers else "-check")
+            result, people = check.describe(crops[len(answers)]), []
             sink.save_exchange(key, result["request"], result["response"])
-            if not result["error"]:
-                choice = result["response"]["choices"][0]
+            answers.append(result)
+            if not result["error"] and len(answers) < len(crops):
+                checks.appendleft((job, crops, answers))
+                return
+            good = [a["response"] for a in answers if not a["error"]]
+            if good:
+                choice = (check.combine(*good) if len(good) == 2 else good[0])["choices"][0]
                 people = parse_and_check(choice["message"]["content"], choice["finish_reason"])[1]["people"]
             if returning is not None and people:
                 returning.improve(job["job_id"], people[0])
-            done = time.monotonic()
-            log("refined", source="check", job_id=job["job_id"], error=result["error"], people=people, vlm_s=done-start,
-                first_seen_to_refined_s=done-job["first_seen"])
+            log("refined", source="check", job_id=job["job_id"], error=result["error"], people=people, pictures=len(good),
+                vlm_s=sum(a["t_recv_mono"]-a["t_send_mono"] for a in answers), first_seen_to_refined_s=time.monotonic()-job["first_seen"])
 
         def check_when_quiet(now):
             """One picture at a time, on the describe worker. Detection goes on, a new person waits for the end of this call."""
