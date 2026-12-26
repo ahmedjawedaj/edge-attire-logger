@@ -286,3 +286,21 @@ people, bag present 81 percent on 25 percent. Outerwear is always unknown.
 - **Fast path on other clips.** The store aisle logged 11 people against 7 on a cloud run because a different
   detector splits tracks differently. Whether the extra records are repeats was not checked by eye.
 - **Hardware.** No result here was produced with a live camera in a deployed setting.
+
+### More than two looks, on the Pi, 26 December (first test)
+
+`--second-look 0.5 --max-looks 3 --mean-colours` shows the model up to three pictures of a person and averages all answers, colours included.
+All runs with `--group`, 11 minute test video, 32 visits of 8 people, no check model. Every run logged 32 of 32 visits.
+
+| 0.8B model | Up to two looks, colours of the first | Up to three looks, all averaged |
+|---|---:|---:|
+| V15 (runs H and L averaged) | 86.2 | 82.5 |
+| Run Q (as run L, with human colour labels) | not run | 81.2 |
+| Runs H and Q averaged | 88.8 | **91.9** |
+
+- 91.9 against 86.2 is +5.6 points, 95% interval -1.2 to +13.1 over people. It is not proven. A second run gave the same answers, because the
+  same frames are picked, so it is not a second piece of evidence. A test with shifted frames is still open.
+- The same three looks made V15 worse. A recognised person gets a copy of the first answer, so one wrong colour moves several visits.
+- In crowded clips no later look is taken, and nothing changes (87.6 against 87.8).
+
+`--check-gate` checks only the answers that are likely to gain from the 2B model. It runs on the Pi, but its saving has not been measured yet.

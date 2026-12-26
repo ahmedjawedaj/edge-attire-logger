@@ -89,6 +89,11 @@ Start a second `llama-server` with the 2B model on port 8083 and the same templa
 together need about 4.6 GB of memory. The best results came from the average of two 2B adapters with `--check-size 192x384 --second-look 0.5 --check-two`,
 the check model then sees both pictures of a person. The average is made with `training/average_adapters.py`, as for V15.
 
+## More looks at one person
+
+`--second-look 0.5 --max-looks 3 --mean-colours` takes up to three pictures of a person, half a second apart, while at most two people are in view,
+and averages the answers. It is off by default and helped only one of three models so far, see [RESULTS.md](RESULTS.md).
+
 ## Known issues
 
 Native Linux conversion of the pinned 2B source does not reproduce the frozen decoder hash exactly. The
