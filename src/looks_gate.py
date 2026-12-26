@@ -15,6 +15,8 @@ import numpy as np
 
 from .person_gate import Event, PersonGate, _iou, _quality, _Track
 
+WHOLE = 1e6
+GONE_S = .6  # somebody who waits for a better picture and was not seen for this long gets no better one
 NO_PAUSE_S = .5  # two frames closer together than this had no model call between them
 
 
@@ -62,15 +64,19 @@ class _Look:
 
 class LooksGate(PersonGate):
     def __init__(self, embed, *args, veto=.6, veto_single=.45, weight=.5, same=.8, direction=.1, fade=.02, memory=3.5, reach=1.,
-                 clear=.5, covered=.3, n_looks=4, group=0, group_hits=3, group_same=.74, group_memory=8., **kwargs):
+                 clear=.5, covered=.3, n_looks=4, edge_wait=0., group=0, group_hits=3, group_same=.74, group_memory=8., **kwargs):
         """group > 0: from this many people in view, and for `group_memory` seconds after, a new person must be seen `group_hits`
-        times and `group_same` is enough to continue somebody who was lost. Use it only if detection never pauses in a group."""
+        times and `group_same` is enough to continue somebody who was lost. Use it only if detection never pauses in a group.
+        edge_wait > 0: somebody who is cut off at the left, right or top edge is held for up to this many seconds, until there is a
+        picture that is not cut off."""
         super().__init__(*args, **kwargs)
         self.group, self._alone, self._group = group, (self.hits, same, memory), (group_hits, group_same, group_memory)
         self._group_seen = float("-inf")
         self.embed, self.veto, self.veto_single, self.weight = embed, veto, veto_single, weight
         self.same, self.direction, self.fade, self.memory, self.reach = same, direction, fade, memory, reach
         self.clear, self.covered, self.n_looks = clear, covered, n_looks
+        self.edge_wait = edge_wait
+        self._held = {}       # track id -> (track, time to stop waiting)
         self._looks = {}      # track id -> latest looks
         self._start = {}      # track id -> first box, for the walking direction
         self._confirmed = set()
@@ -116,6 +122,8 @@ class LooksGate(PersonGate):
             if not self._looks[k] or all(j == i or _iou(d.box, o.box) <= self.covered for j, o in enumerate(dets)):
                 self._looks[k] = (self._looks[k] + [looks[i]])[-self.n_looks:]
             q = _quality(d)
+            if self.edge_wait and not d.cut:
+                q += WHOLE  # any whole picture is better than every picture that is cut off
             if q > tracks[k].best_quality:
                 tracks[k].best, tracks[k].best_quality = d, q
             if tracks[k].hits >= self.hits and k not in self._confirmed:
@@ -124,12 +132,16 @@ class LooksGate(PersonGate):
             old, likeness = self._who(k, now)
             if old is None:
                 self._confirmed.add(k)
-                events.append(Event(k, tracks[k].first, now, tracks[k].best if self.best_crop else d))
+                if self.edge_wait and tracks[k].best.cut:
+                    self._held[k] = (tracks[k], now + self.edge_wait)
+                else:
+                    events.append(Event(k, tracks[k].first, now, tracks[k].best if self.best_crop else d))
             else:
                 gone = self._lost.get(old) or tracks[old]
                 self.joins.append(dict(old_id=old, new_id=k, likeness=round(likeness, 3), gap_s=round(tracks[k].first - gone.last, 3),
                                        box=d.box, crop=d.crop))
                 self._join(k, old)
+        events += self._ready(now)
         keep = tracks.keys() | self._lost.keys()
         self._looks = {k: v for k, v in self._looks.items() if k in keep}
         self._start = {k: v for k, v in self._start.items() if k in keep}
@@ -144,6 +156,19 @@ class LooksGate(PersonGate):
                     drops.append(("overflow", self._queue.popleft()))
                 self._queue.append(event)
             return events, drops, len(self._queue)
+
+    def _ready(self, now):
+        """People who waited for a whole picture and have one, or will not get one."""
+        ready = [k for k, (t, until) in self._held.items() if not t.best.cut or now >= until or now - t.last > GONE_S]
+        return [Event(k, t.first, now, t.best) for k in ready for t in (self._held.pop(k)[0],)]
+
+    def release(self, now):
+        """The end of the source: everybody who still waits gets a record from the best picture so far."""
+        held, self._held = self._held, {}
+        events = [Event(k, t.first, now, t.best) for k, (t, _) in held.items()]
+        with self._lock:
+            self._queue.extend(events)
+        return events
 
     def _match(self, now, tracks, dets, looks):
         """detection index -> track id. Strong detections first, then overlap and looks together."""
@@ -201,6 +226,11 @@ class LooksGate(PersonGate):
         self._lost.pop(old, None)
         t.hits += self.hits
         self._tracks[old] = t
+        if old in self._held:  # still waits for a whole picture, now with the pictures of both parts
+            before, until = self._held[old]
+            if before.best_quality >= t.best_quality:
+                t.best, t.best_quality = before.best, before.best_quality
+            t.first, self._held[old] = before.first, (t, until)
         self._looks[old] = (self._looks[old] + self._looks.pop(k))[-self.n_looks:]
         self.visible[old] = self.visible.pop(k)
         self.alias[k] = old

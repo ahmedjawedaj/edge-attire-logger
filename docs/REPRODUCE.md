@@ -107,6 +107,11 @@ Both were tested on the Raspberry Pi 5 with run H. To see the page on another co
 `--group`, with `--serial --looks`, keeps looking while the model runs as soon as two people are in view, and drops nobody. In four crowded clips
 92 of 98 people were logged and not 73. Their records come later, after about 11 s. One person alone is described as fast as before.
 
+## Close cameras
+
+`--edge-wait 2`, with `--looks`, waits up to 2 seconds for a picture that does not cut the person off at the left, right or top edge. Records that
+are still cut carry `cut_off`. Use it when the camera is so close that people often do not fit in the picture. It is off by default, see [RESULTS](RESULTS.md).
+
 ## Check by a larger model
 
 Start a second `llama-server` with the 2B model on port 8083 and the same template, then add `--check-server http://127.0.0.1:8083`. Both servers
