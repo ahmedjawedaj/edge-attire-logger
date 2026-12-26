@@ -48,7 +48,8 @@ class Console:
     def notify(self, kind, fields):
         if kind in ("result", "refined"):
             for p in fields.get("people") or []:
-                print(kind, fields.get("job_id"), ", ".join(f"{k}: {v}" for k, v in p.items()), flush=True)
+                print(kind, fields.get("job_id"), ", ".join(f"{k}: {v}" for k, v in p.items()),
+                      f"(less sure, cut off: {', '.join(fields['cut_off'])})" if fields.get("cut_off") else "", flush=True)
 
     def preview(self, *_):
         pass
@@ -89,11 +90,15 @@ if __name__ == "__main__":
     ap.add_argument("--crowd", type=int, default=0, help="with --serial: keep detecting while the model runs from this many people in view, 0 is off")
     ap.add_argument("--group", action="store_true", help="with --serial --looks: from two people in view keep looking while the model runs "
                     "and drop nobody. More people get a record, in a crowd it comes later")
+    ap.add_argument("--edge-wait", type=float, default=0., help="with --looks: wait up to this many seconds for a picture that does not cut the person "
+                    "off at the left, right or top edge, and mark the record if there is none. 0 is off, 2 is a good start for a close camera")
     ap.add_argument("--max-blind", type=float, default=3.0, help="with --serial: keep a visible person's track through a pause this long")
     args = ap.parse_args()
     camera = args.video.startswith("camera:")
     if camera and not args.consent_confirmed:
         ap.error("a camera needs --consent-confirmed, because pictures of people are saved in the output folder")
+    if args.edge_wait and not args.looks:
+        ap.error("--edge-wait needs --looks")
     if args.group and not (args.serial and args.looks):
         ap.error("--group needs --serial and --looks")
     if args.group:
@@ -106,7 +111,7 @@ if __name__ == "__main__":
     gate = dict(capacity=64 if args.group else 8, max_wait=args.max_wait, threshold=args.threshold, hits=args.hits, best_crop=True,
                 max_blind=args.max_blind if args.serial else 0.)
     if args.looks:
-        gate = LooksGate(OsnetLooks(args.looks), group=2 if args.group else 0, **gate)
+        gate = LooksGate(OsnetLooks(args.looks), group=2 if args.group else 0, edge_wait=args.edge_wait, **gate)
     else:
         gate = MergingGate(min_similarity=args.merge_sim, **gate) if args.merge else PersonGate(**gate)
     source = (LiveCamera(args.video.split(":", 1)[1], args.fps, args.max_seconds, args.max_width) if camera

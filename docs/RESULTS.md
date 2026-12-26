@@ -257,6 +257,33 @@ Run H on the Pi with other settings, full 11 minute video, `--looks` and second 
 In the dark video one of the two extra records is a real repeat of the same man. With 8 frames per second the picture is taken about
 0.3 s earlier. The boxes are not smaller, so why the score drops is open.
 
+### Waiting for a picture that is not cut off (`--edge-wait 2`), on the Pi, 26 December
+
+With a camera close to people, the first picture often shows only part of a person. With `--edge-wait 2` the system
+prefers a picture that is not cut at the left, right or top edge. If there is none, it waits up to 2 seconds, or until
+the person is gone. A record that is still cut off says so (`cut_off`). Feet out of view do not count as cut.
+
+The rule for accepting this was written before the runs. V15 in group mode, one run each.
+
+**Normal camera distance: nothing changes.** Recorded video 32 of 32 visits and 86.2 percent, crowds 87.8 percent, the
+same as without it.
+
+**Close view**, made from the same video by enlarging the middle half of the picture:
+
+| | Without | With `--edge-wait 2` |
+|---|---|---|
+| Visits found | 32 of 32 | 32 of 32 |
+| Records | 34 | 32 |
+| Records with a cut picture | 29 | 4 |
+| People recognised when they come back | 10 | 13 |
+| Wrongly recognised | 0 | 2 |
+| Answers right | 69.4 percent | 66.9 percent |
+| Time to record, median and 95 percent | 1.09 s, 1.15 s | 1.40 s, 3.23 s |
+
+It gives cleaner records and finds more returning people, but it is slower, made two wrong matches and does not make the
+answers better. It is off by default. The close view is an enlarged video, not a second camera, and trousers are
+mostly out of view in it, which is why its answers are far lower than at normal distance.
+
 ## Fast path, no VLM
 
 Counts are records, not people. One person in a group can have several.

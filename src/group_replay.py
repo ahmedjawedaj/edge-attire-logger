@@ -21,6 +21,15 @@ LOOK_WINDOW_S = 3.  # and it is not worth it any more this long after it was due
 CHECK_QUIET_S = 1.  # the check model starts only after nobody was in view for this long
 
 
+EDGE = .01  # a box this close to the edge, as part of the picture size, is cut off
+
+
+def cut_edges(box, width, height):
+    """The edges that cut a person off. Feet out of view are normal for a camera above a door and do not hurt the answers."""
+    x, y, r, _ = box
+    return tuple(name for name, cut in (("left", x <= EDGE * width), ("right", r >= (1 - EDGE) * width), ("top", y <= EDGE * height)) if cut)
+
+
 class YoloCrops:
     def __init__(self, path):
         from .gate.onnx_detector import OnnxYoloPersonDetector
@@ -40,7 +49,7 @@ class YoloCrops:
                 ok, crop = cv2.imencode(".jpg", image[y:b, x:r])
                 if not ok:
                     raise ValueError("JPEG encoding failed")
-                result.append(Detection((x, y, r, b), float(d.score), crop.tobytes()))
+                result.append(Detection((x, y, r, b), float(d.score), crop.tobytes(), cut_edges((x, y, r, b), w, h)))
         return result
 
 
@@ -65,6 +74,7 @@ def describe(client, sink, job, jpeg, looks=None):
     return dict(job_id=job["job_id"], status=status, vlm_s=job["vlm_s"],
                 queue_s=job["queue_s"], records=job["n_records_posted"],
                 people=parsed["people"] if status == "ok" else [],
+                **({"cut_off": job["cut_off"]} if job.get("cut_off") else {}),
                 first_seen_to_post_s=posted-job["first_seen"] if status == "ok" else None), result["response"]
 
 
@@ -84,6 +94,7 @@ def reuse(sink, job, returning, key, likeness, vector, start):
     posted = sink.post(job, {"people": [dict(answer)] if visit else []})
     return dict(job_id=job["job_id"], status="returned" if visit else "same_visit", vlm_s=0., queue_s=job["queue_s"],
                 records=job["n_records_posted"], people=[dict(answer)] if visit else [], returned_from=key,
+                **({"cut_off": job["cut_off"]} if job.get("cut_off") else {}),
                 likeness=round(likeness, 3), reid_s=posted-start, first_seen_to_post_s=posted-job["first_seen"] if visit else None)
 
 
@@ -260,6 +271,22 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
             if waiting:
                 future = worker.submit(work)
 
+        def add(events, frame, mono):
+            for event in events:
+                key = f"track-{event.track_id:06d}"
+                crop_path = sink.save_input_frame(key, event.detection.crop)
+                job = dict(job_id=key, track_id=event.track_id, first_seen=event.first_seen,
+                           capture_mono=event.confirmed, capture_wall=frame.wall_time,
+                           frame_id=frame.frame_id, source_id=frame.source_id, source_ts=frame.source_ts,
+                           bbox=event.detection.box, confidence=event.detection.confidence,
+                           source_sha256=frame.sha256(), crop_path=str(crop_path.relative_to(out)))
+                if event.detection.cut:
+                    job["cut_off"] = list(event.detection.cut)
+                job["enqueue_mono"] = mono
+                pending[event.track_id] = job
+                log("candidate", **job)
+
+        frame = None
         for frame in source:
             if not pausing():
                 dispatch()
@@ -272,17 +299,7 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                 tracked = time.monotonic()
                 log("frame", frame_id=frame.frame_id, detector_s=detected-start,
                     tracker_s=tracked-detected, depth=depth, detections=len(detections))
-                for event in events:
-                    key = f"track-{event.track_id:06d}"
-                    crop_path = sink.save_input_frame(key, event.detection.crop)
-                    job = dict(job_id=key, track_id=event.track_id, first_seen=event.first_seen,
-                               capture_mono=event.confirmed, capture_wall=frame.wall_time,
-                               frame_id=frame.frame_id, source_id=frame.source_id, source_ts=frame.source_ts,
-                               bbox=event.detection.box, confidence=event.detection.confidence,
-                               source_sha256=frame.sha256(), crop_path=str(crop_path.relative_to(out)))
-                    job["enqueue_mono"] = tracked
-                    pending[event.track_id] = job
-                    log("candidate", **job)
+                add(events, frame, tracked)
                 # The same person came back: no new job, but keep a trace and the picture, so that every join can be checked.
                 for join in getattr(gate, "joins", ()):
                     key = f"reid-{join['new_id']:06d}"
@@ -302,6 +319,9 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                 look_again(frame, detections)
             if check is not None:
                 check_when_quiet(time.monotonic())
+        if getattr(gate, "edge_wait", 0) and frame is not None:  # the source ended while somebody was held for a better picture
+            with lock:
+                add(gate.release(time.monotonic()), frame, time.monotonic())
         while True:
             if future is not None:
                 future.result()

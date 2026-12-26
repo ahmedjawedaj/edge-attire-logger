@@ -14,6 +14,7 @@ class Detection:
     box: tuple  # x1,y1,x2,y2 in source image coordinates
     confidence: float
     crop: object = None  # owned crop, e.g. JPEG bytes
+    cut: tuple = ()  # picture edges that cut this person off: left, right, top. Feet out of view do not count
 
     def __post_init__(self):
         x, y, r, b = self.box
