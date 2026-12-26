@@ -284,6 +284,34 @@ It gives cleaner records and finds more returning people, but it is slower, made
 answers better. It is off by default. The close view is an enlarged video, not a second camera, and trousers are
 mostly out of view in it, which is why its answers are far lower than at normal distance.
 
+### A faster server for the same models (`native/`), on the Pi, 27 December
+
+`llama-server` reads the text before the picture, the picture and the text after it one after the other. The small server in `native/` reads
+them in one pass, reuses the first text, and keeps the weights of the picture encoder in the CPU's fast layout. The model is stored as Q4_0
+instead of Q4_K_M. The accuracy rules were written before the runs.
+
+| 180 labelled visits, one picture at a time | `llama-server`, Q4_K_M | `native/`, Q4_0 | Difference in accuracy |
+|---|---:|---:|---|
+| 0.8B, average of run H and run Q, 96x192 | 86.7 percent, 0.76 s | 86.6 percent, **0.45 s** | -0.1, interval -0.5 to 0.5 |
+| 2B, run R, 192x384 | 90.1 percent, 5.17 s | 90.2 percent, **2.93 s** | +0.1, interval -0.6 to 0.8 |
+
+The whole system with the 0.8B, `--group` and up to three looks for each person. The option for three looks is still in review and not part of `main`.
+
+| Raspberry Pi 5 | `llama-server` | `native/` |
+|---|---:|---:|
+| Four crowded clips: first seen to record, median / 95th percentile | 10.4 / 15.8 s | **2.3 / 5.3 s** |
+| People logged of 98, repeats | 92, 12 | 92, 12 |
+| Right details in the crowds | 87.6 | 88.3 |
+| 11 minute video: visits logged | 32 of 32 | 32 of 32 |
+| Right details on the video | 91.9 (two runs) | 90.0 (one run) |
+
+- The big gain is in crowds, where people wait in a queue for the model. A person who is alone gets a record after 0.35 s (median) with both servers.
+- The video has eight people, so two points there are three answers of 160. The rule allowed two points for the mean of video and crowds, it lost 0.6.
+- Run Q and run R are two newer trainings with human colour labels. Their weights are not released yet.
+- A 2B with small pictures (run J) at 0.98 s was tried in place of the 0.8B. It has 85.0 on the video and 88.1 in the crowds, and people wait 10 to 14 s.
+  It is not used.
+- The 2B of run R with 128x256 pictures takes 1.38 s but falls to 86.7 percent.
+
 ## Fast path, no VLM
 
 Counts are records, not people. One person in a group can have several.
