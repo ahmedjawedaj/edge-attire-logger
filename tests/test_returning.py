@@ -138,6 +138,40 @@ class ReturningTest(unittest.TestCase):
             self.assertEqual([e["people"][0]["upper_colour"] for e in back], ["blue"])
             self.assertEqual([e["source"] for e in events if e["kind"] == "refined"], ["check", "check"])
 
+    def test_the_check_model_can_use_both_pictures(self):
+        class Two(MockVLM):
+            """Remembers the pictures it was asked about. Two answers become one with the colour of the first."""
+            def __init__(self, colour):
+                super().__init__(answer=json.dumps(dict(people=[dict(ATTRS, upper_colour=colour)])))
+                self.pictures, self.pairs = [], 0
+
+            def describe(self, jpeg):
+                self.pictures.append(jpeg)
+                return super().describe(jpeg)
+
+            def combine(self, first, second):
+                self.pairs += 1
+                return first
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root/"frame").write_bytes(b"image")
+            source = ReplaySource(dict(stream_id="s", fps=.05, frames=[dict(t=i*.25, path="frame") for i in range(12)]), root)
+            n = iter(range(12))
+
+            def detector(_):
+                i = next(n)
+                return [Detection((0, 0, 40, 80), .9, b"crop%d" % i)] if i < 4 else []
+
+            fast, check = Two("red"), Two("blue")
+            run(source, detector, PersonGate(hits=1), fast, root/"out", {}, serial=True, second_look=.5, check=check, check_two=True)
+            events = [json.loads(x) for x in (root/"out"/"events.jsonl").read_text().splitlines()]
+            self.assertEqual(len(check.pictures), 2)
+            self.assertEqual(check.pictures, fast.pictures)
+            last = [e for e in events if e["kind"] == "refined"][-1]
+            self.assertEqual((last["source"], last["pictures"], check.pairs), ("check", 2, 1))
+            self.assertEqual(last["people"][0]["upper_colour"], "blue")
+
     def test_off_by_default(self):
         self.assertEqual(self.play([0, 90, 5], None)[:2], (3, 3))
 

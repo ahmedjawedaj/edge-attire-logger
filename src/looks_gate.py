@@ -62,8 +62,12 @@ class _Look:
 
 class LooksGate(PersonGate):
     def __init__(self, embed, *args, veto=.6, veto_single=.45, weight=.5, same=.8, direction=.1, fade=.02, memory=3.5, reach=1.,
-                 clear=.5, covered=.3, n_looks=4, **kwargs):
+                 clear=.5, covered=.3, n_looks=4, group=0, group_hits=3, group_same=.74, group_memory=8., **kwargs):
+        """group > 0: from this many people in view, and for `group_memory` seconds after, a new person must be seen `group_hits`
+        times and `group_same` is enough to continue somebody who was lost. Use it only if detection never pauses in a group."""
         super().__init__(*args, **kwargs)
+        self.group, self._alone, self._group = group, (self.hits, same, memory), (group_hits, group_same, group_memory)
+        self._group_seen = float("-inf")
         self.embed, self.veto, self.veto_single, self.weight = embed, veto, veto_single, weight
         self.same, self.direction, self.fade, self.memory, self.reach = same, direction, fade, memory, reach
         self.clear, self.covered, self.n_looks = clear, covered, n_looks
@@ -79,6 +83,10 @@ class LooksGate(PersonGate):
         if not now > self._last:
             raise ValueError("frame timestamps must increase")
         previous, self._last = self._last, now
+        if self.group:
+            if sum(d.confidence >= self.threshold for d in detections) >= self.group:
+                self._group_seen = now
+            self.hits, self.same, self.memory = self._group if now - self._group_seen <= self._group[2] else self._alone
         alive = {}
         for k, t in self._tracks.items():
             if now - t.last <= self.ttl or (t.last == previous and now - t.last <= self.max_blind):

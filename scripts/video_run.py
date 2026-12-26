@@ -66,15 +66,22 @@ if __name__ == "__main__":
     ap.add_argument("--reid-same", type=float, default=.80, help="with --reid: how alike two pictures of one person must be")
     ap.add_argument("--check-server", help="with --short: a second model server that checks every answer when nobody is in view")
     ap.add_argument("--check-size", default="96x192", help="picture size of the check model")
+    ap.add_argument("--check-two", action="store_true", help="with --check-server and --second-look: the check model sees both pictures of a person")
     ap.add_argument("--second-look", type=float, default=0., help="with --serial --short: look at each person again after this many seconds, 0 is off")
     ap.add_argument("--crowd", type=int, default=0, help="with --serial: keep detecting while the model runs from this many people in view, 0 is off")
+    ap.add_argument("--group", action="store_true", help="with --serial --looks: from two people in view keep looking while the model runs "
+                    "and drop nobody. More people get a record, in a crowd it comes later")
     ap.add_argument("--max-blind", type=float, default=3.0, help="with --serial: keep a visible person's track through a pause this long")
     args = ap.parse_args()
+    if args.group and not (args.serial and args.looks):
+        ap.error("--group needs --serial and --looks")
+    if args.group:
+        args.crowd, args.max_wait = 2, 120.
     client = make_fast_client(args.attrs) if args.fast else (make_short_client(args.server) if args.short else make_client(args.server))
-    gate = dict(capacity=8, max_wait=args.max_wait, threshold=args.threshold, hits=args.hits, best_crop=True,
+    gate = dict(capacity=64 if args.group else 8, max_wait=args.max_wait, threshold=args.threshold, hits=args.hits, best_crop=True,
                 max_blind=args.max_blind if args.serial else 0.)
     if args.looks:
-        gate = LooksGate(OsnetLooks(args.looks), **gate)
+        gate = LooksGate(OsnetLooks(args.looks), group=2 if args.group else 0, **gate)
     else:
         gate = MergingGate(min_similarity=args.merge_sim, **gate) if args.merge else PersonGate(**gate)
     detector, board = YoloCrops(args.detector), None
@@ -87,5 +94,5 @@ if __name__ == "__main__":
     run(VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width), detector,
         gate, client, args.out, dict(detector=args.detector, vlm=args.model_id), board, serial=args.serial, second_look=args.second_look, crowd=args.crowd,
         returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None,
-        check=make_short_client(args.check_server, args.check_size) if args.check_server else None)
+        check=make_short_client(args.check_server, args.check_size) if args.check_server else None, check_two=args.check_two)
     print(json.dumps(dict(summarise(args.out), detector_skipped=getattr(detector, "skipped", 0))))

@@ -115,6 +115,23 @@ class LooksGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gate.update(1., [])
 
+    def test_group_mode_asks_for_three_sightings_only_in_a_group(self):
+        gate, _ = make(group=2)
+        red, blue = person(100, "red"), person(400, "blue")
+        self.assertEqual(self.ids(gate, [(1., [red]), (1.25, [red])]), [1])  # alone: two sightings
+        self.assertEqual(self.ids(gate, [(1.5, [red, blue]), (1.75, [red, blue])]), [])
+        self.assertEqual(self.ids(gate, [(2., [red, blue])]), [2])
+        self.assertEqual(self.ids(gate, [(20., [red]), (20.25, [red])]), [3])  # the group is long gone: two again
+
+    def test_group_mode_continues_a_lost_person_who_looks_a_bit_different(self):
+        for group, records in ((0, 3), (2, 2)):
+            gate = LooksGate(lambda crop: np.array({"red": (1, 0, 0), "red later": (.8, .6, 0), "blue": (0, 0, 1)}[crop], float),
+                             capacity=8, max_wait=9., threshold=.5, hits=2, group=group)
+            blue = person(700, "blue")
+            frames = [(1 + k / 4, [person(100 + 10 * k, "red"), blue]) for k in range(4)]
+            frames += [(3 + k / 4, [blue]) for k in range(2)] + [(3.5 + k / 4, [person(180 + 10 * k, "red later"), blue]) for k in range(4)]
+            self.assertEqual(len(self.ids(gate, frames)), records)
+
 
 if __name__ == "__main__":
     unittest.main()

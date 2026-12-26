@@ -8,12 +8,13 @@ Verify every file against the SHA-256 values below.
 
 | Model | Role | Base | How it was made | Format and size | Result |
 |---|---|---|---|---|---|
-| `edgelog-vlm08l-h4.gguf` | **Final VLM, run H** | Qwen3.5-0.8B | LoRA r16 alpha 32, three token answer (`VLM_PROMPT=v5`), data of run F plus CelebA heads, about 1,750 ATR people repainted five times and corrected colour labels, head strip placed with a pose model | GGUF Q4_K_M, tied output head re-quantised to Q4_K, 463.7 MB | 82.8 on 180 visits, 81.9 on the live test video, 0.77 s mean call |
+| `edgelog-vlm08s-h4.gguf` with `mmproj08s-q8_0.gguf` | **Current VLM, V15** | Qwen3.5-0.8B | Average of the LoRA changes of runs H and L ([`average_adapters.py`](../training/average_adapters.py)). Run L is run H plus LoRA on the picture encoder and doorway light ([`kaggle_run_l_cell.py`](../training/kaggle_run_l_cell.py)). `VLM_PROMPT=v5` | GGUF Q4_K_M as below, 463.7 MB, own projector Q8_0, 115.9 MB | 84.3 on 180 visits, 86.9 on the live test video, 0.77 s mean call |
+| `edgelog-vlm08l-h4.gguf` | VLM of V14, run H | Qwen3.5-0.8B | LoRA r16 alpha 32, three token answer (`VLM_PROMPT=v5`), data of run F plus CelebA heads, about 1,750 ATR people repainted five times and corrected colour labels, head strip placed with a pose model | GGUF Q4_K_M, tied output head re-quantised to Q4_K, 463.7 MB | 82.8 on 180 visits, 81.9 on the live test video, 0.77 s mean call |
 | `edgelog-vlm08j-h4.gguf` | VLM, run F | Qwen3.5-0.8B | LoRA r16 alpha 32, three token answer (`VLM_PROMPT=v4`), same input as run B, trained on Market-1501, 20,000 PA-100K crops, 9,077 Fashionpedia crops and camera crops of 13 development people | GGUF Q4_K_M, tied output head re-quantised to Q4_K, 463.7 MB | 79.9 on 180 visits, 72.5 on the live test video, 0.74 s mean call |
 | `edgelog-vlm08f-h4.gguf` | VLM, run B | Qwen3.5-0.8B | LoRA r16 alpha 32, six one-word answers, foveated 96x192 body plus 96x64 head strip, trained on Market-1501, 20,000 PA-100K crops and crops of 11 development people | GGUF Q4_K_M, tied output head re-quantised to Q4_K, 463.7 MB | 80.0 overall, 0.99 s mean call on a Pi 5 |
 | `edgelog-vlm08e-h4.gguf` | VLM, run A | Qwen3.5-0.8B | Same recipe, crops of 8 development people | GGUF Q4_K_M (h4), 463.7 MB | 75.6 overall, 0.98 s mean call |
 | `edgelog-vlm08d-h4.gguf` | Original VLM | Qwen3.5-0.8B | LoRA r16 alpha 32, 96x192 crop, Market-1501 train plus 20,000 PA-100K crops, no development people | GGUF Q4_K_M (h4), 463.7 MB | 65.6 overall, 0.85 s per call alone |
-| `mmproj08-q8_0.gguf` | Vision projector for all models above | Qwen3.5-0.8B | Base projector, not trained, quantised to Q8_0 | GGUF Q8_0, 115.9 MB | shared by all runs |
+| `mmproj08-q8_0.gguf` | Vision projector for all models except V15 | Qwen3.5-0.8B | Base projector, not trained, quantised to Q8_0 | GGUF Q8_0, 115.9 MB | shared by all runs |
 | `adapter08{d,e,f,j,l}` | LoRA adapters behind the GGUF files | Qwen3.5-0.8B | PEFT LoRA r16 alpha 32 on `q,k,v,o,gate,up,down,in_proj_qkv,in_proj_z,out_proj` | safetensors, 40.9 MB each | merge with `notebooks/02_merge_lora_to_gguf_colab.ipynb` |
 | `adapter` (2B) | First fine-tune, superseded | Qwen3.5-2B | PEFT LoRA r16 alpha 32, 128x256 crop | safetensors, 62.6 MB | too slow for one second per person |
 | `attrs2_fp32.onnx` | Fast path attribute network | none (trained from ImageNet weights) | MobileNetV3-small distilled from a ResNet-50 teacher, 128x64 input, 12 colour classes and four yes/no heads (glasses, bag, long coat, hat) | ONNX FP32, 8.7 MB | colour 80.3 upper and 74.6 lower on Market-1501, 0.47 s median per person |
@@ -25,6 +26,9 @@ people. Eight outfits give a 95 percent interval of about plus or minus 12 point
 
 | File | SHA-256 |
 |---|---|
+| `edgelog-vlm08s-h4.gguf` | `b09a1434786e6f207fe1f547992f2d3e682df2bb81ed23f11d1d921fa31ddc9f` |
+| `mmproj08s-q8_0.gguf` | `247f6a047871e40f25a06f72662121af1e153d8ae0240d71c938550014c292af` |
+| `adapter08n/adapter_model.safetensors` (run L) | `f889922e30abe1135b0386370dda256419d43decf9073a1ac810fbb219da1a36` |
 | `edgelog-vlm08l-h4.gguf` | `2001d675be3ed3d76bfec53bb0a9f4cc6f89e92655c67c07636684e92623bd16` |
 | `adapter08l/adapter_model.safetensors` | `d1f4479dae4ad8b31714272aa8792be2391c62875a6cb1fa05f75877298ef261` |
 | `pose_int8_160.onnx` | `06d8a3e1584c249390c84c7ea242a3ad6c93424156e4f84400914358496d74d3` |
