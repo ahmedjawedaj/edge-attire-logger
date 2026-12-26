@@ -66,6 +66,30 @@ python training/train_attrs2.py && python training/eval_student.py
 
 Distils a ResNet-50 teacher into MobileNetV3-small. See [FAST_PATH.md](FAST_PATH.md).
 
+## Live camera
+
+Start the model server first (terminal 1), then the camera (terminal 2). Everybody in view must have agreed, because pictures are saved
+in the output folder. Ctrl+C ends the run and prints a summary.
+
+```bash
+llama-server -m edgelog-vlm08s-h4.gguf --mmproj mmproj08s-q8_0.gguf -t 4 -c 4096 -np 1 -cram 256 -ctxcp 4 --jinja \
+  --chat-template-file training/v3.jinja --reasoning-format none --temp 0.0 --port 8082
+
+VLM_PROMPT=v5 VLM_FOVEA=1 VLM_HEAD=models/pose_int8_160.onnx VLM_THR="glasses=0.5,hat=0.5,coat=0.5,bag=0.5" \
+python -m scripts.video_run camera:0 models/detectors/yolov8n_int8_320.onnx out/live --short --serial --second-look 0.5 \
+  --looks models/osnet_x0_25_msmt17.onnx --reid models/osnet_x0_25_msmt17.onnx --motion --group --dashboard live \
+  --hits 2 --fps 4 --server http://127.0.0.1:8082 --model-id v15 --consent-confirmed
+```
+
+Use `scripts/video_run.py` for this model. `scripts/live_gate_monitor.py` sends the older JSON prompt, which the newer models were not trained for.
+
+Tested on the Raspberry Pi 5 with a Logitech C930e at 800x600 on 26 December 2026. In 15 minutes 3,542 pictures were read, no job was dropped,
+the first answer came 1.2 s after a person appeared (95% within 1.5 s) and the chip stayed at 47 degrees.
+
+**Place the camera so that people are 2 to 3 metres away, with head and feet in the picture.** In this test the camera stood close to the people, and most
+of them were cut off at an edge. Then the system does not recognise people who come back: about four people got 18 records and only one return
+was found. Joining records of the same colours within 10 or 20 seconds is no way out, on the recorded videos it joined different people.
+
 ## Recognise people who come back
 
 `scripts/video_run.py` takes `--reid models/osnet_x0_25_msmt17.onnx`. Somebody who was described before gets the old answer without a

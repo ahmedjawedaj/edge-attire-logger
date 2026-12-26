@@ -2,6 +2,7 @@
 
   python -m scripts.video_run clip.mp4 detector.onnx out/run --fast --fps 4
   python -m scripts.video_run clip.mp4 detector.onnx out/run --server http://127.0.0.1:8080 --model-id x
+  python -m scripts.video_run camera:0 detector.onnx out/live --short --serial --consent-confirmed   (USB camera, Ctrl+C ends it)
 """
 import argparse
 import json
@@ -17,7 +18,7 @@ from src.motion_first import MotionFirst
 from src.person_gate import PersonGate
 from src.returning import Returning
 from src.track_merge import MergingGate
-from src.video_source import VideoSource
+from src.video_source import LiveCamera, VideoSource
 
 
 def summarise(out):
@@ -40,9 +41,22 @@ def summarise(out):
                 colours=[(p["upper_colour"], p["lower_colour"]) for p in people])
 
 
+class Console:
+    """Prints one line for each answer while a camera runs."""
+
+    def notify(self, kind, fields):
+        if kind in ("result", "refined"):
+            for p in fields.get("people") or []:
+                print(kind, fields.get("job_id"), ", ".join(f"{k}: {v}" for k, v in p.items()), flush=True)
+
+    def preview(self, *_):
+        pass
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("video", type=Path)
+    ap.add_argument("video", help="a video file, or camera:0 for the first USB camera (camera:/dev/video2 for a path)")
+    ap.add_argument("--consent-confirmed", action="store_true", help="needed for a camera: everybody in view has agreed")
     ap.add_argument("detector")
     ap.add_argument("out", type=Path)
     ap.add_argument("--fast", action="store_true")
@@ -73,6 +87,9 @@ if __name__ == "__main__":
                     "and drop nobody. More people get a record, in a crowd it comes later")
     ap.add_argument("--max-blind", type=float, default=3.0, help="with --serial: keep a visible person's track through a pause this long")
     args = ap.parse_args()
+    camera = args.video.startswith("camera:")
+    if camera and not args.consent_confirmed:
+        ap.error("a camera needs --consent-confirmed, because pictures of people are saved in the output folder")
     if args.group and not (args.serial and args.looks):
         ap.error("--group needs --serial and --looks")
     if args.group:
@@ -84,6 +101,8 @@ if __name__ == "__main__":
         gate = LooksGate(OsnetLooks(args.looks), group=2 if args.group else 0, **gate)
     else:
         gate = MergingGate(min_similarity=args.merge_sim, **gate) if args.merge else PersonGate(**gate)
+    source = (LiveCamera(args.video.split(":", 1)[1], args.fps, args.max_seconds, args.max_width) if camera
+              else VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width))
     detector, board = YoloCrops(args.detector), None
     if args.motion:
         detector = MotionFirst(detector, lambda: bool(gate._tracks), args.fps)
@@ -91,8 +110,12 @@ if __name__ == "__main__":
         args.dashboard.mkdir(parents=True, exist_ok=True)
         board = GroupDashboard(args.dashboard, args.fps, args.detector)
         args.out = board.run_dir
-    run(VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width), detector,
-        gate, client, args.out, dict(detector=args.detector, vlm=args.model_id), board, serial=args.serial, second_look=args.second_look, crowd=args.crowd,
-        returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None,
-        check=make_short_client(args.check_server, args.check_size) if args.check_server else None, check_two=args.check_two)
+    try:
+        run(source, detector, gate, client, args.out, dict(detector=args.detector, vlm=args.model_id),
+            dashboard=board or (Console() if camera else None), serial=args.serial, second_look=args.second_look, crowd=args.crowd,
+            returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None,
+            check=make_short_client(args.check_server, args.check_size) if args.check_server else None, check_two=args.check_two)
+    except KeyboardInterrupt:
+        if not camera:
+            raise
     print(json.dumps(dict(summarise(args.out), detector_skipped=getattr(detector, "skipped", 0))))
