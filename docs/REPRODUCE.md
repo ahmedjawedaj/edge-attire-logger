@@ -58,6 +58,22 @@ llama-server -m edgelog-vlm.gguf --mmproj mmproj-q8_0.gguf -t 4 -c 4096 -np 1 \
   --n-gpu-layers 0 --no-mmproj-offload --reasoning-format none --temp 0.0 --port 8082
 ```
 
+### Faster: the small server in `native/` (optional, CPU only)
+
+It answers the same calls as `llama-server`, but only for the three token models (run F and later) with one picture per call. It reads the
+picture and the text around it in one pass, reads the text before the picture only once, and keeps the picture encoder in the CPU's fast
+layout. It listens on 127.0.0.1 only. It needs llama.cpp built at the pinned commit (step 1), with its shared libraries.
+
+```bash
+bash native/build_server.sh  third_party/llama.cpp ./edge_vlm_server
+bash native/build_encoder.sh third_party/llama.cpp ./fast_encoder      # a private libmtmd, the llama.cpp build is not touched
+llama-quantize --token-embedding-type q4_k merged-bf16.gguf edgelog-vlm-Q4_0.gguf Q4_0
+LD_LIBRARY_PATH=./fast_encoder ./edge_vlm_server edgelog-vlm-Q4_0.gguf mmproj-q8_0.gguf 8082 4
+```
+
+Q4_0 is the format that the Pi's processor reads fastest. Make it from the full model, not from the Q4_K_M file. Then start
+`scripts/video_run.py` (video file or live camera) as before with `--server http://127.0.0.1:8082`. Results are in [RESULTS](RESULTS.md).
+
 ## 5. Fast path (optional)
 
 ```bash
