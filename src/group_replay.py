@@ -87,9 +87,10 @@ def reuse(sink, job, returning, key, likeness, vector, start):
                 likeness=round(likeness, 3), reid_s=posted-start, first_seen_to_post_s=posted-job["first_seen"] if visit else None)
 
 
-def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0., crowd=0, returning=None, check=None, check_two=False, check_gate=None):
+def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0., crowd=0, returning=None, check=None, check_two=False, check_gate=None, max_looks=2):
     """second_look > 0 describes each person once more, that many seconds after the first crop, and logs the combined answer
     as a "refined" event. It runs only while one or two people are in view and all of them already have a first answer.
+    max_looks: how many pictures of one person the model may see in all, each `second_look` seconds after the last one.
     crowd > 0, with serial: from this many people in view, detection goes on while the model runs. Answers get slower, but in
     a pause people walk behind each other and are missed or logged twice.
     returning (src/returning.py) recognises people who come back and uses their old answer instead of a model call.
@@ -99,13 +100,16 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
     from contextlib import closing
     if second_look and not (serial and hasattr(client, "combine")):
         raise ValueError("a second look needs serial mode and a client that can combine two answers")
+    if max_looks < 2:
+        raise ValueError("max_looks counts the first look too, use second_look=0 to turn later looks off")
     if check_two and not (second_look and hasattr(check, "combine")):
         raise ValueError("a check with two pictures needs a second look and a check model that can combine two answers")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=False)
     pending = {}
     checks, checking, last_seen = deque(), None, None  # Check objects that wait for the check model
-    looks = {} if second_look else None  # track id -> (job, first response), until its second look
+    looks = {} if second_look else None  # track id -> (job, answer so far), until its last look
+    looked = {}  # track id -> (number of looks, time of the last one), from the second look on
     settled = set()  # track ids that have a first answer or were dropped
     with closing(RecordSink(out, out.name, "optimized", model_ids)) as sink, \
             (out/"events.jsonl").open("w", buffering=1) as trace, ThreadPoolExecutor(1) as worker:
@@ -167,16 +171,19 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
             # Every look pauses detection. In a crowd that breaks tracks and logs people twice, so only look when it is quiet.
             if pending or not settled.issuperset(seen) or len(seen) > LOOK_MAX_PEOPLE:
                 return
-            ready = [k for k in seen if k in looks
-                     and second_look <= frame.capture_mono - looks[k][0]["capture_mono"] <= second_look + LOOK_WINDOW_S]
+            def last(k):
+                return looked[k][1] if k in looked else looks[k][0]["capture_mono"]
+
+            ready = [k for k in seen if k in looks and second_look <= frame.capture_mono - last(k) <= second_look + LOOK_WINDOW_S]
             if not ready:
                 return
-            k = min(ready, key=lambda k: looks[k][0]["capture_mono"])
+            k = min(ready, key=last)
             job, first = looks.pop(k)
+            number = looked.pop(k, (1, None))[0] + 1
             crop = next(d.crop for d in detections if d.box == seen[k])
-            key = job["job_id"] + "-look2"
+            key = job["job_id"] + f"-look{number}"
             sink.save_input_frame(key, crop)
-            if check_two:
+            if check_two and number == 2:
                 for waiting in checks:
                     if waiting.job is job:
                         waiting.crops.append(crop)
@@ -186,6 +193,8 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
             people = []
             if not result["error"]:
                 both = client.combine(first, result["response"])
+                if number < max_looks:
+                    looks[k], looked[k] = (job, both), (number, frame.capture_mono)
                 for waiting in checks:
                     if waiting.job is job:
                         waiting.small = both

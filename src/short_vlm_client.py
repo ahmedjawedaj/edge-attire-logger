@@ -144,8 +144,8 @@ def decide_joint(words, probs, thr=None):
 
 
 class ShortVLMClient:
-    def __init__(self, server="http://127.0.0.1:8080", size=(128, 256), max_tokens=6, system=SYSTEM, timeout=60, clock=time, thresholds=None, min_thr_height=100, fovea=False, joint=False, locator=None):
-        self.joint, self.locator = joint, locator
+    def __init__(self, server="http://127.0.0.1:8080", size=(128, 256), max_tokens=6, system=SYSTEM, timeout=60, clock=time, thresholds=None, min_thr_height=100, fovea=False, joint=False, locator=None, mean_colours=False):
+        self.joint, self.locator, self.mean_colours = joint, locator, mean_colours
         max_tokens = 3 if joint else max_tokens
         self.fovea = fovea
         self.url = server.rstrip("/") + "/v1/chat/completions"
@@ -213,12 +213,21 @@ class ShortVLMClient:
         return self._out(jpeg, t0, response, None)
 
     def combine(self, first, second):
-        """Two looks at one person. Colours stay with the first look, where the legs are in view. Outerwear, bag, glasses and
-        hat use the mean probability of both looks, because the second one is usually closer to the face."""
+        """Two looks at one person. Outerwear, bag, glasses and hat use the mean probability of all looks so far, because a later
+        one is usually closer to the face. Colours stay with the first look, where the legs are in view, or with
+        `mean_colours` they use the mean of all looks as well. `first` can already be a combined answer, it then counts more."""
         a, b = first["joint"], second["joint"]
-        letters = {c: (a["letters"].get(c, 0.0) + b["letters"].get(c, 0.0)) / 2 for c in {*a["letters"], *b["letters"]}}
-        person, extra = decide_joint(a["words"], letters, self.thr if a["tall"] or b["tall"] else None)
-        joint = {"words": a["words"], "letters": letters, "colours": a.get("colours", {}), "tall": a["tall"] or b["tall"]}
+        n = a.get("looks", 1)
+
+        def mean(x, y):
+            return {c: (n * x.get(c, 0.0) + y.get(c, 0.0)) / (n + 1) for c in {*x, *y}}
+
+        letters, words, colours = mean(a["letters"], b["letters"]), a["words"], a.get("colours", {})
+        if self.mean_colours and colours and b.get("colours"):
+            colours = {name: mean(colours[name], b["colours"][name]) for name in colours}
+            words = [max(colours[name], key=colours[name].get) for name in ("upper", "lower")]
+        person, extra = decide_joint(words, letters, self.thr if a["tall"] or b["tall"] else None)
+        joint = {"words": words, "letters": letters, "colours": colours, "tall": a["tall"] or b["tall"], "looks": n + 1}
         return {**second, "choices": [{"message": {"content": json.dumps({"people": [person]})}, "finish_reason": "stop"}],
                 "extra": extra, "joint": joint}
 
