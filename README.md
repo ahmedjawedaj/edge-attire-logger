@@ -15,6 +15,21 @@ faces, no identities.
 
 ![Four results of V14 on a Raspberry Pi 5. 32 of 32 visits logged, 81.9 percent of answers match the label, 1.09 s median from first seen to record, 2.7 W board power](docs/images/numbers_v14.png)
 
+**New on 26 December: V15 and the group mode.** V15 is the average of two trainings of the same small model. Measured on
+the Raspberry Pi 5, the 180 visits on a PC with the same model files:
+
+| | V14 | **V15** |
+|---|---:|---:|
+| Right details, 180 labelled visits | 82.5 | **84.3** |
+| Right details, 11 minute video, first answer / after a second look | 82.5 / 83.1 | **86.9 / 86.2** |
+| Invented details on the video | 5 of 72 | **0 of 72** |
+| Crowded clips, people logged of 98 | 69 to 74 | **92** with `--group`, 73 without |
+| Crowded clips, repeats | 14 to 22 | **12** with `--group`, 17 without |
+| Model call, new person from first seen to record | 0.77 s, 1.11 s | 0.77 s, 1.10 s |
+
+With `--group` the camera is never ignored while the model runs, so people are not missed. In a crowd their records come later, after about 11 s
+and not 2.4 s ([details and limits](docs/RESULTS.md)). The picture below and the per-visit pages show V14.
+
 [Download the models](https://drive.google.com/drive/folders/1Oihcti42nMce3-lQW1PbLq86K2rKmCFv) ·
 [Models, training and data](#models-training-and-data) ·
 [Every test visit](docs/EVIDENCE.md) ·
@@ -31,12 +46,14 @@ not there. The labels were not changed to hide any of them. All 32 visits are in
 
 | Version | Model | Answers right, 32 visits | First seen to record, median | Power |
 |---|---|---|---|---|
-| **V14** (run H, on `main`) | Qwen3.5-0.8B with LoRA | **81.9** | 1.09 s | 2.72 W |
+| **V15** (average of runs H and L, on `main`), with `--reid --motion --group` | Qwen3.5-0.8B with LoRA | **86.9** | 1.10 s for a new person, 0.33 s for a returning one | 2.23 W |
+| V14 (run H) | Qwen3.5-0.8B with LoRA | 81.9 | 1.09 s | 2.72 W |
 | V13 (run F) | Qwen3.5-0.8B with LoRA | 72.5 | 1.10 s | 2.76 W |
 | **V10**, main system of the project | Qwen3.5-2B with LoRA, code in a separate repository | **86.3** | 2.25 s over all records, 5.3 s when the model is needed | 2.83 W |
 
 The project has two model sizes. V10 uses the 2B model and is the most accurate. This repository holds the extension with the smaller
-0.8B model, which answers about five times sooner and is 4 points less accurate. V10's crop size and quantisation were chosen on crops of
+0.8B model, which answers about five times sooner. V14 is 4 points less accurate on this video, V15 is level with V10, and eight people are too few to
+tell 86.9 from 86.3. V10's crop size and quantisation were chosen on crops of
 these same eight people, so its figure may be optimistic ([docs/RESULTS.md](docs/RESULTS.md)). In four crowded clips with 98 people, the looks check raised the people logged
 from 58 to 72 and cut repeats from 20 to 16.
 
@@ -134,9 +151,10 @@ Clothing accuracy on **180 labelled visits, 28 outfits and four camera views**, 
 | Run B | 43.1 | 66.2 | 78.2 | 97.9 | 65.9 | 70.7 | 70.2 | 0.93 |
 | Run F | 79.7 | 69.7 | 90.8 | 96.8 | 62.3 | 79.9 | 73.6 | 0.74 |
 | **Run H** | 80.8 | 69.1 | 92.5 | 99.0 | 72.2 | **82.8** | **77.1** | **0.77** |
+| **V15** | 79.1 | 73.5 | 91.0 | 99.3 | 80.4 | **84.7** | **79.4** | **0.77** |
 
-The row of run H uses two corrected glasses labels
-([`glasses_corrections_v1.json`](data/manifests/clothing/glasses_corrections_v1.json)). With the original labels it scores 82.6,
+The rows of run H and V15 use two corrected glasses labels
+([`glasses_corrections_v1.json`](data/manifests/clothing/glasses_corrections_v1.json)). With the original labels run H scores 82.6 and V15 84.3,
 and run F scores 80.3 with the corrected ones.
 
 The 11 minute test video, live on the Raspberry Pi 5:
@@ -145,14 +163,16 @@ The 11 minute test video, live on the Raspberry Pi 5:
 |---|---|---|---|---|---|
 | Run B | 80.0 | 90.6 | 53.1 | 56.2 | 1 of 72 |
 | Run F | 72.5 | 71.9 | 56.2 | 59.4 | 14 of 72 |
-| **Run H** | **81.9** | 93.8 | 75.0 | 53.1 | 4 of 72 |
+| Run H | 81.9 | 93.8 | 75.0 | 53.1 | 4 of 72 |
+| **V15** | **86.9** | 100 | 75.0 | 68.8 | 0 of 72 |
 
 Groups, live on the Raspberry Pi 5, four crowded clips with an answer key (98 people, one run each):
 
 | Setting | People logged | Repeats | Median wait |
 |---|---|---|---|
 | Without the looks check | 58 | 20 | 1.7 s |
-| **With the looks check** (`--looks`) | **72** | 16 | 2.0 s |
+| With the looks check (`--looks`) | 72 | 16 | 2.0 s |
+| **V15 with `--looks --reid --group`** | **92** | **12** | 10.6 s |
 
 **Honest limits.**
 
@@ -161,8 +181,9 @@ Groups, live on the Raspberry Pi 5, four crowded clips with an answer key (98 pe
 - The errors on these visits guided the training of runs F, G and H, so their scores are probably a little high.
 - The test video has eight people in eight outfits. That is too few to rank models that are close to each other.
 - Outerwear is worn by three people, and nobody carries a bag ([docs/BENCHMARK.md](docs/BENCHMARK.md)).
-- Trouser colour is the weakest attribute, 53 percent on the test video.
-- Groups are better and not solved. 26 of 98 people in the crowded clips got no record.
+- Trouser colour is the weakest attribute, 69 percent on the test video with V15.
+- Errors on the same 180 visits guided the training of run L, so the lead of V15 of 1.8 points (interval 0.2 to 3.5) is probably a little high.
+- Groups are much better and not solved. With `--group` 6 of 98 people in the crowded clips got no record and there were 12 repeats.
 - Development labels were produced by the author. The crowd answer key was drafted with an AI assistant. No independent
   annotator has checked them.
 
@@ -206,10 +227,10 @@ Problems that cost the most time, and the fixes:
 
 - **Working:** one new person is described in about one second on a Raspberry Pi 5, fully on the device. On the
   11 minute test video 32 of 32 visits were logged with no false records.
-- **Accuracy:** run H scores 82.8 percent on 180 labelled visits and 81.9 live on the test video. The 90 percent target
+- **Accuracy:** V15 scores 84.3 percent on 180 labelled visits and 86.9 live on the test video. The 90 percent target
   was not reached. Trouser colour is the weakest attribute.
 - **Limits:** one person at a time, because there is one decode slot on four cores. When four people appear at once, the
-  last one is posted after about 4.5 s. In crowds about a quarter of the people get no record and some are logged twice.
+  last one is posted after about 4.5 s. In crowds `--group` logs 92 of 98 people, about 11 s after they appear, with 12 repeats.
   Glasses and hat are unreliable below about 70 pixels of person height.
 - **Second look:** `--second-look 0.5` describes a person again when nobody else is waiting. It added 2.4 points on the 180
   visits and nothing on the live test video, so it is optional and off by default.
@@ -251,6 +272,8 @@ python -m scripts.video_run clip.mp4 detector.onnx out/run --short --serial --lo
   --second-look 0.5 --hits 2 --fps 4 --max-wait 8 --server http://127.0.0.1:8082
 ```
 
+Add `--reid osnet_x0_25_msmt17.onnx --motion --group` for people who come back, less power and groups.
+
 `-cram 256 -ctxcp 4` is required. Without it the server grew to 6 GB and was killed after about 120 images.
 The model files are in a [public Drive folder](https://drive.google.com/drive/folders/1Oihcti42nMce3-lQW1PbLq86K2rKmCFv), for research use only. See [docs/MODELS.md](docs/MODELS.md) for the list and hashes and [docs/REPRODUCE.md](docs/REPRODUCE.md) for the training and
 GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for Pi, Mac, Linux and Windows setup.
@@ -266,7 +289,8 @@ GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for P
 
 | Model | What it is | Size | Result |
 |---|---|---|---|
-| **VLM, run H** | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector (`VLM_PROMPT=v5`) | 464 MB and 116 MB | 82.8 on 180 visits, 81.9 on the test video, 0.77 s per call on a Pi 5 |
+| **VLM, V15** | Average of the LoRA changes of runs H and L, own vision projector (`VLM_PROMPT=v5`). Not in the download folder yet | 464 MB and 116 MB | 84.3 on 180 visits, 86.9 on the test video, 0.77 s per call |
+| VLM, run H (V14) | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector (`VLM_PROMPT=v5`) | 464 MB and 116 MB | 82.8 on 180 visits, 81.9 on the test video, 0.77 s per call on a Pi 5 |
 | VLM, run F | Same size, head strip cut from the top of the box (`VLM_PROMPT=v4`) | 464 MB | 79.9 on 180 visits, 72.5 on the test video, 0.74 s per call |
 | VLM, run B | Six word answer (`VLM_PROMPT=v3`), no Fashionpedia | 464 MB | 70.7 on 180 visits, 80.0 on the test video, 0.93 s per call |
 | VLM, run A | Same recipe, fewer development people | 464 MB | 75.6 on the test video |

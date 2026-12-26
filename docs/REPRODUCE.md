@@ -39,7 +39,14 @@ Run H uses [`training/kaggle_run_g_cell.py`](../training/kaggle_run_g_cell.py) a
 [`training/kaggle_run_h_cell.py`](../training/kaggle_run_h_cell.py) in the same place. It needs `pose_int8_160.onnx`, CelebA and
 ATR, and trains in about 61 minutes. Set `VLM_PROMPT=v5` and `VLM_HEAD=pose_int8_160.onnx` when serving it.
 
-Settings: rank 16, alpha 32, language layers only, six single-word outputs (runs A and B), per-field loss masking, strong
+V15 is the average of run H and run L. Run L adds [`training/kaggle_run_l_cell.py`](../training/kaggle_run_l_cell.py) after the cell of run H.
+Then merge both adapters half and half and convert the result, language part and projector. V15 needs its own projector.
+
+```bash
+python training/average_adapters.py Qwen3.5-0.8B merged adapter08l adapter08n
+```
+
+Settings of runs A to H: rank 16, alpha 32, language layers only, six single-word outputs (runs A and B), per-field loss masking, strong
 crop augmentation, foveated 96x256 input. The notebooks in `notebooks/` convert the adapter and merge it into
 a GGUF.
 
@@ -70,6 +77,11 @@ model call, see [`src/returning.py`](../src/returning.py). The vectors stay in m
 in the browser. Start `python -m dashboard.app --live-dir FOLDER --port 8090` in a second terminal and open http://127.0.0.1:8090.
 Both were tested on the Raspberry Pi 5 with run H. To see the page on another computer, forward the port:
 `ssh -L 8090:127.0.0.1:8090 USER@PI`.
+
+## Groups
+
+`--group`, with `--serial --looks`, keeps looking while the model runs as soon as two people are in view, and drops nobody. In four crowded clips
+92 of 98 people were logged and not 73. Their records come later, after about 11 s. One person alone is described as fast as before.
 
 ## Check by a larger model
 

@@ -162,6 +162,50 @@ the first one, also for people who come back later.
 - Mixing the probabilities of both models was no better than run J alone (85.1 against 85.5).
 - The rules for these tests were written down before the results were read.
 
+### V15: averaged model and group mode (`--group`), on the Pi, 26 December
+
+V15 is the average of two LoRA trainings of the same 0.8B model, half of the change of run H and half of the change of run L. Run L is run H with
+the picture encoder trained as well and with doorway light on the repainted people. Size, call time and settings are those of run H.
+
+The 180 visits were answered on a PC with the model files that run on the Pi, everything else is measured on the Pi.
+
+| 180 labelled visits, right details | One picture | With a second look | Against run H, one picture |
+|---|---:|---:|---|
+| Run H (V14) | 82.5 | 84.4 | |
+| Run L | 83.2 | not run | +0.7, interval -1.6 to 2.9 |
+| **Average of H and L (V15)** | **84.3** | **86.2** | **+1.8, interval 0.2 to 3.5** |
+| Average of runs F, G, H and L | 83.6 | not run | not better than V15 |
+
+`--group` changes what happens from two people in view. Before, the person detector stopped during every model call, about 30 looks in a 23 second
+clip, and whoever passed in a pause was never seen. Now it keeps looking, nobody is dropped from the queue, a new person must be seen three times and
+not two, and somebody who was lost for a moment is joined at a likeness of 0.74 and not 0.80. The settings were chosen in a simulation of two of the
+four clips.
+
+| Raspberry Pi 5, V15, same night | Without `--group` | `--group` |
+|---|---:|---:|
+| Four crowded clips: people logged of 98 | 73 | **92** |
+| Repeats | 17 | **12** |
+| Door, corridor (used to choose the settings) | 18 of 24, 17 of 25 | 24 of 24, 21 of 25 |
+| Second cameras (not used for that) | 20 of 24, 18 of 25 | 24 of 24, 23 of 25 |
+| First seen to record in a crowd, median / 95th percentile | **2.4 / 4.7 s** | 10.6 / 15.9 s |
+| Right details in the crowds | 86.9 | 87.8 |
+| 11 minute video: visits logged | 32 of 32 | 32 of 32 |
+| Returns recognised / wrong person / described again | 19 / 0 / 5 | 19 / 0 / 5 |
+| Right details, first answer / after the second look | 86.9 / 86.2 | 86.9 / 86.2 |
+| Invented details | 0 of 72 | 0 of 72 |
+| First seen to record, new person / returning person | 1.12 / 0.33 s | 1.10 / 0.33 s |
+| Board power, energy per record | 2.32 W, 46 J | 2.23 W, 45 J |
+
+- Run H with the same options has 82.5 / 83.1 on the video and 5 invented details of 72.
+- The price of `--group` is the wait. In a crowd a record comes after about 11 s and not 2.4 s. A person who is alone is not affected.
+- The second cameras show the same people as the first ones from another side, so they are not fully independent.
+- In the video one of two men who are not in the labels got no record with `--group`, because he was not seen three times.
+- One of three checkable matches of `--reid` in the crowds was wrong in the `--group` run, one of two in the other run.
+- One run each. The rules for these tests were written down before the results were read.
+
+Tried in the same night and not used: a brightened picture (82.6 against 82.5), the best picture of the whole walk in a crowd (86.7 against 86.8), a second
+stored picture in a crowd (87.0 against 86.8), and run N, a model with a shorter prompt (83.4, call 0.08 s shorter, 73 of 98 people logged).
+
 Run H on the Pi with other settings, full 11 minute video, `--looks` and second look on, 24 December:
 
 | Setting | Visits | Records | First record, median | Right, first / second look | Power |
