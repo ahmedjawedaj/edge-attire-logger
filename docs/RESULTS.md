@@ -219,20 +219,25 @@ The check model is now the average of two 2B trainings, run J (96x192 pictures) 
 | Run M, run J with the picture encoder trained, 1.7 s | 85.1 | not run |
 | Average of J and M, 1.7 s | 86.5 | not run |
 | **Average of J and K**, 5.1 s | **87.7** (+2.2 over run J, interval -0.1 to 4.3) | not run |
+| Average of K and O, 5.1 s | **89.9** (+2.2 over the average of J and K, interval 0.2 to 4.8) | not run |
 
-| Raspberry Pi 5, V15 with `--group` | No check | Check by the average of J and K | Check by run K |
-|---|---:|---:|---:|
-| 11 minute video, right details, final | 86.2 | **90.6 and 90.6** (two runs) | 86.2 |
-| Visits logged, returns recognised / wrong | 32 of 32, 19 / 0 | 32 of 32, 19 / 0 | 32 of 32, 19 / 0 |
-| Crowds, people logged of 98, repeats | 92, 12 | 92, 12 | 92, 12 |
-| Crowds, right details, first answer / after the check | 87.8 | 88.6 / 91.8 (interval of the gain 0.8 to 5.8) | 88.2 / **92.3** (2.0 to 6.4) |
-| First seen to record, new person on the video | 1.10 s | 1.10 s, corrected after 14.8 s | 1.12 s, corrected after 14.8 s |
-| Board power, energy per record on the video | 2.23 W, 45 J | 3.4 to 3.5 W, 70 J | 3.5 W, 70 J |
-| Peak memory of the model servers | 1.5 GB | 4.6 GB | 4.6 GB |
+Run O is run K with the picture encoder trained as well, on three quarters of the pictures.
+
+| Raspberry Pi 5, V15 with `--group` | No check | Check by the average of J and K | Check by run K | Check by the average of K and O |
+|---|---:|---:|---:|---:|
+| 11 minute video, right details, final | 86.2 | **90.6 and 90.6** (two runs) | 86.2 | 89.4 |
+| Visits logged, returns recognised / wrong | 32 of 32, 19 / 0 | 32 of 32, 19 / 0 | 32 of 32, 19 / 0 | 32 of 32, 19 / 0 |
+| Crowds, people logged of 98, repeats | 92, 12 | 92, 12 | 92, 12 | 92, 12 |
+| Crowds, right details, first answer / after the check | 87.8 | 88.6 / 91.8 (interval of the gain 0.8 to 5.8) | 88.2 / **92.3** (2.0 to 6.4) | 88.2 / 91.2 (0.7 to 5.7) |
+| First seen to record, new person on the video | 1.10 s | 1.10 s, corrected after 14.8 s | 1.12 s, corrected after 14.8 s | 1.11 s, corrected after 14.6 s |
+| Board power, energy per record on the video | 2.23 W, 45 J | 3.4 to 3.5 W, 70 J | 3.5 W, 70 J | 3.4 W, 68 J |
+| Peak memory of the model servers | 1.5 GB | 4.6 GB | 4.6 GB | 4.6 GB |
 
 - 90.6 percent is 145 of 160 answers, on eight people. The 15 wrong answers in the records are colours of five people, for example a grey shirt called black
   in all four visits. With so few people the value for new people can be several points lower. The 180 visits say 88 percent, and they include these eight.
 - Run K got the same test and has 86.2. The difference to 90.6 is the trouser colour of three people, so the lead of the average is not proven on this video.
+- The average of K and O is the best 2B on the 180 visits, but not on the Pi. It had to reach 90.6 on the video and 91.8 in the crowds to replace the average
+  of J and K, and it has 89.4 and 91.2. So the average of J and K stays the check. On the video the difference is the trousers of one person in three visits.
 - With `--reid` a corrected answer is reused when somebody comes back, so one correction can count up to four times.
 - Before the test 92.7 in the crowds was asked for, the value of an earlier run with 69 people. 91.8 with 92 people misses it. On the 66 people that both runs
   logged the earlier run has 92.4 and this one 90.6.

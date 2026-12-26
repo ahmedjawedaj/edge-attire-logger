@@ -66,7 +66,8 @@ the detector runs, the records stay the same and the power falls from 2.58 to 2.
 
 **Fast answer, then a check.** With `--check-server` a 2B model checks every answer when nobody is in view. The first record still comes after about
 1.1 s. With V15 and `--check-two` the check sees two pictures of a person, and the 11 minute video reaches 90.6 percent in two runs. Another 2B model gets 86.2
-in the same test, and the difference is the trousers of three people, so expect less for new people. In the crowded clips the check lifts the answers
+in the same test, and the difference is the trousers of three people, so expect less for new people. A newer average has 89.9 percent
+on the 180 visits, but 89.4 on the video, so it is not used. In the crowded clips the check lifts the answers
 from 88.6 to 91.8 percent. It costs 4.6 GB of memory and 3.4 W instead of 2.2 W ([details](docs/RESULTS.md)). The 2B file is not in the download folder yet.
 
 **More tests of V14 on the Pi, 24 December.** Detector thresholds from 0.35 to 0.85 all log 32 of 32 visits, with 81.2 to 81.9 percent
