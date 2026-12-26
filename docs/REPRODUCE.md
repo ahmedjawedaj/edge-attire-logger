@@ -137,7 +137,7 @@ the check model then sees both pictures of a person. The average is made with `t
 ## More looks at one person
 
 `--second-look 0.5 --max-looks 3 --mean-colours` takes up to three pictures of a person, half a second apart, while at most two people are in view,
-and averages the answers. It is off by default and helped only one of three models so far, see [RESULTS.md](RESULTS.md).
+and averages the answers. It is off by default. It brought no gain in the repeated tests, see [RESULTS.md](RESULTS.md).
 
 ## Known issues
 

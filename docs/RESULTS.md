@@ -342,7 +342,7 @@ people, bag present 81 percent on 25 percent. Outerwear is always unknown.
   detector splits tracks differently. Whether the extra records are repeats was not checked by eye.
 - **Hardware.** No result here was produced with a live camera in a deployed setting.
 
-### More than two looks, on the Pi, 26 December (first test)
+### More than two looks, on the Pi, 26 and 27 December
 
 `--second-look 0.5 --max-looks 3 --mean-colours` shows the model up to three pictures of a person and averages all answers, colours included.
 All runs with `--group`, 11 minute test video, 32 visits of 8 people, no check model. Every run logged 32 of 32 visits.
@@ -353,8 +353,15 @@ All runs with `--group`, 11 minute test video, 32 visits of 8 people, no check m
 | Run Q (as run L, with human colour labels) | not run | 81.2 |
 | Runs H and Q averaged | 88.8 | **91.9** |
 
-- 91.9 against 86.2 is +5.6 points, 95% interval -1.2 to +13.1 over people. It is not proven. A second run gave the same answers, because the
-  same frames are picked, so it is not a second piece of evidence. A test with shifted frames is still open.
+- 91.9 against 86.2 is +5.6 points, 95% interval -1.2 to +13.1 over people. **It did not hold.** We started the same video 2, 4 and 6 frames later:
+
+| First frame | 0 | +2 | +4 | +6 | Mean of the three new runs |
+|---|---:|---:|---:|---:|---:|
+| Runs H and Q averaged, up to three looks | 91.9 | 85.0 | 86.9 | 86.9 | 86.3 |
+| V15, up to two looks | 86.2 | 88.8 | 83.1 | 88.8 | **86.9** |
+
+- The difference is -0.6 points, 95% interval -8.3 to +8.1. More looks are not recommended, the option stays off.
+- One and the same system scores 83.1 to 88.8 on this video, only because other frames are picked. A single run cannot rank two setups that are a few points apart.
 - The same three looks made V15 worse. A recognised person gets a copy of the first answer, so one wrong colour moves several visits.
 - In crowded clips no later look is taken, and nothing changes (87.6 against 87.8).
 
