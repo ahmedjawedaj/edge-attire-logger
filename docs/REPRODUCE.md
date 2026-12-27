@@ -74,6 +74,15 @@ LD_LIBRARY_PATH=./fast_encoder ./edge_vlm_server edgelog-vlm-Q4_0.gguf mmproj-q8
 Q4_0 is the format that the Pi's processor reads fastest. Make it from the full model, not from the Q4_K_M file. Then start
 `scripts/video_run.py` (video file or live camera) as before with `--server http://127.0.0.1:8082`. Results are in [RESULTS](RESULTS.md).
 
+The recommended setup runs two of these servers, the 0.8B on port 8082 and the 2B check on port 8083 (3.8 GB of memory together):
+
+```bash
+LD_LIBRARY_PATH=./fast_encoder ./edge_vlm_server edgelog-0.8b-Q4_0.gguf mmproj-0.8b-q8_0.gguf 8082 4 &
+LD_LIBRARY_PATH=./fast_encoder ./edge_vlm_server edgelog-2b-Q4_0.gguf   mmproj-2b-q8_0.gguf   8083 4 &
+```
+
+Then add `--group --second-look 0.5 --check-server http://127.0.0.1:8083 --check-size 192x384 --check-two`.
+
 ## 5. Fast path (optional)
 
 ```bash
