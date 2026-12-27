@@ -265,6 +265,29 @@ Right details of the final answers, all runs with `--group`:
 - An answer "trousers not visible" is left out of the score. Counted as an error, the crowds have 83.2 without and 87.3 with the check.
 - The crowd scores at the first start are 0.5 lower than in the table above. They were computed again with rebuilt scoring code, and we did not find the reason.
 
+### Fast answer and 2B check, both on the small server (`native/`), on the Pi, 27 December
+
+The 0.8B is now the average of run H and run Q. The 2B check is the same average of J and K as above, stored as Q4_0. With it, one call takes 2.9 s and
+not 5.2 s, and it has 87.9 percent on the 180 visits (87.7 before). We also tried two setups with a new small 2B, the average of run J and run Y (96x192 pictures,
+human colour labels in run Y, 0.98 s per call). All runs with `--group`, mean of the four starts from the last section:
+
+| Raspberry Pi 5 | Video, right details | Crowds, right details | Crowds, first record, median / 95th percentile | Gain over V15, all people (95% interval) | Power on the video |
+|---|---:|---:|---:|---|---:|
+| V15 | 86.7 | 86.2 | 11.0 / 14.8 s | | 2.2 W |
+| V15, check by J and K, `llama-server` | 87.7 | 90.2 | 11.2 / 15.2 s | +2.9 (+1.1 to +4.7) | 3.4 W |
+| **0.8B of H and Q, check by J and K, `native/`** | 87.3 | 89.3 | **2.2 / 4.0 s** | **+2.4 (+0.6 to +4.3)** | 2.7 W |
+| 0.8B of H and Q, check by the small 2B, `native/` | 88.8 | 87.8 | 2.3 / 4.6 s | +1.9 (-0.4 to +4.1) | 2.3 W |
+| Small 2B alone, `native/` | 89.7 | 87.8 | 11.8 / 18.3 s | +2.1 (-0.2 to +4.3) | 2.3 W |
+
+- **The third row is the recommended setup.** It is proven better than V15 and a person in a crowd gets a record after about 2 s and not 11 s. The corrected answer
+  comes after 7.5 s on the video and 54 s in the crowds (median, before 14.6 and 95 s). The two servers need 3.8 GB of memory and not 4.6.
+- Between the four setups below V15 no difference in accuracy is proven. The gain of the check by J and K is in the crowds (+3.0, interval +0.9 to +5.3), not on the
+  video (+0.6, interval -3.1 to +3.4).
+- Every run logged 32 of 32 visits on the video and 90 to 92 of 98 people in the crowds.
+- The small 2B has 89.1 percent on the 180 visits. We trained both of its parents again and averaged them in the same way, and got 87.7. So 88.4 is the fair value,
+  +1.8 over the 0.8B (interval -0.4 to +4.0). An average beats the mean of its two parents by 2.3 points (interval 1.2 to 3.5). Averaging all four gives 88.1, no more.
+- The models of this section are not in the download folder yet.
+
 Run H on the Pi with other settings, full 11 minute video, `--looks` and second look on, 24 December:
 
 | Setting | Visits | Records | First record, median | Right, first / second look | Power |
