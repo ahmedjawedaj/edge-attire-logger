@@ -5,6 +5,7 @@ import threading
 import time
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from math import isfinite
 from pathlib import Path
 
 from .frame_source import ReplaySource
@@ -74,7 +75,13 @@ def describe(client, sink, job, jpeg, looks=None):
                 queue_s=job["queue_s"], records=job["n_records_posted"],
                 people=parsed["people"] if status == "ok" else [],
                 **({"cut_off": job["cut_off"]} if job.get("cut_off") else {}),
-                first_seen_to_post_s=posted-job["first_seen"] if status == "ok" else None)
+                first_seen_to_post_s=posted-job["first_seen"] if status == "ok" else None), result["response"]
+
+
+class Check:
+    """An answer that waits for the check model."""
+    def __init__(self, job, crop, small, worth):
+        self.job, self.crops, self.answers, self.small, self.worth = job, [crop], [], small, worth
 
 
 def reuse(sink, job, returning, key, likeness, vector, start):
@@ -91,24 +98,29 @@ def reuse(sink, job, returning, key, likeness, vector, start):
                 likeness=round(likeness, 3), reid_s=posted-start, first_seen_to_post_s=posted-job["first_seen"] if visit else None)
 
 
-def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0., crowd=0, returning=None, check=None, check_two=False):
+def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=False, second_look=0., crowd=0, returning=None, check=None, check_two=False, check_gate=None, max_looks=2):
     """second_look > 0 describes each person once more, that many seconds after the first crop, and logs the combined answer
     as a "refined" event. It runs only while one or two people are in view and all of them already have a first answer.
+    max_looks: how many pictures of one person the model may see in all, each `second_look` seconds after the last one.
     crowd > 0, with serial: from this many people in view, detection goes on while the model runs. Answers get slower, but in
     a pause people walk behind each other and are missed or logged twice.
     returning (src/returning.py) recognises people who come back and uses their old answer instead of a model call.
     check is a second, larger model. It describes the same picture again when nobody is in view, and its answer replaces the first one.
-    check_two gives it the picture of the second look as well. Colours come from the first picture, the rest from both."""
+    check_two gives it the picture of the second look as well. Colours come from the first picture, the rest from both.
+    check_gate (src/check_gate.py) checks only the answers that are worth it, the most doubtful first, and mixes both answers."""
     from contextlib import closing
     if second_look and not (serial and hasattr(client, "combine")):
         raise ValueError("a second look needs serial mode and a client that can combine two answers")
+    if max_looks < 2:
+        raise ValueError("max_looks counts the first look too, use second_look=0 to turn later looks off")
     if check_two and not (second_look and hasattr(check, "combine")):
         raise ValueError("a check with two pictures needs a second look and a check model that can combine two answers")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=False)
     pending = {}
-    checks, checking, last_seen = deque(), None, None  # (job, its pictures, answers so far) that wait for the check model
-    looks = {} if second_look else None  # track id -> (job, first response), until its second look
+    checks, checking, last_seen = deque(), None, None  # Check objects that wait for the check model
+    looks = {} if second_look else None  # track id -> (job, answer so far), until its last look
+    looked = {}  # track id -> (number of looks, time of the last one), from the second look on
     settled = set()  # track ids that have a first answer or were dropped
     with closing(RecordSink(out, out.name, "optimized", model_ids)) as sink, \
             (out/"events.jsonl").open("w", buffering=1) as trace, ThreadPoolExecutor(1) as worker:
@@ -150,9 +162,13 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                     log("result", **reuse(sink, job, returning, known, likeness, vector, start))
                     settled.add(event.track_id)
                     continue
-                result = describe(client, sink, job, event.detection.crop, looks)
+                result, response = describe(client, sink, job, event.detection.crop, looks)
                 if check is not None and result["people"]:
-                    checks.append((job, [event.detection.crop], []))
+                    waiting = Check(job, event.detection.crop, response, check_gate.worth(response) if check_gate else 0.)
+                    if check_gate is None or waiting.worth > check_gate.cut:
+                        checks.append(waiting)
+                    else:
+                        log("check_skipped", job_id=job["job_id"], worth=round(waiting.worth, 4))
                 if returning is not None and result["people"]:
                     returning.add(job["job_id"], vector, result["people"][0])
                 log("result", **result)
@@ -166,25 +182,34 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
             # Every look pauses detection. In a crowd that breaks tracks and logs people twice, so only look when it is quiet.
             if pending or not settled.issuperset(seen) or len(seen) > LOOK_MAX_PEOPLE:
                 return
-            ready = [k for k in seen if k in looks
-                     and second_look <= frame.capture_mono - looks[k][0]["capture_mono"] <= second_look + LOOK_WINDOW_S]
+            def last(k):
+                return looked[k][1] if k in looked else looks[k][0]["capture_mono"]
+
+            ready = [k for k in seen if k in looks and second_look <= frame.capture_mono - last(k) <= second_look + LOOK_WINDOW_S]
             if not ready:
                 return
-            k = min(ready, key=lambda k: looks[k][0]["capture_mono"])
+            k = min(ready, key=last)
             job, first = looks.pop(k)
+            number = looked.pop(k, (1, None))[0] + 1
             crop = next(d.crop for d in detections if d.box == seen[k])
-            key = job["job_id"] + "-look2"
+            key = job["job_id"] + f"-look{number}"
             sink.save_input_frame(key, crop)
-            if check_two:
-                for other, crops, _ in checks:
-                    if other is job:
-                        crops.append(crop)
+            if check_two and number == 2:
+                for waiting in checks:
+                    if waiting.job is job:
+                        waiting.crops.append(crop)
             start = time.monotonic()
             result = client.describe(crop)
             sink.save_exchange(key, result["request"], result["response"])
             people = []
             if not result["error"]:
-                choice = client.combine(first, result["response"])["choices"][0]
+                both = client.combine(first, result["response"])
+                if number < max_looks:
+                    looks[k], looked[k] = (job, both), (number, frame.capture_mono)
+                for waiting in checks:
+                    if waiting.job is job:
+                        waiting.small = both
+                choice = both["choices"][0]
                 people = parse_and_check(choice["message"]["content"], choice["finish_reason"])[1]["people"]
             if returning is not None and people:
                 returning.improve(job["job_id"], people[0])
@@ -192,23 +217,35 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
             log("refined", job_id=job["job_id"], error=result["error"], people=people, vlm_s=done-start,
                 look_gap_s=frame.capture_mono-job["capture_mono"], first_seen_to_refined_s=done-job["first_seen"])
 
-        def check_one(job, crops, answers):
+        def check_one(item):
             """One picture. With a second one left the job goes back to the front, so that a new person waits for one call at most."""
+            job, crops, answers = item.job, item.crops, item.answers
             key = job["job_id"] + ("-check2" if answers else "-check")
             result, people = check.describe(crops[len(answers)]), []
             sink.save_exchange(key, result["request"], result["response"])
             answers.append(result)
             if not result["error"] and len(answers) < len(crops):
-                checks.appendleft((job, crops, answers))
+                checks.appendleft(item)
                 return
             good = [a["response"] for a in answers if not a["error"]]
             if good:
-                choice = (check.combine(*good) if len(good) == 2 else good[0])["choices"][0]
+                answer = check.combine(*good) if len(good) == 2 else good[0]
+                if check_gate is not None:
+                    answer = check_gate.mix(item.small, answer, check.thr)
+                choice = answer["choices"][0]
                 people = parse_and_check(choice["message"]["content"], choice["finish_reason"])[1]["people"]
             if returning is not None and people:
                 returning.improve(job["job_id"], people[0])
             log("refined", source="check", job_id=job["job_id"], error=result["error"], people=people, pictures=len(good),
+                worth=round(item.worth, 4) if check_gate and isfinite(item.worth) else None,
                 vlm_s=sum(a["t_recv_mono"]-a["t_send_mono"] for a in answers), first_seen_to_refined_s=time.monotonic()-job["first_seen"])
+
+        def next_check():
+            """The answer that is most worth a check. One that already has its first picture done is finished first."""
+            best = max(range(len(checks)), key=lambda i: (bool(checks[i].answers), checks[i].worth, -i))
+            item = checks[best]
+            del checks[best]
+            return item
 
         def check_when_quiet(now):
             """One picture at a time, on the describe worker. Detection goes on, a new person waits for the end of this call."""
@@ -220,7 +257,7 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
                 if gate.visible or pending or last_seen is None:
                     last_seen = now
             if checks and checking is None and future is None and now - last_seen >= CHECK_QUIET_S:
-                checking = worker.submit(check_one, *checks.popleft())
+                checking = worker.submit(check_one, next_check())
 
         def dispatch():
             nonlocal future
@@ -296,7 +333,7 @@ def run(source, detector, gate, client, out, model_ids, dashboard=None, serial=F
         if checking is not None:
             checking.result()
         while checks:
-            check_one(*checks.popleft())
+            check_one(next_check())
         log("end", records=sink.n_records, busy_source_loss=source.stats.busy_source_loss)
         return sink.n_records
 

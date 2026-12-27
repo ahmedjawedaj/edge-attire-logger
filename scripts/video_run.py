@@ -9,6 +9,7 @@ import json
 import statistics
 from pathlib import Path
 
+from src.check_gate import CheckGate
 from src.fast_describe import make_fast_client
 from src.short_vlm_client import make_short_client
 from src.group_live import GroupDashboard
@@ -82,7 +83,10 @@ if __name__ == "__main__":
     ap.add_argument("--check-server", help="with --short: a second model server that checks every answer when nobody is in view")
     ap.add_argument("--check-size", default="96x192", help="picture size of the check model")
     ap.add_argument("--check-two", action="store_true", help="with --check-server and --second-look: the check model sees both pictures of a person")
+    ap.add_argument("--check-gate", help="with --check-server: file from training/fit_check_gate.py, check only the answers that are worth it")
     ap.add_argument("--second-look", type=float, default=0., help="with --serial --short: look at each person again after this many seconds, 0 is off")
+    ap.add_argument("--max-looks", type=int, default=2, help="with --second-look: pictures of one person the model may see in all")
+    ap.add_argument("--mean-colours", action="store_true", help="with --second-look: average the colours of all looks too, not only the first one")
     ap.add_argument("--crowd", type=int, default=0, help="with --serial: keep detecting while the model runs from this many people in view, 0 is off")
     ap.add_argument("--group", action="store_true", help="with --serial --looks: from two people in view keep looking while the model runs "
                     "and drop nobody. More people get a record, in a crowd it comes later")
@@ -108,6 +112,10 @@ if __name__ == "__main__":
     if args.group:
         args.crowd, args.max_wait = 2, 120.
     client = make_fast_client(args.attrs) if args.fast else (make_short_client(args.server) if args.short else make_client(args.server))
+    check = make_short_client(args.check_server, args.check_size) if args.check_server else None
+    if args.mean_colours:
+        for c in filter(None, (client, check)):
+            c.mean_colours = True
     gate = dict(capacity=64 if args.group else 8, max_wait=args.max_wait, threshold=args.threshold, hits=args.hits, best_crop=True,
                 max_blind=args.max_blind if args.serial else 0.)
     if args.looks:
@@ -125,9 +133,10 @@ if __name__ == "__main__":
         args.out = board.run_dir
     try:
         run(source, detector, gate, client, args.out, dict(detector=args.detector, vlm=args.model_id),
-            dashboard=board or (Console() if camera else None), serial=args.serial, second_look=args.second_look, crowd=args.crowd,
+            dashboard=board or (Console() if camera else None), serial=args.serial, second_look=args.second_look, max_looks=args.max_looks, crowd=args.crowd,
             returning=Returning(OsnetLooks(args.reid), args.reid_same) if args.reid else None,
-            check=make_short_client(args.check_server, args.check_size) if args.check_server else None, check_two=args.check_two)
+            check=check, check_two=args.check_two,
+            check_gate=CheckGate.load(args.check_gate) if args.check_gate else None)
     except KeyboardInterrupt:
         if not camera:
             raise

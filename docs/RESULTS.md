@@ -369,7 +369,7 @@ instead of Q4_K_M. The accuracy rules were written before the runs.
 | 0.8B, average of run H and run Q, 96x192 | 86.7 percent, 0.76 s | 86.6 percent, **0.45 s** | -0.1, interval -0.5 to 0.5 |
 | 2B, run R, 192x384 | 90.1 percent, 5.17 s | 90.2 percent, **2.93 s** | +0.1, interval -0.6 to 0.8 |
 
-The whole system with the 0.8B, `--group` and up to three looks for each person. The option for three looks brought no gain in accuracy with other frames (86.3 against 86.9 for V15, three new starts) and is not part of `main`.
+The whole system with the 0.8B, `--group` and up to three looks for each person. The option for three looks brought no gain in accuracy with other frames (86.3 against 86.9 for V15, three new starts). It is in the code and off by default.
 
 | Raspberry Pi 5 | `llama-server` | `native/` |
 |---|---:|---:|
@@ -416,3 +416,28 @@ people, bag present 81 percent on 25 percent. Outerwear is always unknown.
 - **Fast path on other clips.** The store aisle logged 11 people against 7 on a cloud run because a different
   detector splits tracks differently. Whether the extra records are repeats was not checked by eye.
 - **Hardware.** No result here was produced with a live camera in a deployed setting.
+
+### More than two looks, on the Pi, 26 and 27 December
+
+`--second-look 0.5 --max-looks 3 --mean-colours` shows the model up to three pictures of a person and averages all answers, colours included.
+All runs with `--group`, 11 minute test video, 32 visits of 8 people, no check model. Every run logged 32 of 32 visits.
+
+| 0.8B model | Up to two looks, colours of the first | Up to three looks, all averaged |
+|---|---:|---:|
+| V15 (runs H and L averaged) | 86.2 | 82.5 |
+| Run Q (as run L, with human colour labels) | not run | 81.2 |
+| Runs H and Q averaged | 88.8 | **91.9** |
+
+- 91.9 against 86.2 is +5.6 points, 95% interval -1.2 to +13.1 over people. **It did not hold.** We started the same video 2, 4 and 6 frames later:
+
+| First frame | 0 | +2 | +4 | +6 | Mean of the three new runs |
+|---|---:|---:|---:|---:|---:|
+| Runs H and Q averaged, up to three looks | 91.9 | 85.0 | 86.9 | 86.9 | 86.3 |
+| V15, up to two looks | 86.2 | 88.8 | 83.1 | 88.8 | **86.9** |
+
+- The difference is -0.6 points, 95% interval -8.3 to +8.1. More looks are not recommended, the option stays off.
+- One and the same system scores 83.1 to 88.8 on this video, only because other frames are picked. A single run cannot rank two setups that are a few points apart.
+- The same three looks made V15 worse. A recognised person gets a copy of the first answer, so one wrong colour moves several visits.
+- In crowded clips no later look is taken, and nothing changes (87.6 against 87.8).
+
+`--check-gate` checks only the answers that are likely to gain from the 2B model. It runs on the Pi, but its saving has not been measured yet.

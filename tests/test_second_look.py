@@ -37,13 +37,13 @@ class Source:
                         width=200, height=100, data=str(i).encode())
 
 
-def play(frames, second_look=.5):
+def play(frames, second_look=.5, **options):
     """frames: the people in each frame. Returns the events of the run and the number of records."""
     with tempfile.TemporaryDirectory() as td:
         out = Path(td) / "out"
         client = FakeClient(joint=True, thresholds={"glasses": .2})
         n = run(Source(len(frames)), lambda jpeg: frames[int(jpeg)], PersonGate(max_wait=1e12), client, out, {},
-                serial=True, second_look=second_look)
+                serial=True, second_look=second_look, **options)
         return [json.loads(line) for line in (out / "events.jsonl").read_text().splitlines()], n
 
 
@@ -83,6 +83,24 @@ class SecondLook(unittest.TestCase):
     def test_person_who_left_keeps_the_first_answer(self):
         events, n = play([[person(0, b"far")]] * 2 + [[]] * 4)
         self.assertEqual((n, [e for e in events if e["kind"] == "refined"]), (1, []))
+
+    def test_three_looks_keep_their_distance_and_end(self):
+        events, n = play([[person(0, b"far")]] * 2 + [[person(0, b"near")]] * 12, max_looks=3)
+        refined = [e for e in events if e["kind"] == "refined"]
+        self.assertEqual((n, len(refined)), (1, 2))  # one record, the second and the third look, then no more
+        self.assertGreaterEqual(refined[1]["look_gap_s"] - refined[0]["look_gap_s"], .5)
+
+    def test_all_looks_count_the_same(self):
+        client = FakeClient(joint=True, thresholds={"glasses": .5}, mean_colours=True)
+        look = lambda p: {"joint": {"words": ["black" if p > .5 else "blue", "grey"], "letters": {"A": 1 - p, "C": p}, "tall": True,
+                                    "colours": {"upper": {"black": p, "blue": 1 - p}, "lower": {"grey": 1.}}}}
+        three = client.combine(client.combine(look(.9), look(.3)), look(.0))
+        self.assertAlmostEqual(three["joint"]["letters"]["C"], .4)
+        self.assertAlmostEqual(three["joint"]["colours"]["upper"]["black"], .4)
+        self.assertEqual(json.loads(three["choices"][0]["message"]["content"])["people"][0]["upper_colour"], "blue")
+        client.mean_colours = False
+        first = client.combine(look(.9), look(.0))
+        self.assertEqual(json.loads(first["choices"][0]["message"]["content"])["people"][0]["upper_colour"], "black")
 
     def test_off_by_default(self):
         events, _ = play([[person(0, b"near")]] * 6, second_look=0.)
