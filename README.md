@@ -71,6 +71,10 @@ started at four different frames the mean is 87.7 with the check and 86.7 withou
 check does help: 90.2 percent and not 86.2, mean of the same four starts. With both models on the small server in `native/` a person in a crowd gets a
 record after about 2 s and not 11 s, the crowds have 89.3 percent and the power is 2.7 W ([the recommended setup](docs/RESULTS.md)). With `llama-server` the check costs 4.6 GB of memory and 3.4 W, without a check it is 2.2 W. The newer model files are not in the download folder yet.
 
+**What a larger model can and cannot correct.** When both models learned from the same machine-made colour labels, the 2B repeats 73 percent of the wrong
+colours of the 0.8B and corrects 16 percent. A 2B taught by human labels corrects 56 percent (PA-100K test pictures, repeated with a second training). On our own cameras the
+effect is smaller ([details and limits](docs/RESULTS.md)).
+
 **More tests of V14 on the Pi, 24 December.** Detector thresholds from 0.35 to 0.85 all log 32 of 32 visits, with 81.2 to 81.9 percent
 right at 2.78 to 2.87 W. In a darkened copy of the video all 32 visits are still logged, with 68.1 percent right at first and 72.5 after the second look.
 Looking 8 instead of 4 times per second gives a first record after 0.94 s, but only 76.9 percent right, so it is not used.
