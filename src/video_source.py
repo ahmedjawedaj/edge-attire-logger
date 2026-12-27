@@ -59,9 +59,15 @@ class VideoSource:
 
 class LiveCamera:
     """A USB camera as a frame source. A thread keeps only the newest picture, so after a pause for the model the
-    detector sees the present and not old pictures from the camera's buffer. `device` is a number or a path."""
+    detector sees the present and not old pictures from the camera's buffer. `device` is a number or a path.
+    `rotate` is 0, 90, 180 or 270 degrees clockwise, for a camera that is mounted on its side."""
 
-    def __init__(self, device, fps=4.0, max_seconds=None, max_width=None, size=(800, 600), clock=None):
+    TURN = {90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180, 270: cv2.ROTATE_90_COUNTERCLOCKWISE}
+
+    def __init__(self, device, fps=4.0, max_seconds=None, max_width=None, size=(800, 600), clock=None, rotate=0):
+        if rotate and rotate not in self.TURN:
+            raise ValueError("rotate must be 0, 90, 180 or 270")
+        self.rotate = rotate
         self.device = int(device) if str(device).isdigit() else str(device)
         self.fps, self.max_seconds, self.max_width, self.size = float(fps), max_seconds, max_width, size
         self.clock = clock or RealClock()
@@ -72,6 +78,8 @@ class LiveCamera:
         cap = cv2.VideoCapture(self.device)
         if not cap.isOpened():
             raise RuntimeError(f"cannot open camera {self.device}")
+        if self.size[0] * self.size[1] > 800 * 600:  # uncompressed, large pictures come slowly over USB
+            cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.size[0])
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.size[1])
         newest, fresh, done = [None], threading.Condition(), threading.Event()
@@ -104,6 +112,8 @@ class LiveCamera:
                 if self.max_seconds and ts > self.max_seconds:
                     break
                 due = max(due + 1.0 / self.fps, ts)
+                if self.rotate:
+                    image = cv2.rotate(image, self.TURN[self.rotate])
                 if self.max_width and image.shape[1] > self.max_width:
                     s = self.max_width / image.shape[1]
                     image = cv2.resize(image, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)

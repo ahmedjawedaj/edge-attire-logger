@@ -88,11 +88,19 @@ if __name__ == "__main__":
                     "and drop nobody. More people get a record, in a crowd it comes later")
     ap.add_argument("--edge-wait", type=float, default=0., help="with --looks: wait up to this many seconds for a picture that does not cut the person "
                     "off at the left, right or top edge, and mark the record if there is none. 0 is off, 2 is a good start for a close camera")
+    ap.add_argument("--camera-size", default="800x600", help="picture size asked from the camera. 1280x720 shows more to the sides on a wide camera")
+    ap.add_argument("--camera-rotate", type=int, default=0, choices=[0, 90, 180, 270], help="turn the camera picture clockwise by this many "
+                    "degrees. A camera mounted on its side gets a standing person into the picture from a shorter distance")
     ap.add_argument("--max-blind", type=float, default=3.0, help="with --serial: keep a visible person's track through a pause this long")
     args = ap.parse_args()
     camera = args.video.startswith("camera:")
     if camera and not args.consent_confirmed:
         ap.error("a camera needs --consent-confirmed, because pictures of people are saved in the output folder")
+    try:
+        size = tuple(int(v) for v in args.camera_size.split("x"))
+        assert len(size) == 2 and min(size) > 0
+    except (ValueError, AssertionError):
+        ap.error("--camera-size must look like 1280x720")
     if args.edge_wait and not args.looks:
         ap.error("--edge-wait needs --looks")
     if args.group and not (args.serial and args.looks):
@@ -106,7 +114,7 @@ if __name__ == "__main__":
         gate = LooksGate(OsnetLooks(args.looks), group=2 if args.group else 0, edge_wait=args.edge_wait, **gate)
     else:
         gate = MergingGate(min_similarity=args.merge_sim, **gate) if args.merge else PersonGate(**gate)
-    source = (LiveCamera(args.video.split(":", 1)[1], args.fps, args.max_seconds, args.max_width) if camera
+    source = (LiveCamera(args.video.split(":", 1)[1], args.fps, args.max_seconds, args.max_width, size=size, rotate=args.camera_rotate) if camera
               else VideoSource(args.video, args.fps, max_seconds=args.max_seconds, max_width=args.max_width))
     detector, board = YoloCrops(args.detector), None
     if args.motion:
