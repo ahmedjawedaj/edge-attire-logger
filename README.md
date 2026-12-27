@@ -69,7 +69,7 @@ the detector runs, the records stay the same and the power falls from 2.58 to 2.
 1.1 s. With V15 and `--check-two` the check sees two pictures of a person. One run of the 11 minute video gave 90.6 percent, but that was a lucky start. With the video
 started at four different frames the mean is 87.7 with the check and 86.7 without it, so there is no proven gain on the video. In the crowded clips the
 check does help: 90.2 percent and not 86.2, mean of the same four starts. With both models on the small server in `native/` a person in a crowd gets a
-record after about 2 s and not 11 s, the crowds have 89.3 percent and the power is 2.7 W ([the recommended setup](docs/RESULTS.md)). With `llama-server` the check costs 4.6 GB of memory and 3.4 W, without a check it is 2.2 W. The newer model files are not in the download folder yet.
+record after about 2 s and not 11 s, the crowds have 89.3 percent and the power is 2.7 W ([the recommended setup](docs/RESULTS.md)). With `llama-server` the check costs 4.6 GB of memory and 3.4 W, without a check it is 2.2 W. [Download these two models](https://drive.google.com/drive/folders/12NqUyMwfox4-6DKAnKHYEoPbfgBA8C07).
 
 **What a larger model can and cannot correct.** When both models learned from the same machine-made colour labels, the 2B repeats 73 percent of the wrong
 colours of the 0.8B and corrects 16 percent. A 2B taught by human labels corrects 56 percent (PA-100K test pictures, repeated with a second training). On our own cameras the
@@ -290,6 +290,7 @@ GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for P
 
 | What | Where | Who can open it |
 |---|---|---|
+| **The two models of the recommended setup**, picture encoders, checksums | [Google Drive folder](https://drive.google.com/drive/folders/12NqUyMwfox4-6DKAnKHYEoPbfgBA8C07) | Anyone, for research use only |
 | Models of runs F and H (V13 and V14), vision projector, LoRA adapters, checksums | [Google Drive folder](https://drive.google.com/drive/folders/1Oihcti42nMce3-lQW1PbLq86K2rKmCFv) | Anyone, for research use only |
 | Training notebook on Kaggle | [Kaggle notebook](https://www.kaggle.com/code/ahmedjawed/notebookbda2a2b89e) | Invited people only, because its input data has pictures of people |
 | Training code | [`training/`](training/) and [docs/REPRODUCE.md](docs/REPRODUCE.md) | Anyone |
@@ -297,7 +298,9 @@ GGUF build recipe and [docs/PLATFORM_RUNTIME.md](docs/PLATFORM_RUNTIME.md) for P
 
 | Model | What it is | Size | Result |
 |---|---|---|---|
-| **VLM, V15** | Average of the LoRA changes of runs H and L, own vision projector (`VLM_PROMPT=v5`). Not in the download folder yet | 464 MB and 116 MB | 84.3 on 180 visits, 86.9 on the test video, 0.77 s per call |
+| **Recommended: 0.8B `08x`** | Average of the LoRA changes of runs H and Q, GGUF Q4_0 for the server in `native/`, own vision projector (`VLM_PROMPT=v5`) | 436 MB and 116 MB | 86.6 on 180 visits, 0.45 s per call |
+| **Recommended: 2B check `02s`** | Average of runs J and K, GGUF Q4_0, checks the answers of the 0.8B | 1,071 MB and 365 MB | 87.9 on 180 visits, 2.9 s per call. Both together: 87.3 on the test video, 89.3 in the crowds, mean of four starts |
+| VLM, V15 | Average of the LoRA changes of runs H and L, own vision projector (`VLM_PROMPT=v5`). Not in the download folder yet | 464 MB and 116 MB | 84.3 on 180 visits, 86.9 on the test video, 0.77 s per call |
 | VLM, run H (V14) | Qwen3.5-0.8B with a LoRA adapter, GGUF Q4_K_M, plus a Q8_0 vision projector (`VLM_PROMPT=v5`) | 464 MB and 116 MB | 82.8 on 180 visits, 81.9 on the test video, 0.77 s per call on a Pi 5 |
 | VLM, run F | Same size, head strip cut from the top of the box (`VLM_PROMPT=v4`) | 464 MB | 79.9 on 180 visits, 72.5 on the test video, 0.74 s per call |
 | VLM, run B | Six word answer (`VLM_PROMPT=v3`), no Fashionpedia | 464 MB | 70.7 on 180 visits, 80.0 on the test video, 0.93 s per call |

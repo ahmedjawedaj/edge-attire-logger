@@ -286,7 +286,7 @@ human colour labels in run Y, 0.98 s per call). All runs with `--group`, mean of
 - Every run logged 32 of 32 visits on the video and 90 to 92 of 98 people in the crowds.
 - The small 2B has 89.1 percent on the 180 visits. We trained both of its parents again and averaged them in the same way, and got 87.7. So 88.4 is the fair value,
   +1.8 over the 0.8B (interval -0.4 to +4.0). An average beats the mean of its two parents by 2.3 points (interval 1.2 to 3.5). Averaging all four gives 88.1, no more.
-- The models of this section are not in the download folder yet.
+- The two models of the recommended setup are in the [download folder](https://drive.google.com/drive/folders/12NqUyMwfox4-6DKAnKHYEoPbfgBA8C07). The small 2B is not released.
 
 Run H on the Pi with other settings, full 11 minute video, `--looks` and second look on, 24 December:
 
@@ -381,7 +381,7 @@ The whole system with the 0.8B, `--group` and up to three looks for each person.
 
 - The big gain is in crowds, where people wait in a queue for the model. A person who is alone gets a record after 0.35 s (median) with both servers.
 - The video has eight people, so two points there are three answers of 160. The rule allowed two points for the mean of video and crowds, it lost 0.6.
-- Run Q and run R are two newer trainings with human colour labels. Their weights are not released yet.
+- Run Q and run R are two newer trainings with human colour labels. Their own weights are not released, run Q only as a part of the average with run H.
 - A 2B with small pictures (run J) at 0.98 s was tried in place of the 0.8B. It has 85.0 on the video and 88.1 in the crowds, and people wait 10 to 14 s.
   It is not used.
 - The 2B of run R with 128x256 pictures takes 1.38 s but falls to 86.7 percent.
