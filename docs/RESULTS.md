@@ -302,6 +302,35 @@ Run H on the Pi with other settings, full 11 minute video, `--looks` and second 
 In the dark video one of the two extra records is a real repeat of the same man. With 8 frames per second the picture is taken about
 0.3 s earlier. The boxes are not smaller, so why the score drops is open.
 
+### Does a larger model correct a smaller one that was taught the same mistakes? (27 December)
+
+The colours of our 20,000 PA-100K training pictures were written by a ResNet-50. Of these labels 65.3 percent (tops) and 74.2 percent (trousers) agree with
+human annotators ([UPAR](https://github.com/speckean/upar_dataset)). So we trained four models. Only the size and the source of these colour labels differ:
+L (0.8B) and O (2B) with the machine labels, Q (0.8B) and R (2B) with the human labels. Then we trained all four again from another random start.
+
+What happens to the wrong colours of the small model when the large model looks at the same picture? PA-100K test pictures, first and second training:
+
+| Wrong colours of | Large model repeats the mistake, machine labels | Large model repeats the mistake, human labels | Large model is right, machine labels | Large model is right, human labels |
+|---|---|---|---|---|
+| Small model with machine labels | **72.7, 72.4 %** | 29.2, 30.0 % | 15.5, 15.5 % | **56.0, 56.2 %** |
+| Small model with human labels | 45.5, 41.6 % | **68.3, 69.4 %** | **25.7, 31.0 %** | 22.1, 22.1 % |
+
+Pairs with the same label source repeat this many points more mistakes than pairs with different sources (95 percent interval over people):
+
+| Test pictures | First training | Second training |
+|---|---|---|
+| PA-100K (1,346 and 671 people), fixed as the main test before | **+33.1** (+30.3 to +36.0) | **+35.1** (+30.9 to +39.3) |
+| Market-1501 (509 and 293 people) | +2.1 (-0.5 to +4.8) | +4.6 (+1.5 to +7.8) |
+| Our own visits (16 people) | +9.5 (+3.3 to +17.7) | +5.1 (+0.6 to +9.9) |
+
+- **A check by a larger model helps most when it learned from other labels.** With the same labels it mostly repeats the mistake.
+- **Better labels beat size on PA-100K.** Right colours: 0.8B machine 65.8, 2B machine 67.8, 0.8B human 78.8, 2B human 79.3 percent. On our own visits size matters more: all
+  fields 83.0 and 83.2, 88.0 and 88.5, 86.0 and 85.7, 90.2 and 89.8 percent.
+- Limits: the human training labels and the PA-100K test labels come from the same annotators, so a part of the large effect there can be their habits. On Market-1501 the
+  models hardly differ, because its training labels were the same in all four.
+- In the live system the 2B with human labels (R) did not beat the check in use (02s, machine labels): 91.2 against 90.6 percent on the video and 88.5 against 91.3 in the crowds, one run each. So 02s stays.
+- The rule was written before the answers were read. The second training used the first 1,000 of the 2,000 public pictures.
+
 ### Waiting for a picture that is not cut off (`--edge-wait 2`), on the Pi, 26 December
 
 With a camera close to people, the first picture often shows only part of a person. With `--edge-wait 2` the system
