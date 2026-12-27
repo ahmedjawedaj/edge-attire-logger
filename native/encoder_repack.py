@@ -1,6 +1,7 @@
 """python encoder_repack.py clip.cpp OUT.cpp : picture encoder weights go into the CPU's fast layout, as llama.cpp already does for the language part. CLIP_REPACK=0 turns it off."""
 import sys
-s=open(sys.argv[1]).read()
+from pathlib import Path
+s=Path(sys.argv[1]).read_text()
 a="""            ctx_clip.buf.reset(ggml_backend_alloc_ctx_tensors_from_buft(ctx_clip.ctx_data.get(), buft));
 """
 assert s.count(a)==1
@@ -28,4 +29,4 @@ s=s.replace(a,new+a)
 b="if (ggml_backend_buft_is_host(buft)) {\n                        // for the CPU and Metal"; assert s.count(b)==1
 s=s.replace(b,b.replace("ggml_backend_buft_is_host(buft)","ggml_backend_buffer_is_host(cur->buffer)"))
 i=s.index("struct clip_ctx {"); j=s.index("ggml_backend_buffer_ptr buf;",i); s=s[:j]+"ggml_backend_buffer_ptr buf_fast; "+s[j:]
-open(sys.argv[2],'w').write(s)
+Path(sys.argv[2]).write_text(s)
