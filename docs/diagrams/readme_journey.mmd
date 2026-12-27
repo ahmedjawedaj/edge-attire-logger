@@ -9,3 +9,5 @@ flowchart TB
     V3 --> TUNE["Camera-style crops,<br/>head strip, recall thresholds<br/>65.6 to 80.0 percent on 32 visits"]
     TUNE --> THREE["Three tokens, clothes learned<br/>from 9,000 more people, 0.74 s<br/>70.7 to 79.9 percent on 180 visits"]
     THREE --> LOOKS["Better labels, head locator<br/>0.77 s, 82.8 percent on 180 visits<br/>81.9 percent live on the Pi"]
+    LOOKS --> V15["V15: average of two trainings, group mode<br/>84.3 percent, 92 of 98 people in crowds<br/>they wait 11 s"]
+    V15 --> NOW["Now: own server, 0.8B answers, 2B checks<br/>0.45 s per call, 0.80 s for a new person<br/>86.6 percent, in a crowd 2.2 s"]

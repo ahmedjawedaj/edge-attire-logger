@@ -279,6 +279,8 @@ human colour labels in run Y, 0.98 s per call). All runs with `--group`, mean of
 | 0.8B of H and Q, check by the small 2B, `native/` | 88.8 | 87.8 | 2.3 / 4.6 s | +1.9 (-0.4 to +4.1) | 2.3 W |
 | Small 2B alone, `native/` | 89.7 | 87.8 | 11.8 / 18.3 s | +2.1 (-0.2 to +4.3) | 2.3 W |
 
+- On the video a new person gets a record after 0.80 s with the recommended setup and somebody who comes back after 0.34 s (median, 53 and 80 records of the four starts,
+  the slowest 5 percent of new people wait more than 2.3 s).
 - **The third row is the recommended setup.** It is proven better than V15 and a person in a crowd gets a record after about 2 s and not 11 s. The corrected answer
   comes after 7.5 s on the video and 54 s in the crowds (median, before 14.6 and 95 s). The two servers need 3.8 GB of memory and not 4.6.
 - Between the four setups below V15 no difference in accuracy is proven. The gain of the check by J and K is in the crowds (+3.0, interval +0.9 to +5.3), not on the
