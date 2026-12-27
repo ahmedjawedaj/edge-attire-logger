@@ -74,6 +74,16 @@ LD_LIBRARY_PATH=./fast_encoder ./edge_vlm_server edgelog-vlm-Q4_0.gguf mmproj-q8
 Q4_0 is the format that the Pi's processor reads fastest. Make it from the full model, not from the Q4_K_M file. Then start
 `scripts/video_run.py` (video file or live camera) as before with `--server http://127.0.0.1:8082`. Results are in [RESULTS](RESULTS.md).
 
+The recommended setup runs two of these servers, the 0.8B on port 8082 and the 2B check on port 8083 (3.8 GB of memory together).
+The four files are in the [download folder](https://drive.google.com/drive/folders/12NqUyMwfox4-6DKAnKHYEoPbfgBA8C07):
+
+```bash
+LD_LIBRARY_PATH=./fast_encoder ./edge_vlm_server edgelog-vlm08x-Q4_0.gguf mmproj08x-q8_0.gguf 8082 4 &
+LD_LIBRARY_PATH=./fast_encoder ./edge_vlm_server edgelog-vlm02s-Q4_0.gguf mmproj-qwen3.5-2b-q8_0.gguf 8083 4 &
+```
+
+Then add `--group --second-look 0.5 --check-server http://127.0.0.1:8083 --check-size 192x384 --check-two`.
+
 ## 5. Fast path (optional)
 
 ```bash
@@ -94,7 +104,7 @@ llama-server -m edgelog-vlm08s-h4.gguf --mmproj mmproj08s-q8_0.gguf -t 4 -c 4096
 VLM_PROMPT=v5 VLM_FOVEA=1 VLM_HEAD=models/pose_int8_160.onnx VLM_THR="glasses=0.5,hat=0.5,coat=0.5,bag=0.5" \
 python -m scripts.video_run camera:0 models/detectors/yolov8n_int8_320.onnx out/live --short --serial --second-look 0.5 \
   --looks models/osnet_x0_25_msmt17.onnx --reid models/osnet_x0_25_msmt17.onnx --motion --group --dashboard live \
-  --hits 2 --fps 4 --server http://127.0.0.1:8082 --model-id v15 --consent-confirmed
+  --hits 2 --fps 4 --camera-size 1280x720 --server http://127.0.0.1:8082 --model-id v15 --consent-confirmed
 ```
 
 Use `scripts/video_run.py` for this model. `scripts/live_gate_monitor.py` sends the older JSON prompt, which the newer models were not trained for.
@@ -105,6 +115,15 @@ the first answer came 1.2 s after a person appeared (95% within 1.5 s) and the c
 **Place the camera so that people are 2 to 3 metres away, with head and feet in the picture.** In this test the camera stood close to the people, and most
 of them were cut off at an edge. Then the system does not recognise people who come back: about four people got 18 records and only one return
 was found. Joining records of the same colours within 10 or 20 seconds is no way out, on the recorded videos it joined different people.
+
+**Second test, 27 December, 1280x720, whole body in the picture, recommended setup of 08x and 02s.** The first answer came after 1.3 s (median) and the colours of all four people were
+right, except dark red trousers that were called brown. Two things to know:
+
+- **Keep mirrors and windows with reflections out of the picture.** 8 of 18 records were reflections.
+- `--reid` compares mostly clothes. It found one of five returns of a person in cream clothes in front of a cream wall.
+
+Set the camera to the mains frequency of your country, or lamps make stripes, and do not let it slow the shutter in the dark. For 50 Hz: `v4l2-ctl -d /dev/video0 -c power_line_frequency=1 -c exposure_dynamic_framerate=0`.
+In a small room mount the camera on its side and add `--camera-rotate 90` or `270`. The turned picture is covered by tests but was not tried with a real camera yet.
 
 ## Recognise people who come back
 

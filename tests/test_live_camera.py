@@ -56,6 +56,24 @@ class LiveCameraTest(unittest.TestCase):
         self.assertTrue(6 <= len(got) <= 9, len(got))
         self.assertTrue(all(b.source_ts > a.source_ts for a, b in zip(got, got[1:])))
 
+    def test_a_turned_camera_gives_a_tall_picture(self):
+        for turn, size in ((0, (80, 60)), (90, (60, 80)), (180, (80, 60)), (270, (60, 80))):
+            frames = self.run_source(FakeCapture(0), fps=30, rotate=turn)
+            frame = next(frames)
+            self.assertEqual((frame.width, frame.height), size)
+            frames.close()
+        with self.assertRaises(ValueError):
+            video_source.LiveCamera("0", rotate=45)
+
+    def test_a_large_picture_is_asked_compressed(self):
+        for size, compressed in (((800, 600), False), ((1280, 720), True)):
+            cap, asked = FakeCapture(0), []
+            cap.set = lambda key, value, asked=asked: asked.append(key)
+            frames = self.run_source(cap, fps=30, size=size)
+            next(frames)
+            frames.close()
+            self.assertEqual(video_source.cv2.CAP_PROP_FOURCC in asked, compressed)
+
     def test_camera_that_stops_ends_the_run(self):
         self.assertTrue(list(self.run_source(FakeCapture(0, limit=10), fps=30)))
 
