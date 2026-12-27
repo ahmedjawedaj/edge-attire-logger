@@ -258,6 +258,7 @@ Right details of the final answers, all runs with `--group`:
 
 - The gain of the check is +0.9 points on the video (95% interval -1.3 to +3.1, 8 people) and **+3.6 in the crowds** (+1.3 to +5.8, 25 people).
   All people together: +2.9 (+1.1 to +4.7). The check helps, but the gain is in the crowds.
+  The gains are counted over all answers. The table is the mean of the five details, so its differences are a little different (4.0 in the crowds).
 - One and the same system scores between 83.1 and 88.8 on the video, only because other frames are picked. A single run of the video cannot rank two
   setups that are a few points apart. **Every other live score of the video on this page is a single run and has the same limit.**
 - Every run logged 32 of 32 visits on the video, and 90 to 92 of 98 people in the crowds.
