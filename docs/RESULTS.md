@@ -369,7 +369,7 @@ instead of Q4_K_M. The accuracy rules were written before the runs.
 | 0.8B, average of run H and run Q, 96x192 | 86.7 percent, 0.76 s | 86.6 percent, **0.45 s** | -0.1, interval -0.5 to 0.5 |
 | 2B, run R, 192x384 | 90.1 percent, 5.17 s | 90.2 percent, **2.93 s** | +0.1, interval -0.6 to 0.8 |
 
-The whole system with the 0.8B, `--group` and up to three looks for each person. The option for three looks brought no gain in accuracy with other frames (86.3 against 86.9 for V15, three new starts) and is not part of `main`.
+The whole system with the 0.8B, `--group` and up to three looks for each person. The option for three looks brought no gain in accuracy with other frames (86.3 against 86.9 for V15, three new starts). It is in the code and off by default.
 
 | Raspberry Pi 5 | `llama-server` | `native/` |
 |---|---:|---:|
