@@ -233,6 +233,7 @@ Run O is run K with the picture encoder trained as well, on three quarters of th
 | Board power, energy per record on the video | 2.23 W, 45 J | 3.4 to 3.5 W, 70 J | 3.5 W, 70 J | 3.4 W, 68 J |
 | Peak memory of the model servers | 1.5 GB | 4.6 GB | 4.6 GB | 4.6 GB |
 
+- **Both runs of the video saw the same frames, so 90.6 is one result and not two. It did not hold with other frames, see the next section.**
 - 90.6 percent is 145 of 160 answers, on eight people. The 15 wrong answers in the records are colours of five people, for example a grey shirt called black
   in all four visits. With so few people the value for new people can be several points lower. The 180 visits say 88 percent, and they include these eight.
 - Run K got the same test and has 86.2. The difference to 90.6 is the trouser colour of three people, so the lead of the average is not proven on this video.
@@ -242,6 +243,27 @@ Run O is run K with the picture encoder trained as well, on three quarters of th
 - Before the test 92.7 in the crowds was asked for, the value of an earlier run with 69 people. 91.8 with 92 people misses it. On the 66 people that both runs
   logged the earlier run has 92.4 and this one 90.6.
 - In a crowd nobody gets a second look, so the check sees one picture there, and it comes 90 s after the person (median).
+
+### One run is not enough: four starts of the same videos, on the Pi, 27 December
+
+The system looks at every 8th picture of a video. We started the same videos 0, 2, 4 and 6 pictures later, so that it sees other frames of the same walks.
+Right details of the final answers, all runs with `--group`:
+
+| First picture | 0 | +2 | +4 | +6 | Mean |
+|---|---:|---:|---:|---:|---:|
+| Video, V15 | 86.2 | 88.8 | 83.1 | 88.8 | 86.7 |
+| Video, V15 with the check by the average of J and K | 90.6 | 85.6 | 86.9 | 87.5 | 87.7 |
+| Crowds, V15 | 87.3 | 86.7 | 86.8 | 84.0 | 86.2 |
+| Crowds, V15 with the check by the average of J and K | 91.3 | 89.9 | 90.0 | 89.4 | **90.2** |
+
+- The gain of the check is +0.9 points on the video (95% interval -1.3 to +3.1, 8 people) and **+3.6 in the crowds** (+1.3 to +5.8, 25 people).
+  All people together: +2.9 (+1.1 to +4.7). The check helps, but the gain is in the crowds.
+  The gains are counted over all answers. The table is the mean of the five details, so its differences are a little different (4.0 in the crowds).
+- One and the same system scores between 83.1 and 88.8 on the video, only because other frames are picked. A single run of the video cannot rank two
+  setups that are a few points apart. **Every other live score of the video on this page is a single run and has the same limit.**
+- Every run logged 32 of 32 visits on the video, and 90 to 92 of 98 people in the crowds.
+- An answer "trousers not visible" is left out of the score. Counted as an error, the crowds have 83.2 without and 87.3 with the check.
+- The crowd scores at the first start are 0.5 lower than in the table above. They were computed again with rebuilt scoring code, and we did not find the reason.
 
 Run H on the Pi with other settings, full 11 minute video, `--looks` and second look on, 24 December:
 
@@ -295,7 +317,7 @@ instead of Q4_K_M. The accuracy rules were written before the runs.
 | 0.8B, average of run H and run Q, 96x192 | 86.7 percent, 0.76 s | 86.6 percent, **0.45 s** | -0.1, interval -0.5 to 0.5 |
 | 2B, run R, 192x384 | 90.1 percent, 5.17 s | 90.2 percent, **2.93 s** | +0.1, interval -0.6 to 0.8 |
 
-The whole system with the 0.8B, `--group` and up to three looks for each person. The option for three looks is still in review and not part of `main`.
+The whole system with the 0.8B, `--group` and up to three looks for each person. The option for three looks brought no gain in accuracy with other frames (86.3 against 86.9 for V15, three new starts) and is not part of `main`.
 
 | Raspberry Pi 5 | `llama-server` | `native/` |
 |---|---:|---:|
@@ -328,6 +350,7 @@ people, bag present 81 percent on 25 percent. Outerwear is always unknown.
 
 ## Limits
 
+- **Single runs.** The live score of the video moves by up to six points when other frames of the same video are picked.
 - **Sample size.** The test set has eight distinct outfits. The 95 percent interval on any single accuracy is
   about plus or minus 12 points. Runs A and B are not distinguishable beyond that.
 - **Labels.** Development labels were produced by the author, not by independent annotators.
