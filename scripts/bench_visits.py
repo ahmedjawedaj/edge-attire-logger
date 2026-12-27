@@ -12,6 +12,7 @@ FRAMES_DIR holds one folder per recording (P1E_S1_C1, P2L_S1_C1.1, ...) with the
 import argparse
 import csv
 import json
+import os
 import re
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
@@ -26,14 +27,20 @@ PASSAGES = ROOT / "data/manifests/passages_candidates_v1.csv"
 FIELDS = ["upper_colour", "lower_colour", "outerwear", "bag", "glasses"]
 VIDEO_PEOPLE = {f"{i:04d}" for i in range(20, 28)}  # the 11 minute test video, P1E camera 1
 PHASES = (0, 2, 4, 6)
+CORRECTIONS = LABELS[0].parent / "glasses_corrections_v1.json"
 
 
 def norm(value):
     return re.sub(r"\bgray\b", "grey", str(value).lower().strip())
 
 
-def load_labels(paths=LABELS):
-    return {(k["subject_id"], k["view"]): k["attributes"] for p in paths for k in json.loads(p.read_text())["keys"]}
+def load_labels(paths=LABELS, corrected=False):
+    labels = {(k["subject_id"], k["view"]): dict(k["attributes"]) for p in paths for k in json.loads(p.read_text())["keys"]}
+    for c in json.loads(CORRECTIONS.read_text())["corrections"] if corrected else []:
+        label = labels[(c["subject_id"], c["view"])]
+        assert label[c["field"]] == c["from"], c
+        label[c["field"]] = c["to"]
+    return labels
 
 
 def view_of(recording):
@@ -113,9 +120,10 @@ def make_crops(args):
 
 
 def ask(args):
-    from src.short_vlm_client import ShortVLMClient, parse_thresholds
-    client = ShortVLMClient(args.server, (96, 192), system=None, fovea=True,
-                            thresholds=parse_thresholds("glasses=0.5,hat=0.5,coat=0.5,bag=0.5"))
+    from src.short_vlm_client import make_short_client
+    for name, value in dict(VLM_PROMPT="v4", VLM_FOVEA="1", VLM_THR="glasses=0.5,hat=0.5,coat=0.5,bag=0.5").items():
+        os.environ.setdefault(name, value)  # v3 for run B, v5 and VLM_HEAD for a model with the head locator
+    client = make_short_client(args.server)
     with (args.out / f"answers_{args.tag}.jsonl").open("w") as out:
         for visit in map(json.loads, (args.out / "visits.jsonl").open()):
             for name in filter(None, visit["crops"]):
@@ -176,15 +184,18 @@ def sanity(table):
 def score(args):
     visits = [json.loads(line) for line in (args.out / "visits.jsonl").open()]
     answers = {d["file"]: d["answer"] for d in map(json.loads, (args.out / f"answers_{args.tag}.jsonl").open())}
-    groups = score_visits(visits, answers, load_labels())
-    groups["all new"] = [x for g, rows in groups.items() if g != "11 minute video" for x in rows]
-    groups["all"] = groups["all new"] + groups.get("11 minute video", [])
-    for name, rows in groups.items():
-        if rows:
-            print(name, json.dumps(summarise(rows)))
     video = [v for v in visits if v["view"] == "P1E_C1" and v["person"] in VIDEO_PEOPLE]
-    for name, some in (("all new", [v for v in visits if v not in video]), ("all", visits)):
-        print(name, "check", json.dumps(sanity(per_value(some, answers, load_labels()))))
+    for corrected in (False, True):
+        labels = load_labels(corrected=corrected)
+        print("two glasses labels corrected" if corrected else "team labels")
+        groups = score_visits(visits, answers, labels)
+        groups["all new"] = [x for g, rows in groups.items() if g != "11 minute video" for x in rows]
+        groups["all"] = groups["all new"] + groups.get("11 minute video", [])
+        for name, rows in groups.items():
+            if rows:
+                print(name, json.dumps(summarise(rows)))
+        for name, some in (("all new", [v for v in visits if v not in video]), ("all", visits)):
+            print(name, "check", json.dumps(sanity(per_value(some, answers, labels))))
 
 
 def main():

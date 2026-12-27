@@ -1,0 +1,22 @@
+{
+ "labels_version": "glasses_corrections_20261224",
+ "purpose": "Two glasses labels that the frames contradict. The team labels are not edited. Both cases were noticed while looking at model errors, so scores are always given with and without these corrections.",
+ "corrections": [
+  {
+   "subject_id": "0019",
+   "view": "P2E_C2",
+   "field": "glasses",
+   "from": "absent",
+   "to": "present",
+   "evidence": "Rimless glasses visible in P2E_S1 to P2E_S4, and he wears glasses in his three other views."
+  },
+  {
+   "subject_id": "0028",
+   "view": "P2L_C1",
+   "field": "glasses",
+   "from": "present",
+   "to": "absent",
+   "evidence": "Bare eyes visible in P2L_S3 and P2L_S4, and his other view P2E_C2 is labelled absent. P2L_S1 and P2L_S2 are too blurred to tell."
+  }
+ ]
+}

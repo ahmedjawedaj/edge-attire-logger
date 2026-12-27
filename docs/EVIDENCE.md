@@ -5,7 +5,8 @@ What was run, on which machine, and what came out. Pictures and videos have head
 | Item | Machine | Source |
 |---|---|---|
 | Accuracy table and visit list below | Raspberry Pi 5, 8 GB, CPU only | 667.6 s ChokePoint test video, 32 visits, 8 people |
-| `test_people.png`, `pipeline_steps.png` | same Pi run | same |
+| `test_people.png` | same Pi run | same |
+| `pipeline_steps.png` | Raspberry Pi 5, run B | same video, run of 23 December 2026 |
 | `demo_door`, `demo_store`, `demo_own` videos | cloud CPU, 2 threads | ChokePoint, Intel sample videos, our own recording |
 | Box shift test, group clips, `duplicate_fix.png` | cloud CPU, 2 threads | as named |
 
@@ -13,53 +14,56 @@ The videos were recorded with the duplicate fix. Times shown inside the videos a
 
 ## Every visit of the 11 minute test, on the Pi
 
-Final model (run B), first record of each visit, no visit left out. **Bold** is wrong. 128 of 160 answers match, 80.0 percent.
+Run H, the model on `main`, 24 December 2026. First record of each visit, no visit left out. **Bold** is wrong. 131 of 160
+answers match, 81.9 percent.
 
 | Visit | Person | Second | Upper | Lower | Outerwear | Bag | Glasses | Match | VLM s | Seen to posted s |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 0021 | 17.3 | **black** (label blue) | grey | none | absent | absent | 4/5 | 0.98 | 1.29 |
-| 2 | 0024 | 48.3 | **white** (label grey) | black | none | absent | **absent** (label present) | 3/5 | 1.00 | 1.32 |
-| 3 | 0025 | 68.3 | multicolour | **white** (label grey) | none | absent | absent | 4/5 | 0.99 | 1.31 |
-| 4 | 0022 | 76.3 | black | **black** (label grey) | coat | absent | absent | 4/5 | 0.97 | 1.29 |
-| 5 | 0023 | 90.9 | **black** (label grey) | **blue** (label grey) | none | absent | absent | 3/5 | 0.98 | 1.30 |
-| 6 | 0026 | 113.3 | **white** (label pink) | blue | unknown (label jacket, counted right) | absent | present | 4/5 | 0.99 | 1.30 |
-| 7 | 0027 | 134.7 | **blue** (label grey) | blue | none | absent | present | 4/5 | 0.99 | 1.30 |
-| 8 | 0020 | 153.6 | grey | **grey** (label white) | none | absent | present | 4/5 | 1.01 | 1.32 |
-| 9 | 0024 | 185.6 | **white** (label grey) | **grey** (label black) | none | absent | present | 3/5 | 1.02 | 1.34 |
-| 10 | 0022 | 201.6 | black | **black** (label grey) | unknown (label coat, counted right) | absent | **present** (label absent) | 3/5 | 0.98 | 1.30 |
-| 11 | 0021 | 223.5 | blue | **blue** (label grey) | none | absent | absent | 4/5 | 0.96 | 1.27 |
-| 12 | 0025 | 241.6 | **black** (label multicolour) | grey | none | absent | absent | 4/5 | 0.99 | 1.30 |
-| 13 | 0023 | 266.7 | grey | grey | none | absent | absent | 5/5 | 1.00 | 1.32 |
-| 14 | 0026 | 279.5 | **red** (label pink) | blue | unknown (label jacket, counted right) | absent | present | 4/5 | 1.06 | 1.37 |
-| 15 | 0027 | 301.9 | grey | blue | none | absent | present | 5/5 | 0.97 | 1.29 |
-| 16 | 0020 | 312.5 | grey | **grey** (label white) | none | absent | present | 4/5 | 0.97 | 1.29 |
-| 17 | 0021 | 328.5 | blue | **blue** (label grey) | none | absent | absent | 4/5 | 0.96 | 1.28 |
-| 18 | 0026 | 339.2 | **red** (label pink) | blue | unknown (label jacket, counted right) | absent | present | 4/5 | 0.99 | 1.30 |
-| 19 | 0027 | 369.3 | grey | blue | none | absent | present | 5/5 | 0.97 | 1.28 |
-| 20 | 0020 | 378.7 | **white** (label grey) | white | none | absent | present | 4/5 | 1.00 | 1.32 |
-| 21 | 0024 | 405.3 | **white** (label grey) | black | none | absent | **absent** (label present) | 3/5 | 0.98 | 1.30 |
-| 22 | 0023 | 437.9 | grey | grey | none | absent | absent | 5/5 | 0.96 | 1.30 |
-| 23 | 0022 | 453.1 | black | **black** (label grey) | coat | absent | absent | 4/5 | 1.03 | 1.35 |
-| 24 | 0025 | 476.5 | multicolour | **white** (label grey) | none | absent | absent | 4/5 | 0.99 | 1.32 |
-| 25 | 0021 | 505.3 | blue | **blue** (label grey) | none | absent | absent | 4/5 | 0.99 | 1.31 |
-| 26 | 0025 | 537.3 | multicolour | **white** (label grey) | none | absent | absent | 4/5 | 0.98 | 1.31 |
-| 27 | 0020 | 564.3 | grey | white | none | absent | present | 5/5 | 0.99 | 1.31 |
-| 28 | 0024 | 576.3 | **white** (label grey) | black | none | absent | present | 4/5 | 0.97 | 1.30 |
-| 29 | 0023 | 592.5 | **black** (label grey) | grey | none | absent | absent | 4/5 | 0.98 | 1.31 |
-| 30 | 0022 | 602.1 | black | **black** (label grey) | coat | absent | absent | 4/5 | 1.01 | 1.34 |
-| 31 | 0026 | 631.7 | **red** (label pink) | blue | unknown (label jacket, counted right) | absent | present | 4/5 | 0.98 | 1.31 |
-| 32 | 0027 | 640.3 | **blue** (label grey) | blue | none | absent | present | 4/5 | 0.98 | 1.31 |
+| 1 | 0021 | 17.3 | blue | grey | none | absent | absent | 5/5 | 0.79 | 1.12 |
+| 2 | 0024 | 48.3 | grey | black | none | absent | present | 5/5 | 0.76 | 1.09 |
+| 3 | 0025 | 68.3 | multicolour | **white** (label grey) | none | absent | absent | 4/5 | 0.76 | 1.09 |
+| 4 | 0022 | 76.3 | black | **black** (label grey) | coat | absent | absent | 4/5 | 0.77 | 1.09 |
+| 5 | 0023 | 90.9 | **black** (label grey) | grey | **hoodie** (label none) | absent | absent | 3/5 | 0.77 | 1.10 |
+| 6 | 0026 | 113.3 | **red** (label pink) | blue | jacket | absent | present | 4/5 | 0.77 | 1.09 |
+| 7 | 0027 | 134.7 | grey | **not visible** (label blue) | none | absent | present | 4/5 | 0.76 | 1.09 |
+| 8 | 0020 | 153.6 | grey | **grey** (label white) | none | absent | present | 4/5 | 0.77 | 1.09 |
+| 9 | 0024 | 185.6 | grey | black | none | absent | present | 5/5 | 0.76 | 1.08 |
+| 10 | 0022 | 201.6 | black | **black** (label grey) | coat | absent | absent | 4/5 | 0.76 | 1.07 |
+| 11 | 0021 | 223.5 | blue | grey | none | absent | absent | 5/5 | 0.78 | 1.09 |
+| 12 | 0025 | 241.6 | multicolour | **white** (label grey) | none | absent | absent | 4/5 | 0.76 | 1.08 |
+| 13 | 0023 | 266.7 | **black** (label grey) | grey | none | absent | absent | 4/5 | 0.76 | 1.08 |
+| 14 | 0026 | 279.5 | **red** (label pink) | blue | coat (label jacket, counted right) | absent | present | 4/5 | 0.79 | 1.11 |
+| 15 | 0027 | 301.9 | grey | blue | none | absent | **absent** (label present) | 4/5 | 0.77 | 1.08 |
+| 16 | 0020 | 312.5 | grey | **grey** (label white) | none | absent | present | 4/5 | 0.78 | 1.10 |
+| 17 | 0021 | 328.5 | blue | **brown** (label grey) | **hoodie** (label none) | absent | absent | 3/5 | 0.77 | 1.10 |
+| 18 | 0026 | 339.2 | **red** (label pink) | blue | coat (label jacket, counted right) | absent | present | 4/5 | 0.79 | 1.11 |
+| 19 | 0027 | 369.3 | grey | **not visible** (label blue) | none | absent | present | 4/5 | 0.76 | 1.08 |
+| 20 | 0020 | 378.7 | grey | **grey** (label white) | **hoodie** (label none) | absent | **absent** (label present) | 2/5 | 0.79 | 1.11 |
+| 21 | 0024 | 405.3 | grey | black | none | absent | present | 5/5 | 0.76 | 1.08 |
+| 22 | 0023 | 437.9 | **black** (label grey) | grey | none | absent | absent | 4/5 | 0.77 | 1.10 |
+| 23 | 0022 | 453.1 | black | **black** (label grey) | coat | absent | absent | 4/5 | 0.76 | 1.08 |
+| 24 | 0025 | 476.5 | multicolour | **white** (label grey) | none | absent | absent | 4/5 | 0.77 | 1.10 |
+| 25 | 0021 | 505.3 | blue | grey | none | absent | absent | 5/5 | 0.77 | 1.09 |
+| 26 | 0025 | 537.3 | multicolour | **white** (label grey) | none | absent | absent | 4/5 | 0.78 | 1.10 |
+| 27 | 0020 | 564.3 | grey | **grey** (label white) | none | absent | present | 4/5 | 0.76 | 1.08 |
+| 28 | 0024 | 576.3 | grey | black | none | absent | present | 5/5 | 0.76 | 1.08 |
+| 29 | 0023 | 592.5 | **black** (label grey) | grey | **hoodie** (label none) | absent | absent | 3/5 | 0.76 | 1.08 |
+| 30 | 0022 | 602.1 | black | **not visible** (label grey) | coat | absent | absent | 4/5 | 0.76 | 1.07 |
+| 31 | 0026 | 631.7 | **red** (label pink) | blue | coat (label jacket, counted right) | absent | present | 4/5 | 0.83 | 1.15 |
+| 32 | 0027 | 640.3 | grey | blue | none | absent | present | 5/5 | 0.76 | 1.07 |
 
 How to read it:
 
-- **Colour is the weak part.** Upper is right in 17 of 32 visits and lower in 18.
+- **Colour is the weak part.** Upper is right in 24 of 32 visits and lower in 17. 16 of the 29 misses are four pairs of close
+  colour names that repeat on every visit: pink and red (0026), grey and black (0023), white and grey (0020 and 0025). The labels
+  were not changed.
 - **Bag is not really tested.** No person in this video has a labelled bag, so 32 of 32 only shows there were no false alarms.
-- **Outerwear is generous.** The scoring rule accepts any answer other than none when a coat or jacket is worn. In 5 of those 8 visits the model said unknown. Counting them as wrong gives 123 of 160, 76.9 percent.
-- **33 records for 32 visits.** The extra record at second 76 is a second man walking the other way, checked in the frame. He is not in the ground truth. Earlier versions of this page called him a duplicate.
+- **Outerwear is generous.** The scoring rule accepts any answer other than none when a coat or jacket is worn. In 3 of those 8 visits the model named another garment. Counting them as wrong gives 128 of 160, 80.0 percent.
+- **34 records for 32 visits.** The extra records at seconds 76 and 303 are two second men, checked in the frames. They are not in the ground truth. Earlier versions of this page called the first one a duplicate and showed the visits of run B.
 
 ## How stable is the score?
 
-The same 32 visits were cut again from the original dataset frames, once with the Pi's boxes and eight times with every box edge moved by a random amount of up to 5 percent. Same model, cloud CPU.
+This test was made with run B and was not repeated for run H. The same 32 visits were cut again from the original dataset frames, once with the Pi's boxes and eight times with every box edge moved by a random amount of up to 5 percent. Same model, cloud CPU.
 
 | Crops | Overall |
 |---|---|
