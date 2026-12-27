@@ -3,6 +3,7 @@ import sys
 import unittest
 from io import BytesIO
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "src"))
@@ -11,6 +12,7 @@ from gate.presence import (  # noqa: E402
     crop_presence_jpeg,
     estimate_blob_presence,
     evaluate_presence,
+    try_hog_presence,
 )
 
 
@@ -61,6 +63,15 @@ class TestPresence(unittest.TestCase):
         self.assertTrue(d.ok, d.reason)
         self.assertIsNotNone(d.box)
         self.assertGreaterEqual(d.box.height_frac, 0.22)
+
+    def test_opencv_without_hog_uses_the_blob(self):
+        cv2 = mock.Mock(spec=["imdecode", "IMREAD_COLOR"])  # OpenCV 5 has no HOGDescriptor
+        person = _jpeg(box=(100, 40, 200, 220))
+        with mock.patch.dict(sys.modules, {"cv2": cv2}):
+            self.assertIsNone(try_hog_presence(person))
+            d = evaluate_presence(person, _bg(_jpeg()), prefer_hog=True)
+        self.assertTrue(d.ok, d.reason)
+        self.assertEqual(d.box.source, "blob")
 
     def test_crop_min_side(self):
         empty = _jpeg()

@@ -118,12 +118,14 @@ def estimate_blob_presence(
 
 
 def try_hog_presence(jpeg: bytes) -> PresenceBox | None:
-    """Optional OpenCV HOG person detector (CPU). Returns None if cv2 missing."""
+    """Optional OpenCV HOG person detector (CPU). Returns None if cv2 is missing or has no HOG (OpenCV 5)."""
     try:
         import cv2  # type: ignore
         import numpy as np  # type: ignore
     except ImportError:
         return None
+    if not hasattr(cv2, "HOGDescriptor"):
+        return None  # the caller falls back to the blob
     arr = np.frombuffer(jpeg, dtype=np.uint8)
     img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
     if img is None:
